@@ -2,77 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
+  :root { color-scheme: dark; }
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans bg-forest-950 text-cream antialiased; }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+@layer components {
+  .forest-bg { background: linear-gradient(180deg, #0b2419 0%, #081a12 40%, #06140e 100%); }
+
+  /* ── Escenario del globo ── */
+  .stage { @apply relative w-full overflow-hidden; height: 100svh; min-height: 600px; }
+  .stage-glow {
+    @apply absolute inset-0 pointer-events-none;
+    background:
+      radial-gradient(60% 55% at 50% 50%, rgba(126, 226, 168, 0.10), transparent 70%),
+      radial-gradient(40% 40% at 85% 10%, rgba(217, 180, 74, 0.08), transparent 70%),
+      radial-gradient(50% 50% at 0% 100%, rgba(47, 158, 107, 0.12), transparent 70%);
   }
-  body {
-    @apply bg-background text-foreground;
+  .stage::after { /* estrellas tenues */
+    content: ""; @apply absolute inset-0 pointer-events-none opacity-40;
+    background-image: radial-gradient(1px 1px at 20% 30%, #cfe3d4 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 15%, #cfe3d4 50%, transparent 51%),
+      radial-gradient(1px 1px at 85% 60%, #cfe3d4 50%, transparent 51%),
+      radial-gradient(1px 1px at 35% 80%, #cfe3d4 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 55% 45%, #cfe3d4 50%, transparent 51%);
+    background-size: 340px 340px;
   }
+  .stage-scrim {
+    @apply absolute inset-y-0 left-0 w-[46%] pointer-events-none z-[1];
+    background: linear-gradient(90deg, rgba(6, 20, 14, 0.85), rgba(6, 20, 14, 0.4) 55%, transparent);
+  }
+  .globe { cursor: grab; }
+  .globe.dragging { cursor: grabbing; }
+  .globe:focus-visible { box-shadow: inset 0 0 0 2px rgba(126, 226, 168, 0.5); }
+  .country { stroke: #0b1f17; stroke-width: 0.4; transition: opacity 0.35s ease, stroke 0.15s ease; }
+  .country.is-dim { opacity: 0.12; }
+  .country.is-hover { stroke: #f3f1e4; stroke-width: 1.2; }
+  .country.is-selected { stroke: #fff7d6; stroke-width: 2; filter: drop-shadow(0 0 6px rgba(255, 247, 214, 0.6)); }
+
+  /* ── Superficies ── */
+  .panel { @apply rounded-2xl border border-white/10 bg-forest-900/60 backdrop-blur-sm; }
+  .panel-solid { @apply rounded-xl border border-white/10 bg-forest-950/95 shadow-2xl backdrop-blur; }
+  .glass { @apply rounded-xl border border-white/10 bg-forest-950/50 backdrop-blur-md; }
+  .stage .panel { @apply bg-forest-950/70 backdrop-blur-md shadow-2xl; }
+  .dock {
+    @apply fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-wrap items-center justify-center gap-1.5 md:gap-2
+           rounded-2xl md:rounded-full border border-white/10 bg-forest-950/80 px-3 py-2 shadow-2xl backdrop-blur-xl;
+    width: max-content; max-width: calc(100vw - 1.5rem);
+    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .ctrl {
+    @apply grid place-items-center w-9 h-9 rounded-full border border-white/10 bg-forest-950/70 backdrop-blur-md
+           text-moss-200 hover:text-cream hover:bg-forest-800 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf;
+  }
+
+  .eyebrow { @apply text-[11px] uppercase tracking-[0.22em] text-leaf; }
+  .h2 { @apply font-display text-2xl mb-1; }
+  .sub { @apply text-sm text-moss-300 max-w-prose; }
+  .text-shadow { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8); }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs
+           transition hover:bg-white/10 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf/70;
+  }
+  .chip-on, .chip-on:hover { @apply bg-leaf text-forest-950 border-leaf shadow-lg; }
+
+  /* ── Tarjetas de región ── */
+  .region-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/10 bg-forest-900/60 transition duration-300
+           hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf;
+  }
+  .region-card:hover { border-color: var(--accent); box-shadow: 0 18px 40px -18px var(--accent); }
+  .region-art {
+    @apply h-36 flex items-end justify-center pt-3 overflow-hidden;
+    background: radial-gradient(70% 90% at 50% 100%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 75%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .cutout { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5)) saturate(1.05); pointer-events: none; }
+  .float-slow { animation: float 7s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px) scaleX(-1); } 0%, 100% { transform: translateY(0) scaleX(-1); } }
+
+  .tip { @apply fixed z-[60] rounded-xl border border-leaf/30 bg-forest-950/95 p-3 text-cream shadow-2xl pointer-events-none backdrop-blur; }
+
+  /* Tooltip de iconos: por defecto encima (el dock está abajo); .tip-left lo pone a la izquierda */
+  .has-tip { position: relative; }
+  .has-tip::after {
+    content: attr(data-tip);
+    @apply absolute left-1/2 bottom-full mb-2.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-cream px-2 py-1
+           text-[11px] font-medium text-forest-950 opacity-0 pointer-events-none transition z-50 shadow-lg;
+  }
+  .has-tip.tip-left::after { @apply left-auto right-full bottom-auto top-1/2 mb-0 mr-2.5 -translate-y-1/2 translate-x-0; }
+  .has-tip:hover::after, .has-tip:focus-visible::after { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
 }

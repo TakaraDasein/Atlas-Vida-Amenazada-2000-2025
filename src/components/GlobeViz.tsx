@@ -1,394 +1,243 @@
-import { useEffect, useRef, useState, useCallback } from "react"
-import * as d3 from "d3"
-import forestData from "@/data/forest_density_v0.json"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { X } from "lucide-react"
+import { memo, useEffect, useImperativeHandle, useRef, useState, forwardRef } from "react"
+import { select } from "d3-selection"
+import { drag } from "d3-drag"
+import { geoCentroid, geoGraticule, geoOrthographic, geoPath, geoBounds, type GeoPermissibleObjects } from "d3-geo"
+import { interpolate, interpolateRgb } from "d3-interpolate"
+import { easeCubicInOut, easeCubicOut } from "d3-ease"
+import { timer, type Timer } from "d3-timer"
+import { feature } from "topojson-client"
+import type { Feature, Geometry } from "geojson"
+import { byIsoN, byIso3, coverColor, changeColor, NO_DATA, type Row } from "@/lib/forest"
+import { useTooltip } from "./Tooltip"
 
-interface GlobeVizProps {
-  width?: number
-  height?: number
-  year?: number
-  onCountrySelect?: (country: any) => void
+export type MapMode = "2000" | "2020" | "change"
+type Country = Feature<Geometry, { name: string }> & { id: string }
+type Props = {
+  width: number
+  height: number
+  mode: MapMode
+  visible: Set<string>
+  selected: string | null
+  onSelect: (iso3: string | null) => void
+}
+export type GlobeHandle = {
+  flyTo: (lnglat: [number, number], zoom?: number) => void
+  zoomBy: (k: number) => void
+  reset: () => void
 }
 
-const GlobeViz = ({ width = 800, height = 800, year = 2000, onCountrySelect }: GlobeVizProps) => {
+const INITIAL_ROT: [number, number] = [60, -12]
+const ZOOM_MIN = 0.85, ZOOM_MAX = 8, SPIN = 0.06, FLY_MS = 1100, COLOR_MS = 650
+
+const fillFor = (mode: MapMode, r: Row | undefined) =>
+  !r ? NO_DATA : mode === "change" ? changeColor(r.change_pp) : coverColor(mode === "2000" ? r.f2000 : r.f2020)
+
+let worldPromise: Promise<Country[]> | null = null
+const loadWorld = () =>
+  (worldPromise ??= fetch("/countries-110m.json")
+    .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
+    .then(topo => (feature(topo, topo.objects.countries) as any).features as Country[]))
+
+/** Zoom que encaja un país en ~45 % del lado menor de la pantalla. */
+function fitZoom(f: Country) {
+  const [[x0, y0], [x1, y1]] = geoBounds(f)
+  const span = Math.max(x1 - x0 < 0 ? x1 - x0 + 360 : x1 - x0, (y1 - y0) * 1.4)
+  return Math.max(1.2, Math.min(ZOOM_MAX, 95 / Math.max(span, 4)))
+}
+
+const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, height, mode, visible, selected, onSelect }, ref) {
   const svgRef = useRef<SVGSVGElement>(null)
-  const [geoData, setGeoData] = useState<any>(null)
-  const [selectedCountry, setSelectedCountry] = useState<any>(null)
-  
-  // Refs for animation state
-  const projectionRef = useRef<d3.GeoProjection | null>(null)
-  const rotationRef = useRef({ x: 0, y: 0 })
-  const animationRef = useRef<number>()
-  const isDragging = useRef(false)
-  const isAnimating = useRef(false)
-  const currentScale = useRef(1)
-  const currentTranslate = useRef([0, 0])
-  const yearRef = useRef(year)
-  const selectedCountryRef = useRef<any>(null)
+  const redrawRef = useRef<() => void>(() => {})
+  const rot = useRef<[number, number]>([...INITIAL_ROT])
+  const zoom = useRef(1)
+  const userActive = useRef(false)
+  const onScreen = useRef(true)
+  const fly = useRef<Timer | null>(null)
+  const [world, setWorld] = useState<Country[] | null>(null)
+  const [error, setError] = useState(false)
+  const { show, hide } = useTooltip()
+  const onSelectRef = useRef(onSelect)
+  onSelectRef.current = onSelect
 
-  // Load geo data
+  useEffect(() => { loadWorld().then(setWorld, () => setError(true)) }, [])
+
+  const animateTo = (to: [number, number], toZoom: number) => {
+    fly.current?.stop()
+    userActive.current = true
+    const ir = interpolate(rot.current, to), iz = interpolate(zoom.current, toZoom)
+    fly.current = timer(el => {
+      const k = easeCubicInOut(Math.min(1, el / FLY_MS))
+      rot.current = ir(k) as [number, number]
+      zoom.current = iz(k)
+      redrawRef.current()
+      if (k >= 1) fly.current?.stop()
+    })
+  }
+
+  useImperativeHandle(ref, () => ({
+    flyTo: ([lng, lat], z = 1.6) => animateTo([-lng, -lat], z),
+    zoomBy: k => animateTo(rot.current, Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom.current * k))),
+    reset: () => { animateTo([...INITIAL_ROT], 1); setTimeout(() => { userActive.current = false }, FLY_MS) },
+  }), [])
+
+  // Construcción del SVG: solo cuando cambian los datos o el tamaño.
   useEffect(() => {
-    fetch("https://assets.codepen.io/911796/custom.geo.json")
-      .then(res => res.json())
-      .then(setGeoData)
-  }, [])
+    const el = svgRef.current
+    if (!world || !el || width <= 0 || height <= 0) return
+    const svg = select(el)
+    svg.selectAll("*").remove()
+    const R = Math.min(width, height) * 0.44
+    const cx = width / 2, cy = height / 2
+    const proj = geoOrthographic().translate([cx, cy]).clipAngle(90).precision(0.4)
+    const path = geoPath(proj)
 
-  // Update year ref
-  useEffect(() => {
-    yearRef.current = year
-  }, [year])
+    const defs = svg.append("defs")
+    const ocean = defs.append("radialGradient").attr("id", "ocean").attr("cx", "35%").attr("cy", "30%")
+    ocean.append("stop").attr("offset", "0%").attr("stop-color", "#1f5a43")
+    ocean.append("stop").attr("offset", "60%").attr("stop-color", "#0f2f22")
+    ocean.append("stop").attr("offset", "100%").attr("stop-color", "#06150e")
+    const shade = defs.append("radialGradient").attr("id", "shade").attr("cx", "30%").attr("cy", "25%")
+    shade.append("stop").attr("offset", "0%").attr("stop-color", "#fff").attr("stop-opacity", 0.10)
+    shade.append("stop").attr("offset", "55%").attr("stop-color", "#fff").attr("stop-opacity", 0)
+    shade.append("stop").attr("offset", "100%").attr("stop-color", "#000").attr("stop-opacity", 0.28)
+    const haloG = defs.append("radialGradient").attr("id", "halo")
+    haloG.append("stop").attr("offset", "80%").attr("stop-color", "#7ee2a8").attr("stop-opacity", 0.22)
+    haloG.append("stop").attr("offset", "100%").attr("stop-color", "#7ee2a8").attr("stop-opacity", 0)
 
-  const getColor = useCallback((value: number | undefined) => {
-    if (value === undefined) return "#1a1a1a"
-    return d3.scaleSequential(d3.interpolateGreens).domain([0, 100])(value)
-  }, [])
+    const halo = svg.append("circle").attr("cx", cx).attr("cy", cy).attr("fill", "url(#halo)").style("pointer-events", "none")
+    const sphere = svg.append("path").datum({ type: "Sphere" } as GeoPermissibleObjects)
+      .attr("fill", "url(#ocean)").on("click", () => onSelectRef.current(null))
+    const grat = svg.append("path").datum(geoGraticule().step([15, 15])())
+      .attr("fill", "none").attr("stroke", "#7ee2a8").attr("stroke-opacity", 0.07).style("pointer-events", "none")
+    const countries = svg.append("g").selectAll<SVGPathElement, Country>("path").data(world).join("path")
+      .attr("class", "country")
+      .style("cursor", d => (byIsoN.has(d.id) ? "pointer" : "default"))
+      .on("mouseenter", function (_e, d) {
+        if (!byIsoN.has(d.id)) return
+        select(this).raise().classed("is-hover", true)
+      })
+      .on("mousemove", (e: MouseEvent, d) => { const r = byIsoN.get(d.id); if (r) show(r, e) })
+      .on("mouseleave", function () { select(this).classed("is-hover", false); hide() })
+      .on("click", (e: MouseEvent, d) => {
+        e.stopPropagation()
+        const r = byIsoN.get(d.id)
+        if (r) onSelectRef.current(r.iso3)
+      })
+    const gloss = svg.append("path").datum({ type: "Sphere" } as GeoPermissibleObjects)
+      .attr("fill", "url(#shade)").style("pointer-events", "none")
+    const rim = svg.append("path").datum({ type: "Sphere" } as GeoPermissibleObjects)
+      .attr("fill", "none").attr("stroke", "#7ee2a8").attr("stroke-opacity", 0.35).style("pointer-events", "none")
 
-  const normalizeCountryName = useCallback((name: string | null | undefined) => {
-    if (!name) return ""
-    return name.toLowerCase().replace(/[^a-z0-9]/g, "")
-  }, [])
-
-  // Start auto rotation
-  const startRotation = useCallback(() => {
-    if (animationRef.current) cancelAnimationFrame(animationRef.current)
-    
-    let lastTime = performance.now()
-    const animate = (time: number) => {
-      if (projectionRef.current && !isDragging.current && !isAnimating.current && !selectedCountryRef.current) {
-        const delta = (time - lastTime) / 16
-        rotationRef.current.x += 0.1 * delta
-        projectionRef.current.rotate([rotationRef.current.x, rotationRef.current.y])
-        
-        if (svgRef.current) {
-          const path = d3.geoPath().projection(projectionRef.current)
-          d3.select(svgRef.current).selectAll("path").attr("d", path as any)
-        }
-      }
-      lastTime = time
-      animationRef.current = requestAnimationFrame(animate)
+    const redraw = () => {
+      proj.rotate(rot.current).scale(R * zoom.current)
+      sphere.attr("d", path); grat.attr("d", path); countries.attr("d", path)
+      gloss.attr("d", path); rim.attr("d", path)
+      halo.attr("r", R * zoom.current * 1.12)
     }
-    animate(performance.now())
-  }, [])
+    redrawRef.current = redraw
+    redraw()
 
-  // Deselect and reset to initial view with rotation
-  const handleDeselect = useCallback(() => {
-    if (!svgRef.current || !projectionRef.current) return
-    
-    selectedCountryRef.current = null
-    setSelectedCountry(null)
-    onCountrySelect?.(null)
-    isAnimating.current = true
+    svg.call(
+      drag<SVGSVGElement, unknown>()
+        .on("start", () => { fly.current?.stop(); userActive.current = true; hide(); svg.classed("dragging", true) })
+        .on("drag", e => {
+          const k = 0.3 / zoom.current
+          rot.current = [rot.current[0] + e.dx * k, Math.max(-85, Math.min(85, rot.current[1] - e.dy * k))]
+          redraw()
+        })
+        .on("end", () => svg.classed("dragging", false)),
+    )
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      fly.current?.stop()
+      zoom.current = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom.current * Math.exp(-e.deltaY * 0.0015)))
+      userActive.current = true
+      redraw()
+    }
+    el.addEventListener("wheel", onWheel, { passive: false })
 
-    const initialScale = currentScale.current
-    const initialTranslate = [...currentTranslate.current]
-    const initialRotation = projectionRef.current.rotate()
-    const targetRotation = [0, 0, 0] // Reset rotation to initial
-    const duration = 800
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const io = new IntersectionObserver(([e]) => { onScreen.current = e.isIntersecting })
+    io.observe(el)
+    const spin = timer(() => {
+      if (userActive.current || reduce || !onScreen.current) return
+      rot.current = [rot.current[0] + SPIN, rot.current[1]]
+      redraw()
+    })
+    return () => {
+      spin.stop(); io.disconnect()
+      el.removeEventListener("wheel", onWheel)
+      svg.on(".drag", null)
+    }
+  }, [world, width, height, show, hide])
 
-    d3.select(svgRef.current)
-      .transition()
-      .duration(duration)
-      .ease(d3.easeCubicOut)
-      .tween("reset-view", () => {
-        const rotInterp = d3.interpolate(initialRotation, targetRotation)
-        
-        return (t: number) => {
-          // Reset zoom
-          currentScale.current = initialScale + (1 - initialScale) * t
-          currentTranslate.current = [
-            initialTranslate[0] * (1 - t),
-            initialTranslate[1] * (1 - t)
-          ]
-          d3.select(svgRef.current!)
-            .select("g")
-            .attr("transform", `translate(${currentTranslate.current[0]},${currentTranslate.current[1]}) scale(${currentScale.current})`)
-          
-          // Reset rotation
-          const rot = rotInterp(t)
-          rotationRef.current = { x: rot[0], y: rot[1] }
-          projectionRef.current!.rotate(rot)
-          
-          // Update paths
-          const path = d3.geoPath().projection(projectionRef.current!)
-          d3.select(svgRef.current!).selectAll("path").attr("d", path as any)
-        }
-      })
-      .on("end", () => {
-        isAnimating.current = false
-        currentScale.current = 1
-        currentTranslate.current = [0, 0]
-        rotationRef.current = { x: 0, y: 0 }
-        // Resume rotation
-        startRotation()
-      })
-  }, [onCountrySelect, startRotation])
-
-  // Zoom to country
-  const zoomToCountry = useCallback((d: any, countryData: any) => {
-    if (!projectionRef.current || !svgRef.current) return
-
-    // If same country, deselect
-    if (selectedCountryRef.current?.country_name === countryData.country_name) {
-      handleDeselect()
+  // Color con transición suave al cambiar de año o de métrica.
+  const firstPaint = useRef(true)
+  useEffect(() => {
+    if (!svgRef.current || !world) return
+    const paths = select(svgRef.current).selectAll<SVGPathElement, Country>("path.country")
+    const targets = paths.nodes().map(n => fillFor(mode, byIsoN.get((select(n).datum() as Country).id)))
+    if (firstPaint.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      paths.attr("fill", (_d, i) => targets[i])
+      firstPaint.current = false
       return
     }
-
-    selectedCountryRef.current = countryData
-    setSelectedCountry(countryData)
-    onCountrySelect?.(countryData)
-    isAnimating.current = true
-
-    // Stop rotation
-    if (animationRef.current) cancelAnimationFrame(animationRef.current)
-
-    const centroid = d3.geoCentroid(d)
-    const targetRotation = [-centroid[0], -centroid[1]]
-    const startRot = projectionRef.current.rotate()
-    
-    // Calculate optimal zoom based on country bounds
-    const tempProjection = d3.geoOrthographic()
-      .scale(projectionRef.current.scale())
-      .translate([width / 2, height / 2])
-      .rotate(targetRotation)
-    
-    const bounds = d3.geoPath().projection(tempProjection).bounds(d)
-    const dx = bounds[1][0] - bounds[0][0]
-    const dy = bounds[1][1] - bounds[0][1]
-    const centerX = (bounds[0][0] + bounds[1][0]) / 2
-    const centerY = (bounds[0][1] + bounds[1][1]) / 2
-    
-    // Calculate scale to fit country with padding
-    const padding = 0.3
-    const scaleX = (width * (1 - padding)) / dx
-    const scaleY = (height * (1 - padding)) / dy
-    const targetScale = Math.min(scaleX, scaleY, 5)
-    
-    // Calculate translate to center the country
-    const targetTranslate = [
-      width / 2 - centerX * targetScale,
-      height / 2 - centerY * targetScale
-    ]
-
-    const startScale = currentScale.current
-    const startTranslate = [...currentTranslate.current]
-    const duration = 1000
-
-    d3.select(svgRef.current)
-      .transition()
-      .duration(duration)
-      .ease(d3.easeCubicInOut)
-      .tween("focus", () => {
-        const rotInterp = d3.interpolate(startRot, targetRotation)
-        const scaleInterp = d3.interpolate(startScale, targetScale)
-        const transInterp = d3.interpolate(startTranslate, targetTranslate)
-
-        return (t: number) => {
-          // Update rotation
-          const rot = rotInterp(t)
-          rotationRef.current = { x: rot[0], y: rot[1] }
-          projectionRef.current!.rotate(rot)
-
-          // Update paths
-          const path = d3.geoPath().projection(projectionRef.current!)
-          d3.select(svgRef.current!).selectAll("path").attr("d", path as any)
-
-          // Update zoom
-          currentScale.current = scaleInterp(t)
-          currentTranslate.current = transInterp(t)
-          d3.select(svgRef.current!)
-            .select("g")
-            .attr("transform", `translate(${currentTranslate.current[0]},${currentTranslate.current[1]}) scale(${currentScale.current})`)
-        }
-      })
-      .on("end", () => {
-        isAnimating.current = false
-      })
-  }, [handleDeselect, onCountrySelect, width, height])
-
-  // Main setup effect
-  useEffect(() => {
-    if (!geoData || !svgRef.current) return
-
-    const svg = d3.select(svgRef.current)
-    svg.selectAll("*").remove()
-
-    projectionRef.current = d3.geoOrthographic()
-      .scale(height * 0.45)
-      .translate([width / 2, height / 2])
-
-    const path = d3.geoPath().projection(projectionRef.current)
-    const g = svg.append("g")
-
-    // Defs for glow and ocean pattern
-    const defs = svg.append("defs")
-    
-    // Glow filter
-    const filter = defs.append("filter").attr("id", "glow")
-    filter.append("feGaussianBlur").attr("stdDeviation", "2.5").attr("result", "coloredBlur")
-    const feMerge = filter.append("feMerge")
-    feMerge.append("feMergeNode").attr("in", "coloredBlur")
-    feMerge.append("feMergeNode").attr("in", "SourceGraphic")
-
-    // Radial gradient for ocean - professional deep blue
-    const oceanGradient = defs.append("radialGradient")
-      .attr("id", "oceanGradient")
-      .attr("cx", "35%")
-      .attr("cy", "35%")
-      .attr("r", "65%")
-    oceanGradient.append("stop")
-      .attr("offset", "0%")
-      .attr("stop-color", "rgba(15, 45, 80, 0.85)")
-    oceanGradient.append("stop")
-      .attr("offset", "100%")
-      .attr("stop-color", "rgba(5, 20, 45, 0.95)")
-
-    // Ocean sphere with gradient
-    g.append("circle")
-      .attr("cx", width / 2)
-      .attr("cy", height / 2)
-      .attr("r", projectionRef.current.scale())
-      .attr("fill", "url(#oceanGradient)")
-      .style("cursor", "pointer")
-      .on("click", () => {
-        if (selectedCountryRef.current) handleDeselect()
-      })
-
-    // Graticule - professional latitude/longitude lines
-    const graticule = d3.geoGraticule()
-      .step([20, 20])
-    
-    g.append("path")
-      .datum(graticule())
-      .attr("class", "graticule")
-      .attr("d", path)
-      .attr("fill", "none")
-      .attr("stroke", "rgba(60, 120, 160, 0.25)")
-      .attr("stroke-width", "0.5")
-      .style("pointer-events", "none")
-
-    // Outer ring
-    g.append("circle")
-      .attr("cx", width / 2)
-      .attr("cy", height / 2)
-      .attr("r", projectionRef.current.scale())
-      .attr("fill", "none")
-      .attr("stroke", "rgba(80, 140, 180, 0.4)")
-      .attr("stroke-width", "1.5")
-      .style("pointer-events", "none")
-
-    // Prepare data
-    const forestDataMap = new Map(forestData.map(d => [normalizeCountryName(d.country_name), d]))
-    const features = geoData.features.map((feature: any) => {
-      const normalizedName = normalizeCountryName(feature.properties?.name)
-      const countryData = forestDataMap.get(normalizedName) || 
-        forestData.find(d => d.country_code === feature.properties?.formal_en)
-      return { ...feature, properties: { ...feature.properties, forestData: countryData } }
+    const from = paths.nodes().map(n => n.getAttribute("fill") ?? NO_DATA)
+    const ips = from.map((c, i) => interpolateRgb(c, targets[i]))
+    const t = timer(el => {
+      const k = easeCubicOut(Math.min(1, el / COLOR_MS))
+      paths.attr("fill", (_d, i) => ips[i](k))
+      if (k >= 1) t.stop()
     })
+    return () => t.stop()
+  }, [world, width, height, mode])
 
-    // Countries
-    g.selectAll("path.country")
-      .data(features)
-      .enter()
-      .append("path")
-      .attr("class", "country")
-      .attr("d", path)
-      .attr("fill", (d: any) => getColor(d.properties?.forestData?.[`forest_${yearRef.current}`]))
-      .attr("stroke", "#000")
-      .attr("stroke-width", "0.5")
-      .attr("opacity", 0.8)
-      .style("cursor", "pointer")
-      .on("mouseover", function() {
-        d3.select(this).attr("stroke", "#fff").attr("stroke-width", "1").attr("opacity", 1)
-      })
-      .on("mouseout", function() {
-        d3.select(this).attr("stroke", "#000").attr("stroke-width", "0.5").attr("opacity", 0.8)
-      })
-      .on("click", (event, d: any) => {
-        event.stopPropagation()
-        if (d.properties.forestData) {
-          zoomToCountry(d, d.properties.forestData)
-        }
-      })
-
-    // Drag
-    let prevPos = { x: 0, y: 0 }
-    const drag = d3.drag()
-      .on("start", (e) => { isDragging.current = true; prevPos = { x: e.x, y: e.y } })
-      .on("drag", (e) => {
-        if (!projectionRef.current) return
-        rotationRef.current.x += (e.x - prevPos.x) * 0.5
-        rotationRef.current.y = Math.max(-90, Math.min(90, rotationRef.current.y - (e.y - prevPos.y) * 0.5))
-        projectionRef.current.rotate([rotationRef.current.x, rotationRef.current.y])
-        g.selectAll("path").attr("d", path as any)
-        prevPos = { x: e.x, y: e.y }
-      })
-      .on("end", () => { isDragging.current = false })
-
-    svg.call(drag as any)
-    startRotation()
-
-    return () => { if (animationRef.current) cancelAnimationFrame(animationRef.current) }
-  }, [geoData, width, height, getColor, normalizeCountryName, startRotation, zoomToCountry, handleDeselect])
-
-  // Update colors on year change
+  // Filtro y selección.
   useEffect(() => {
-    if (!svgRef.current) return
-    d3.select(svgRef.current)
-      .selectAll("path.country")
-      .attr("fill", (d: any) => getColor(d.properties?.forestData?.[`forest_${year}`]))
-  }, [year, getColor])
+    if (!svgRef.current || !world) return
+    select(svgRef.current).selectAll<SVGPathElement, Country>("path.country")
+      .each(function (d) {
+        const r = byIsoN.get(d.id)
+        const isSel = !!r && r.iso3 === selected
+        select(this)
+          .classed("is-dim", !!r && !visible.has(r.iso3))
+          .classed("is-selected", isSel)
+        if (isSel) select(this).raise()
+      })
+  }, [world, width, height, visible, selected])
+
+  // Volar y acercarse al país seleccionado.
+  useEffect(() => {
+    if (!selected || !world) return
+    const f = world.find(w => byIsoN.get(w.id)?.iso3 === selected)
+    const r = byIso3.get(selected)
+    const c = f ? geoCentroid(f) : r?.lng != null && r.lat != null ? [r.lng, r.lat] : null
+    if (!c) return
+    animateTo([-c[0], -c[1]], f ? fitZoom(f) : 3)
+  }, [selected, world])
+
+  // Teclado: flechas giran, +/− acercan, Esc deselecciona.
+  const onKey = (e: React.KeyboardEvent) => {
+    const step = 8 / zoom.current
+    const moves: Record<string, [number, number]> = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }
+    if (moves[e.key]) {
+      e.preventDefault(); userActive.current = true
+      rot.current = [rot.current[0] + moves[e.key][0], Math.max(-85, Math.min(85, rot.current[1] + moves[e.key][1]))]
+      redrawRef.current()
+    } else if (e.key === "+" || e.key === "=") { zoom.current = Math.min(ZOOM_MAX, zoom.current * 1.2); redrawRef.current() }
+    else if (e.key === "-") { zoom.current = Math.max(ZOOM_MIN, zoom.current / 1.2); redrawRef.current() }
+    else if (e.key === "Escape") onSelect(null)
+  }
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center">
-      <svg
-        ref={svgRef}
-        width={width}
-        height={height}
-        className="bg-transparent"
-        style={{ maxWidth: "100%", height: "auto", position: "relative", zIndex: 2 }}
-      />
-      
-      {/* Botón Reiniciar */}
-      <div className="absolute top-4 left-4" style={{ zIndex: 10 }}>
-        <Button
-          onClick={handleDeselect}
-          className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md transition-all duration-300"
-        >
-          Reiniciar Vista
-        </Button>
-      </div>
-
-      {/* Información del País */}
-      {selectedCountry && (
-        <Card className="absolute top-4 right-4 w-72 bg-black/30 backdrop-blur-md border-white/10 text-white p-4 rounded-xl" style={{ zIndex: 10 }}>
-          <div className="flex justify-between items-start mb-2">
-            <h3 className="text-lg font-bold">{selectedCountry.country_name}</h3>
-            <Button variant="ghost" size="icon" onClick={handleDeselect}>
-              <X className="h-4 w-4" />
-            </Button>
-          </div>
-          <div className="space-y-2">
-            <div>
-              <div className="text-sm text-gray-400">Cobertura Forestal {year}</div>
-              <div className="text-2xl font-bold">{selectedCountry[`forest_${year}`]?.toFixed(2)}%</div>
-            </div>
-            <div>
-              <div className="text-sm text-gray-400">Cambio 2000-2020</div>
-              <div className={`text-lg font-semibold ${
-                selectedCountry.forest_trend > 0 ? "text-green-400" :
-                selectedCountry.forest_trend < 0 ? "text-red-400" : "text-gray-400"
-              }`}>
-                {selectedCountry.forest_trend > 0 ? "+" : ""}
-                {selectedCountry.forest_trend?.toFixed(2)}%
-              </div>
-            </div>
-          </div>
-        </Card>
-      )}
-    </div>
+    <>
+      {error && <p className="absolute inset-0 grid place-items-center text-amber-200 text-sm">No se pudo cargar el mapa base.</p>}
+      {!world && !error && <div className="absolute inset-0 grid place-items-center text-moss-300 animate-pulse">Cargando globo…</div>}
+      <svg ref={svgRef} width={width} height={height} role="application" tabIndex={0} onKeyDown={onKey}
+        aria-label="Globo interactivo de cobertura forestal. Arrastra o usa las flechas para girar; rueda o más y menos para acercar; Escape para deseleccionar."
+        className="globe absolute inset-0 touch-none select-none focus:outline-none" />
+    </>
   )
-}
+})
 
-export default GlobeViz
+export default memo(GlobeViz)

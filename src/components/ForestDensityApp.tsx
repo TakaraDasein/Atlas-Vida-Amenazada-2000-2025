@@ -1,122 +1,101 @@
-import { useState, useEffect } from "react"
-import GlobeViz from "./GlobeViz"
-import Particles from "./Particles"
-import { Card } from "./ui/card"
-import { Button } from "./ui/button"
-import { Info } from "lucide-react"
+import { useCallback, useRef, useState } from "react"
+import { ChevronDown, Minus, Plus, RotateCcw } from "lucide-react"
+import GlobeViz, { type GlobeHandle, type MapMode } from "./GlobeViz"
+import { RankingChart, ScatterChart } from "./Charts"
+import { TooltipProvider } from "./Tooltip"
+import FilterBar from "./sections/FilterBar"
+import { CountryCard, Hint, Legend } from "./sections/SidePanel"
+import { Footer, HeroText, QualityPanel, RegionCards, Sources } from "./sections/StaticSections"
+import { byIso3, regionCenter, type RegionKey } from "@/lib/forest"
+import { useFilters } from "@/lib/useFilters"
+import { useSize, useWidth } from "@/lib/useWidth"
 
 export default function ForestDensityApp() {
-  const [year, setYear] = useState(2000)
-  const [selectedCountry, setSelectedCountry] = useState<any>(null)
-  const [dimensions, setDimensions] = useState({ width: 800, height: 800 })
+  const [mode, setMode] = useState<MapMode>("2020")
+  const [selected, setSelected] = useState<string | null>(null)
+  const f = useFilters()
+  const globe = useRef<GlobeHandle>(null)
+  const [stageRef, stage] = useSize<HTMLElement>()
+  const [rankRef, rankW] = useWidth<HTMLDivElement>()
+  const [scatRef, scatW] = useWidth<HTMLDivElement>()
 
-  useEffect(() => {
-    const updateDimensions = () => {
-      const width = Math.min(window.innerWidth, 800)
-      const height = Math.min(window.innerHeight - 80, 800)
-      setDimensions({ width, height })
-    }
-
-    updateDimensions()
-    window.addEventListener("resize", updateDimensions)
-    return () => window.removeEventListener("resize", updateDimensions)
+  /** Clic sobre el país ya seleccionado lo deselecciona; `null` siempre deselecciona. */
+  const onSelect = useCallback((iso3: string | null) => setSelected(s => (s === iso3 ? null : iso3)), [])
+  /** Seleccionar desde fuera del globo: sube al globo y vuela al país. */
+  const pick = useCallback((iso3: string) => {
+    setSelected(iso3)
+    document.getElementById("globo")?.scrollIntoView({ behavior: "smooth" })
   }, [])
-
-  const handleYearChange = (newYear: number) => {
-    setYear(newYear)
-  }
+  const close = useCallback(() => setSelected(null), [])
+  const onRegion = useCallback((k: RegionKey, added: boolean) => {
+    if (!added) return
+    setSelected(null)
+    globe.current?.flyTo(regionCenter[k], 1.5)
+  }, [])
+  const pickRegion = useCallback((k: RegionKey) => {
+    f.onlyRegion(k)
+    setSelected(null)
+    document.getElementById("globo")?.scrollIntoView({ behavior: "smooth" })
+    globe.current?.flyTo(regionCenter[k], 1.5)
+  }, [f.onlyRegion])
+  const sel = selected ? byIso3.get(selected) ?? null : null
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <Particles />
-      <header className="fixed top-0 w-full z-50 bg-black/30 backdrop-blur-md border-b border-white/10">
-        <div className="container mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center">
-          <div className="mb-4 sm:mb-0">
-            <h1 className="text-2xl font-bold">Densidad Forestal Global</h1>
-            <p className="text-sm text-gray-400">Visualizando la cobertura forestal mundial</p>
-          </div>
-          <div className="flex items-center gap-4">
-            <Button
-              variant={year === 2000 ? "default" : "outline"}
-              onClick={() => handleYearChange(2000)}
-              className={`px-6 py-2 rounded-full backdrop-blur-md transition-all duration-300 ${
-                year === 2000 
-                  ? "bg-green-500 text-white shadow-lg shadow-green-500/50 ring-2 ring-green-400" 
-                  : "bg-white/10 hover:bg-white/20 text-white/70"
-              }`}
-            >
-              2000
-            </Button>
-            <Button
-              variant={year === 2020 ? "default" : "outline"}
-              onClick={() => handleYearChange(2020)}
-              className={`px-6 py-2 rounded-full backdrop-blur-md transition-all duration-300 ${
-                year === 2020 
-                  ? "bg-green-500 text-white shadow-lg shadow-green-500/50 ring-2 ring-green-400" 
-                  : "bg-white/10 hover:bg-white/20 text-white/70"
-              }`}
-            >
-              2020
-            </Button>
-          </div>
-        </div>
-      </header>
+    <TooltipProvider>
+      <div className="forest-bg text-cream pb-28">
+        {/* ─── Escenario: el globo ocupa toda la pantalla ─── */}
+        <section id="globo" ref={stageRef} className="stage" aria-label="Globo de cobertura forestal">
+          <div className="stage-glow" aria-hidden />
+          <GlobeViz ref={globe} width={stage.width} height={stage.height} mode={mode}
+            visible={f.visible} selected={selected} onSelect={onSelect} />
 
-      <main className="pt-[80px] relative flex items-center justify-center min-h-[calc(100vh-80px)]">
-        <GlobeViz
-          width={dimensions.width}
-          height={dimensions.height}
-          year={year}
-          onCountrySelect={setSelectedCountry}
-        />
+          <img src="/animals/toucan.webp" alt="" aria-hidden className="cutout absolute right-[3%] top-[6%] w-28 md:w-44 -scale-x-100 float-slow hidden sm:block" />
+          <img src="/animals/jaguar.webp" alt="" aria-hidden className="cutout absolute left-[2%] bottom-[10%] w-48 md:w-72 xl:w-80 hidden md:block z-[5]" />
 
-        <Card className="fixed bottom-4 left-4 w-64 bg-black/30 backdrop-blur-md border-white/10 text-white p-4 rounded-xl">
-          <h3 className="font-medium mb-2">Densidad Forestal</h3>
-          <div className="flex flex-col space-y-1">
-            <div className="flex items-center">
-              <div className="w-4 h-4 bg-green-900 mr-2 rounded-sm"></div>
-              <span>80-100%</span>
-            </div>
-            <div className="flex items-center">
-              <div className="w-4 h-4 bg-green-700 mr-2 rounded-sm"></div>
-              <span>60-80%</span>
-            </div>
-            <div className="flex items-center">
-              <div className="w-4 h-4 bg-green-500 mr-2 rounded-sm"></div>
-              <span>40-60%</span>
-            </div>
-            <div className="flex items-center">
-              <div className="w-4 h-4 bg-green-300 mr-2 rounded-sm"></div>
-              <span>20-40%</span>
-            </div>
-            <div className="flex items-center">
-              <div className="w-4 h-4 bg-green-100 mr-2 rounded-sm"></div>
-              <span>0-20%</span>
-            </div>
-            <div className="flex items-center">
-              <div className="w-4 h-4 bg-gray-700 mr-2 rounded-sm"></div>
-              <span>Sin datos</span>
-            </div>
-          </div>
-        </Card>
+          <div className="stage-scrim" aria-hidden />
+          <div className="absolute left-5 md:left-10 top-6 md:top-10 z-10"><HeroText /></div>
 
-        <Card className="fixed bottom-4 right-4 w-72 bg-black/30 backdrop-blur-md border-white/10 text-white p-4 rounded-xl">
-          <div className="flex items-start gap-2">
-            <Info className="w-5 h-5 mt-0.5 flex-shrink-0" />
-            <div>
-              <h3 className="font-medium mb-2">Sobre esta visualización</h3>
-              <p className="text-sm text-gray-300 mb-3">
-                Los colores representan el porcentaje de densidad forestal. Haz clic en los países para ver información detallada. Usa los botones para cambiar entre datos de 2000 y 2020. Arrastra para rotar, desplaza para hacer zoom.
-              </p>
-              <div className="text-xs text-gray-400 border-t border-white/10 pt-2">
-                <p className="font-medium text-gray-300 mb-1">Fuentes de datos:</p>
-                <p>FAO - Global Forest Resources Assessment</p>
-                <p>World Bank Open Data</p>
-              </div>
-            </div>
+          <aside className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 w-[min(330px,calc(100%-2rem))] hidden sm:flex flex-col gap-3" aria-live="polite">
+            {sel ? <CountryCard r={sel} onClose={close} /> : <Hint />}
+            <Legend mode={mode} />
+          </aside>
+
+          <div className="absolute right-4 md:right-8 bottom-28 z-10 flex flex-col gap-1.5" role="group" aria-label="Controles del globo">
+            <button type="button" className="ctrl has-tip tip-left" data-tip="Acercar" aria-label="Acercar" onClick={() => globe.current?.zoomBy(1.5)}><Plus className="w-4 h-4" /></button>
+            <button type="button" className="ctrl has-tip tip-left" data-tip="Alejar" aria-label="Alejar" onClick={() => globe.current?.zoomBy(1 / 1.5)}><Minus className="w-4 h-4" /></button>
+            <button type="button" className="ctrl has-tip tip-left" data-tip="Vista inicial" aria-label="Vista inicial" onClick={() => { setSelected(null); globe.current?.reset() }}><RotateCcw className="w-4 h-4" /></button>
           </div>
-        </Card>
-      </main>
-    </div>
+
+          <a href="#analisis" className="absolute left-1/2 -translate-x-1/2 bottom-24 z-10 text-moss-300 hover:text-leaf flex flex-col items-center text-[11px] gap-0.5">
+            Análisis<ChevronDown className="w-4 h-4 animate-bounce" aria-hidden />
+          </a>
+
+          {/* Ficha en móvil: debajo, a ancho completo */}
+          {sel && <div className="sm:hidden absolute inset-x-3 bottom-24 z-20"><CountryCard r={sel} onClose={close} /></div>}
+        </section>
+
+        <FilterBar f={f} mode={mode} setMode={setMode} onRegion={onRegion} onPick={pick} />
+
+        <main id="analisis" className="container py-14 space-y-12">
+          <section className="grid lg:grid-cols-2 gap-6">
+            <div className="panel p-5">
+              <h2 className="h2">Quién pierde y quién gana</h2>
+              <p className="sub">Diez mayores caídas y subidas, en puntos porcentuales (pp) de superficie terrestre. Se usa pp y no % relativo porque un país con 0,1 % de bosque que pierde 0,1 aparece como −100 %.</p>
+              <div ref={rankRef} className="mt-3"><RankingChart data={f.filtered} selected={selected} onSelect={pick} width={rankW} /></div>
+            </div>
+            <div className="panel p-5">
+              <h2 className="h2">2000 frente a 2020</h2>
+              <p className="sub">Cada punto es un país; el tamaño es su superficie de bosque y el color su región. Bajo la diagonal, perdió cobertura.</p>
+              <div ref={scatRef} className="mt-3"><ScatterChart data={f.filtered} selected={selected} onSelect={pick} width={scatW} /></div>
+            </div>
+          </section>
+
+          <RegionCards onPick={pickRegion} />
+          <QualityPanel onSelect={pick} />
+          <Sources />
+        </main>
+        <Footer />
+      </div>
+    </TooltipProvider>
   )
 }
