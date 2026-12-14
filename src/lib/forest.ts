@@ -1,6 +1,6 @@
 import { sum } from "d3-array"
-import { scaleDiverging, scaleSequential } from "d3-scale"
-import { interpolateBrBG, interpolateYlGn } from "d3-scale-chromatic"
+import { scaleDiverging, scaleSequential, scaleSequentialLog } from "d3-scale"
+import { interpolateBrBG, interpolateYlGn, interpolateYlOrRd } from "d3-scale-chromatic"
 import raw from "@/data/forest.json"
 import {
   Palmtree, TreePine, TreeDeciduous, Sun, Leaf, Waves, MountainSnow,
@@ -33,6 +33,8 @@ export type Row = {
   v0_2000: number | null
   v0_2020: number | null
   flags: Flag[]
+  /** Especies amenazadas (Lista Roja UICN vía Banco Mundial): mamíferos, aves, peces, plantas. */
+  species: { mam?: number; bir?: number; fsh?: number; plt?: number; year: number } | null
 }
 
 export type Region = {
@@ -98,9 +100,9 @@ export const REGIONS: Region[] = [
 export const regionByKey = Object.fromEntries(REGIONS.map(r => [r.key, r])) as Record<RegionKey, Region>
 
 export const TRENDS: { key: TrendKey; label: string; icon: LucideIcon; color: string; hint: string }[] = [
-  { key: "loss", label: "Pérdida", icon: TrendingDown, color: "#c8763a", hint: `Bajó ${STABLE_PP} pp o más entre 2000 y 2020` },
-  { key: "stable", label: "Estable", icon: Minus, color: "#9fb8a6", hint: `Cambio menor de ${STABLE_PP} pp` },
-  { key: "gain", label: "Ganancia", icon: TrendingUp, color: "#4cc38a", hint: `Subió ${STABLE_PP} pp o más` },
+  { key: "loss", label: "Pérdida", icon: TrendingDown, color: "#c8763a", hint: `Bosque: bajó ${STABLE_PP} pp o más entre 2000 y 2020` },
+  { key: "stable", label: "Estable", icon: Minus, color: "#9fb8a6", hint: `Bosque: cambio menor de ${STABLE_PP} pp` },
+  { key: "gain", label: "Ganancia", icon: TrendingUp, color: "#4cc38a", hint: `Bosque: subió ${STABLE_PP} pp o más` },
 ]
 export const trendByKey = Object.fromEntries(TRENDS.map(t => [t.key, t])) as Record<TrendKey, (typeof TRENDS)[number]>
 
@@ -139,6 +141,12 @@ export const maxKm2 = Math.max(...rows.map(r => r.km2_2020 ?? 0))
 export const COVER_MAX = 85
 export const CHANGE_MAX = 15
 export const NO_DATA = "#24342b"
+/** Total de especies amenazadas (fauna + plantas). */
+export const speciesTotal = (r: Row) =>
+  r.species ? (r.species.mam ?? 0) + (r.species.bir ?? 0) + (r.species.fsh ?? 0) + (r.species.plt ?? 0) : null
+export const SPECIES_MAX = Math.max(...rows.map(r => speciesTotal(r) ?? 0))
+// Escala logarítmica: los valores van de 1 a más de 3.000 especies.
+export const speciesColor = scaleSequentialLog((t: number) => interpolateYlOrRd(0.1 + t * 0.85)).domain([5, SPECIES_MAX]).clamp(true)
 export const coverColor = scaleSequential(interpolateYlGn).domain([0, COVER_MAX]).clamp(true)
 // Se recortan los extremos de BrBG: casi negros, se perdían sobre el fondo oscuro.
 export const changeColor = scaleDiverging((t: number) => interpolateBrBG(0.1 + t * 0.8)).domain([-CHANGE_MAX, 0, CHANGE_MAX]).clamp(true)

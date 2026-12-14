@@ -41,6 +41,22 @@
   .country.is-hover { stroke: #f3f1e4; stroke-width: 1.2; }
   .country.is-selected { stroke: #fff7d6; stroke-width: 2; filter: drop-shadow(0 0 6px rgba(255, 247, 214, 0.6)); }
 
+  /* ── Marcadores de sitios ── */
+  .site .site-dot { stroke: #0b1f17; stroke-width: 1.5; transition: r 0.2s; }
+  .site .site-pulse { fill: none; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  .site:hover .site-dot, .site.is-active .site-dot { r: 8; stroke: #fff7d6; stroke-width: 2; }
+  .site.is-active .site-pulse { animation-duration: 1.2s; stroke-width: 2.5; }
+  @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+
+  /* ── Carrusel vertical ── */
+  .carousel { width: 100%; }
+  .carousel-list { scrollbar-width: thin; scrollbar-color: rgba(126, 226, 168, 0.3) transparent; }
+  .site-card {
+    @apply rounded-xl border border-white/10 bg-forest-950/60 overflow-hidden transition duration-300;
+  }
+  .site-card:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .site-card.is-active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 12px 30px -12px var(--accent); }
+
   /* ── Superficies ── */
   .panel { @apply rounded-2xl border border-white/10 bg-forest-900/60 backdrop-blur-sm; }
   .panel-solid { @apply rounded-xl border border-white/10 bg-forest-950/95 shadow-2xl backdrop-blur; }
@@ -93,6 +109,7 @@
     @apply absolute left-1/2 bottom-full mb-2.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-cream px-2 py-1
            text-[11px] font-medium text-forest-950 opacity-0 pointer-events-none transition z-50 shadow-lg;
   }
+  .has-tip.tip-below::after { @apply bottom-auto top-full mb-0 mt-2; }
   .has-tip.tip-left::after { @apply left-auto right-full bottom-auto top-1/2 mb-0 mr-2.5 -translate-y-1/2 translate-x-0; }
   .has-tip:hover::after, .has-tip:focus-visible::after { opacity: 1; }
 }
@@ -101,3 +118,16 @@
   *, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ───── atlas: cambio de eje ───── */
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+.fade-in { animation: fade-in .45s ease-out both }
+.switcher { @apply flex items-center gap-1 rounded-full p-1 bg-[#0b1f17]/70 backdrop-blur-md border border-white/10 shadow-lg; }
+.switcher button { @apply flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-moss-200 transition-colors whitespace-nowrap; }
+.switcher button:hover { @apply bg-white/10 text-cream; }
+.switcher button[aria-pressed="true"] { @apply text-[#0b1f17] font-medium; }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none } }
+/* Los paneles dentro de rejillas pueden encogerse: los selectores largos hacen scroll en vez de desbordar. */
+.grid > .panel, .panel { min-width: 0; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

@@ -3,7 +3,8 @@
 Fuente primaria: Banco Mundial, WDI, indicadores
   AG.LND.FRST.ZS  (área forestal, % de la superficie terrestre)
   AG.LND.FRST.K2  (área forestal, km²)
-ambos derivados de FAO, Global Forest Resources Assessment (FRA).
+ambos derivados de FAO, Global Forest Resources Assessment (FRA), y
+  EN.MAM/BIR/FSH/HPT.THRD.NO (especies amenazadas, Lista Roja de la UICN).
 
 Fuente secundaria: src/data/forest_density_v0.json (versión original del
 proyecto, sin procedencia documentada). Solo se usa cuando el Banco Mundial
@@ -53,7 +54,17 @@ def indicator(code):
     return out
 
 
+SPECIES = {"mam": "EN.MAM.THRD.NO", "bir": "EN.BIR.THRD.NO", "fsh": "EN.FSH.THRD.NO", "plt": "EN.HPT.THRD.NO"}
+
+
+def latest(code):
+    """Último valor disponible por país (especies amenazadas UICN, publicadas por el BM)."""
+    rows = get(f"{WB}/country/all/indicator/{code}?format=json&per_page=20000&mrnev=1")[1]
+    return {r["countryiso3code"]: (r["value"], int(r["date"])) for r in rows if r["value"] is not None}
+
+
 def main():
+    sp = {k: latest(code) for k, code in SPECIES.items()}
     pct = indicator("AG.LND.FRST.ZS")
     km2 = indicator("AG.LND.FRST.K2")
     meta = {c["id"]: c for c in get(f"{WB}/country?format=json&per_page=400")[1]}
@@ -106,6 +117,10 @@ def main():
             "v0_2000": old["forest_2000"] if old else None,
             "v0_2020": old["forest_2020"] if old else None,
             "flags": flags,
+            "species": (
+                {k: sp[k][iso3][0] for k in SPECIES if iso3 in sp[k]} | {"year": max(sp[k][iso3][1] for k in SPECIES if iso3 in sp[k])}
+                if any(iso3 in sp[k] for k in SPECIES) else None
+            ),
         })
 
     out = {

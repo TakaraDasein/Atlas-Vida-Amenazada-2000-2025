@@ -1,24 +1,34 @@
 import { memo, useEffect, useImperativeHandle, useRef, useState, forwardRef } from "react"
 import { select } from "d3-selection"
 import { drag } from "d3-drag"
-import { geoCentroid, geoGraticule, geoOrthographic, geoPath, geoBounds, type GeoPermissibleObjects } from "d3-geo"
+import { geoCentroid, geoDistance, geoGraticule, geoOrthographic, geoPath, geoBounds, type GeoPermissibleObjects } from "d3-geo"
 import { interpolate, interpolateRgb } from "d3-interpolate"
 import { easeCubicInOut, easeCubicOut } from "d3-ease"
 import { timer, type Timer } from "d3-timer"
 import { feature } from "topojson-client"
 import type { Feature, Geometry } from "geojson"
-import { byIsoN, byIso3, coverColor, changeColor, NO_DATA, type Row } from "@/lib/forest"
+import { byIsoN, byIso3, NO_DATA, type Row } from "@/lib/forest"
+import { indicatorById, type IndicatorId } from "@/lib/indicators"
+import { SITE_TYPES, siteById, type Site } from "@/lib/sites"
+import { EMITTER_SECTORS, emitterRadius, type Emitter } from "@/lib/emitters"
 import { useTooltip } from "./Tooltip"
 
-export type MapMode = "2000" | "2020" | "change"
+export type MapMode = IndicatorId
 type Country = Feature<Geometry, { name: string }> & { id: string }
 type Props = {
   width: number
   height: number
   mode: MapMode
+  /** Año para los indicadores con serie anual. */
+  year: number
   visible: Set<string>
   selected: string | null
   onSelect: (iso3: string | null) => void
+  sites: Site[]
+  activeSite: string | null
+  onSiteSelect: (id: string) => void
+  /** Grandes focos de emisión (Climate TRACE). */
+  emitters: Emitter[]
 }
 export type GlobeHandle = {
   flyTo: (lnglat: [number, number], zoom?: number) => void
@@ -29,8 +39,11 @@ export type GlobeHandle = {
 const INITIAL_ROT: [number, number] = [60, -12]
 const ZOOM_MIN = 0.85, ZOOM_MAX = 8, SPIN = 0.06, FLY_MS = 1100, COLOR_MS = 650
 
-const fillFor = (mode: MapMode, r: Row | undefined) =>
-  !r ? NO_DATA : mode === "change" ? changeColor(r.change_pp) : coverColor(mode === "2000" ? r.f2000 : r.f2020)
+function fillFor(mode: MapMode, r: Row | undefined, year: number) {
+  if (!r) return NO_DATA
+  const ind = indicatorById[mode], v = ind.series ? ind.series(r, year) : ind.get(r)
+  return v == null ? NO_DATA : ind.color(v)
+}
 
 let worldPromise: Promise<Country[]> | null = null
 const loadWorld = () =>
@@ -45,7 +58,7 @@ function fitZoom(f: Country) {
   return Math.max(1.2, Math.min(ZOOM_MAX, 95 / Math.max(span, 4)))
 }
 
-const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, height, mode, visible, selected, onSelect }, ref) {
+const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, height, mode, year, visible, selected, onSelect, sites, activeSite, onSiteSelect, emitters }, ref) {
   const svgRef = useRef<SVGSVGElement>(null)
   const redrawRef = useRef<() => void>(() => {})
   const rot = useRef<[number, number]>([...INITIAL_ROT])
@@ -55,9 +68,14 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
   const fly = useRef<Timer | null>(null)
   const [world, setWorld] = useState<Country[] | null>(null)
   const [error, setError] = useState(false)
-  const { show, hide } = useTooltip()
+  const { show, showSite, showEmitter, hide } = useTooltip()
   const onSelectRef = useRef(onSelect)
   onSelectRef.current = onSelect
+  const onSiteRef = useRef(onSiteSelect)
+  onSiteRef.current = onSiteSelect
+  const markersRef = useRef<SVGGElement | null>(null)
+  const emittersRef = useRef<SVGGElement | null>(null)
+  const projRef = useRef<ReturnType<typeof geoOrthographic> | null>(null)
 
   useEffect(() => { loadWorld().then(setWorld, () => setError(true)) }, [])
 
@@ -123,6 +141,11 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
         const r = byIsoN.get(d.id)
         if (r) onSelectRef.current(r.iso3)
       })
+    const emLayer = svg.append("g").attr("class", "emitters")
+    emittersRef.current = emLayer.node()
+    const markers = svg.append("g").attr("class", "markers")
+    markersRef.current = markers.node()
+    projRef.current = proj
     const gloss = svg.append("path").datum({ type: "Sphere" } as GeoPermissibleObjects)
       .attr("fill", "url(#shade)").style("pointer-events", "none")
     const rim = svg.append("path").datum({ type: "Sphere" } as GeoPermissibleObjects)
@@ -133,6 +156,22 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
       sphere.attr("d", path); grat.attr("d", path); countries.attr("d", path)
       gloss.attr("d", path); rim.attr("d", path)
       halo.attr("r", R * zoom.current * 1.12)
+      placeMarkers()
+    }
+    const placeMarkers = () => {
+      const center: [number, number] = [-rot.current[0], -rot.current[1]]
+      markers.selectAll<SVGGElement, Site>("g.site").each(function (d) {
+        const front = geoDistance([d.lng, d.lat], center) < Math.PI / 2 - 0.05
+        const p = proj([d.lng, d.lat])
+        select(this).attr("display", front && p ? null : "none")
+        if (front && p) select(this).attr("transform", `translate(${p[0]},${p[1]})`)
+      })
+      emLayer.selectAll<SVGGElement, Emitter>("g.emitter").each(function (d) {
+        const front = geoDistance([d.lng, d.lat], center) < Math.PI / 2 - 0.05
+        const p = proj([d.lng, d.lat])
+        select(this).attr("display", front && p ? null : "none")
+        if (front && p) select(this).attr("transform", `translate(${p[0]},${p[1]}) rotate(45)`)
+      })
     }
     redrawRef.current = redraw
     redraw()
@@ -171,12 +210,60 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
     }
   }, [world, width, height, show, hide])
 
+  // Marcadores de sitios documentados (se recolocan en cada redibujado).
+  useEffect(() => {
+    if (!markersRef.current || !world) return
+    const g = select(markersRef.current).selectAll<SVGGElement, Site>("g.site").data(sites, d => d.id)
+    g.exit().remove()
+    const enter = g.enter().append("g").attr("class", "site").attr("tabindex", -1)
+      .style("cursor", "pointer")
+      .on("mousemove", (e: MouseEvent, d) => showSite(d, e))
+      .on("mouseleave", hide)
+      .on("click", (e: MouseEvent, d) => { e.stopPropagation(); onSiteRef.current(d.id) })
+    enter.append("circle").attr("class", "site-pulse").attr("r", 7)
+    enter.append("circle").attr("class", "site-dot").attr("r", 5.5)
+    enter.merge(g).each(function (d) {
+      const c = SITE_TYPES[d.type].color
+      select(this).select(".site-pulse").attr("stroke", c)
+      select(this).select(".site-dot").attr("fill", c)
+    })
+    redrawRef.current()
+  }, [sites, world, width, height, showSite, hide])
+
+  // Grandes emisores: rombos de área proporcional a las emisiones.
+  useEffect(() => {
+    if (!emittersRef.current || !world) return
+    const g = select(emittersRef.current).selectAll<SVGGElement, Emitter>("g.emitter").data(emitters, d => d.id)
+    g.exit().remove()
+    const enter = g.enter().append("g").attr("class", "emitter").style("cursor", "pointer")
+      .on("mousemove", (e: MouseEvent, d) => showEmitter(d, e))
+      .on("mouseleave", hide)
+      .on("click", (e: MouseEvent, d) => { e.stopPropagation(); animateTo([-d.lng, -d.lat], Math.max(zoom.current, 3)) })
+    enter.append("rect")
+    enter.merge(g).select("rect").each(function (d) {
+      const r = emitterRadius(d.mt) / Math.SQRT2
+      select(this).attr("x", -r).attr("y", -r).attr("width", 2 * r).attr("height", 2 * r)
+        .attr("fill", EMITTER_SECTORS[d.sector].color).attr("fill-opacity", 0.85)
+        .attr("stroke", "#0b1f17").attr("stroke-width", 1)
+    })
+    redrawRef.current()
+  }, [emitters, world, width, height, showEmitter, hide])
+
+  useEffect(() => {
+    if (!markersRef.current) return
+    select(markersRef.current).selectAll<SVGGElement, Site>("g.site")
+      .classed("is-active", d => d.id === activeSite)
+      .filter(d => d.id === activeSite).raise()
+    const s = activeSite ? siteById.get(activeSite) : null
+    if (s) animateTo([-s.lng, -s.lat], Math.max(zoom.current, 3))
+  }, [activeSite, sites, world])
+
   // Color con transición suave al cambiar de año o de métrica.
   const firstPaint = useRef(true)
   useEffect(() => {
     if (!svgRef.current || !world) return
     const paths = select(svgRef.current).selectAll<SVGPathElement, Country>("path.country")
-    const targets = paths.nodes().map(n => fillFor(mode, byIsoN.get((select(n).datum() as Country).id)))
+    const targets = paths.nodes().map(n => fillFor(mode, byIsoN.get((select(n).datum() as Country).id), year))
     if (firstPaint.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       paths.attr("fill", (_d, i) => targets[i])
       firstPaint.current = false
@@ -190,7 +277,7 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
       if (k >= 1) t.stop()
     })
     return () => t.stop()
-  }, [world, width, height, mode])
+  }, [world, width, height, mode, year])
 
   // Filtro y selección.
   useEffect(() => {
@@ -234,7 +321,7 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
       {error && <p className="absolute inset-0 grid place-items-center text-amber-200 text-sm">No se pudo cargar el mapa base.</p>}
       {!world && !error && <div className="absolute inset-0 grid place-items-center text-moss-300 animate-pulse">Cargando globo…</div>}
       <svg ref={svgRef} width={width} height={height} role="application" tabIndex={0} onKeyDown={onKey}
-        aria-label="Globo interactivo de cobertura forestal. Arrastra o usa las flechas para girar; rueda o más y menos para acercar; Escape para deseleccionar."
+        aria-label="Globo interactivo del atlas. Arrastra o usa las flechas para girar; rueda o más y menos para acercar; Escape para deseleccionar."
         className="globe absolute inset-0 touch-none select-none focus:outline-none" />
     </>
   )

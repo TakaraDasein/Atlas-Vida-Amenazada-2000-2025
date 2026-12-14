@@ -10,6 +10,14 @@ const toggled = <K,>(set: Set<K>, k: K) => {
 const norm = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
 const searchIndex = new Map(rows.map(r => [r.iso3, `${norm(nameEs(r))} ${norm(r.name)} ${r.iso3.toLowerCase()}`]))
 
+/** Búsqueda síncrona (para Enter): primero los nombres que empiezan por la consulta. */
+export function searchRows(query: string) {
+  const q = norm(query.trim())
+  if (!q) return []
+  const hits = rows.filter(r => searchIndex.get(r.iso3)!.includes(q))
+  return hits.sort((a, b) => Number(!norm(nameEs(a)).startsWith(q)) - Number(!norm(nameEs(b)).startsWith(q)))
+}
+
 /** Estado de filtros del tablero. La búsqueda ignora tildes y busca en español, inglés e ISO-3. */
 export function useFilters() {
   const [regions, setRegions] = useState<Set<RegionKey>>(() => new Set())

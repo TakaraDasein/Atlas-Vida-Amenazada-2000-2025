@@ -15,6 +15,9 @@
     "astro": "astro",
     "typecheck": "astro check",
     "data:build": "python3 scripts/build_data.py",
+    "data:sites": "python3 scripts/build_sites.py",
+    "data:indicators": "python3 scripts/build_indicators.py",
+    "data:emitters": "python3 scripts/build_emitters.py",
     "preinstall": "npx --yes only-allow@1.2.1 pnpm"
   },
   "dependencies": {

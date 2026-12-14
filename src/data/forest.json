@@ -31,7 +31,14 @@
    "source": "wb_fao",
    "v0_2000": 2.3,
    "v0_2020": 2.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 2,
+    "bir": 1,
+    "fsh": 51,
+    "plt": 5,
+    "year": 2022
+   }
   },
   {
    "iso3": "AFG",
@@ -51,7 +58,14 @@
    "source": "wb_fao",
    "v0_2000": 1.9,
    "v0_2020": 1.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 12,
+    "bir": 16,
+    "fsh": 11,
+    "plt": 9,
+    "year": 2022
+   }
   },
   {
    "iso3": "AGO",
@@ -73,7 +87,14 @@
    "v0_2020": 53.4,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 24,
+    "bir": 33,
+    "fsh": 82,
+    "plt": 68,
+    "year": 2022
+   }
   },
   {
    "iso3": "AIA",
@@ -95,7 +116,8 @@
    "v0_2020": 61.1,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "ALB",
@@ -117,7 +139,14 @@
    "v0_2020": 28.8,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 4,
+    "bir": 8,
+    "fsh": 60,
+    "plt": 5,
+    "year": 2022
+   }
   },
   {
    "iso3": "AND",
@@ -139,7 +168,14 @@
    "v0_2020": 34.0,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 2,
+    "bir": 3,
+    "fsh": 0,
+    "plt": 1,
+    "year": 2022
+   }
   },
   {
    "iso3": "ARE",
@@ -159,7 +195,14 @@
    "source": "wb_fao",
    "v0_2000": 4.4,
    "v0_2020": 4.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 8,
+    "bir": 13,
+    "fsh": 53,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "ARG",
@@ -181,7 +224,14 @@
    "v0_2020": 10.4,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 39,
+    "bir": 54,
+    "fsh": 83,
+    "plt": 73,
+    "year": 2022
+   }
   },
   {
    "iso3": "ARM",
@@ -201,7 +251,14 @@
    "source": "wb_fao",
    "v0_2000": 11.7,
    "v0_2020": 11.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 7,
+    "bir": 15,
+    "fsh": 4,
+    "plt": 76,
+    "year": 2022
+   }
   },
   {
    "iso3": "ASM",
@@ -223,7 +280,14 @@
    "v0_2020": 85.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 1,
+    "bir": 6,
+    "fsh": 24,
+    "plt": 2,
+    "year": 2022
+   }
   },
   {
    "iso3": "ATG",
@@ -243,7 +307,14 @@
    "source": "wb_fao",
    "v0_2000": 21.5,
    "v0_2020": 18.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 2,
+    "bir": 3,
+    "fsh": 49,
+    "plt": 2,
+    "year": 2022
+   }
   },
   {
    "iso3": "AUS",
@@ -263,7 +334,14 @@
    "source": "wb_fao",
    "v0_2000": 17.2,
    "v0_2020": 17.4,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 69,
+    "bir": 66,
+    "fsh": 214,
+    "plt": 766,
+    "year": 2022
+   }
   },
   {
    "iso3": "AUT",
@@ -283,7 +361,14 @@
    "source": "wb_fao",
    "v0_2000": 46.5,
    "v0_2020": 47.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 5,
+    "bir": 13,
+    "fsh": 13,
+    "plt": 38,
+    "year": 2022
+   }
   },
   {
    "iso3": "AZE",
@@ -303,7 +388,14 @@
    "source": "wb_fao",
    "v0_2000": 12.0,
    "v0_2020": 13.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 7,
+    "bir": 18,
+    "fsh": 14,
+    "plt": 46,
+    "year": 2022
+   }
   },
   {
    "iso3": "BDI",
@@ -323,7 +415,14 @@
    "source": "wb_fao",
    "v0_2000": 7.6,
    "v0_2020": 10.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 16,
+    "bir": 18,
+    "fsh": 17,
+    "plt": 159,
+    "year": 2022
+   }
   },
   {
    "iso3": "BEL",
@@ -343,7 +442,14 @@
    "source": "wb_fao",
    "v0_2000": 22.0,
    "v0_2020": 22.8,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 3,
+    "bir": 8,
+    "fsh": 19,
+    "plt": 3,
+    "year": 2022
+   }
   },
   {
    "iso3": "BEN",
@@ -365,7 +471,14 @@
    "v0_2020": 27.8,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 16,
+    "bir": 14,
+    "fsh": 73,
+    "plt": 17,
+    "year": 2022
+   }
   },
   {
    "iso3": "BES",
@@ -387,7 +500,8 @@
    "v0_2020": 5.9,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "BFA",
@@ -409,7 +523,14 @@
    "v0_2020": 22.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 12,
+    "bir": 15,
+    "fsh": 3,
+    "plt": 6,
+    "year": 2022
+   }
   },
   {
    "iso3": "BGD",
@@ -429,7 +550,14 @@
    "source": "wb_fao",
    "v0_2000": 14.8,
    "v0_2020": 14.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 39,
+    "bir": 36,
+    "fsh": 75,
+    "plt": 35,
+    "year": 2022
+   }
   },
   {
    "iso3": "BGR",
@@ -449,7 +577,14 @@
    "source": "wb_fao",
    "v0_2000": 30.5,
    "v0_2020": 35.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 10,
+    "bir": 18,
+    "fsh": 21,
+    "plt": 13,
+    "year": 2022
+   }
   },
   {
    "iso3": "BHR",
@@ -471,7 +606,14 @@
    "v0_2020": 0.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 3,
+    "bir": 8,
+    "fsh": 36,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "BHS",
@@ -491,7 +633,14 @@
    "source": "wb_fao",
    "v0_2000": 50.9,
    "v0_2020": 50.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 5,
+    "bir": 9,
+    "fsh": 60,
+    "plt": 28,
+    "year": 2022
+   }
   },
   {
    "iso3": "BIH",
@@ -511,7 +660,14 @@
    "source": "wb_fao",
    "v0_2000": 41.2,
    "v0_2020": 42.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 5,
+    "bir": 9,
+    "fsh": 51,
+    "plt": 5,
+    "year": 2022
+   }
   },
   {
    "iso3": "BLM",
@@ -533,7 +689,8 @@
    "v0_2020": 8.5,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "BLR",
@@ -553,7 +710,14 @@
    "source": "wb_fao",
    "v0_2000": 40.8,
    "v0_2020": 43.2,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 4,
+    "bir": 11,
+    "fsh": 3,
+    "plt": 2,
+    "year": 2022
+   }
   },
   {
    "iso3": "BLZ",
@@ -575,7 +739,14 @@
    "v0_2020": 56.0,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 10,
+    "bir": 8,
+    "fsh": 69,
+    "plt": 84,
+    "year": 2022
+   }
   },
   {
    "iso3": "BMU",
@@ -597,7 +768,14 @@
    "v0_2020": 18.5,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 4,
+    "bir": 3,
+    "fsh": 35,
+    "plt": 8,
+    "year": 2022
+   }
   },
   {
    "iso3": "BOL",
@@ -619,7 +797,14 @@
    "v0_2020": 46.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 24,
+    "bir": 47,
+    "fsh": 9,
+    "plt": 298,
+    "year": 2022
+   }
   },
   {
    "iso3": "BRA",
@@ -641,7 +826,14 @@
    "v0_2020": 59.4,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 97,
+    "bir": 155,
+    "fsh": 360,
+    "plt": 1346,
+    "year": 2022
+   }
   },
   {
    "iso3": "BRB",
@@ -661,7 +853,14 @@
    "source": "wb_fao",
    "v0_2000": 14.7,
    "v0_2020": 14.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 3,
+    "bir": 3,
+    "fsh": 48,
+    "plt": 4,
+    "year": 2022
+   }
   },
   {
    "iso3": "BRN",
@@ -681,7 +880,14 @@
    "source": "wb_fao",
    "v0_2000": 75.3,
    "v0_2020": 72.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 37,
+    "bir": 39,
+    "fsh": 61,
+    "plt": 182,
+    "year": 2022
+   }
   },
   {
    "iso3": "BTN",
@@ -701,7 +907,14 @@
    "source": "wb_fao",
    "v0_2000": 65.5,
    "v0_2020": 71.4,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 28,
+    "bir": 19,
+    "fsh": 5,
+    "plt": 55,
+    "year": 2022
+   }
   },
   {
    "iso3": "BWA",
@@ -723,7 +936,14 @@
    "v0_2020": 26.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 11,
+    "bir": 18,
+    "fsh": 2,
+    "plt": 3,
+    "year": 2022
+   }
   },
   {
    "iso3": "CAF",
@@ -745,7 +965,14 @@
    "v0_2020": 35.8,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 20,
+    "bir": 18,
+    "fsh": 3,
+    "plt": 50,
+    "year": 2022
+   }
   },
   {
    "iso3": "CAN",
@@ -767,7 +994,14 @@
    "v0_2020": 38.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 18,
+    "bir": 22,
+    "fsh": 51,
+    "plt": 21,
+    "year": 2022
+   }
   },
   {
    "iso3": "CHE",
@@ -787,7 +1021,14 @@
    "source": "wb_fao",
    "v0_2000": 30.3,
    "v0_2020": 32.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 5,
+    "bir": 10,
+    "fsh": 9,
+    "plt": 20,
+    "year": 2022
+   }
   },
   {
    "iso3": "CHI",
@@ -807,7 +1048,8 @@
    "source": "wb_fao",
    "v0_2000": null,
    "v0_2020": null,
-   "flags": []
+   "flags": [],
+   "species": null
   },
   {
    "iso3": "CHL",
@@ -829,7 +1071,14 @@
    "v0_2020": 24.5,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 18,
+    "bir": 34,
+    "fsh": 41,
+    "plt": 91,
+    "year": 2022
+   }
   },
   {
    "iso3": "CHN",
@@ -849,7 +1098,14 @@
    "source": "wb_fao",
    "v0_2000": 18.8,
    "v0_2020": 23.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 78,
+    "bir": 94,
+    "fsh": 207,
+    "plt": 713,
+    "year": 2022
+   }
   },
   {
    "iso3": "CIV",
@@ -871,7 +1127,14 @@
    "v0_2020": 8.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 34,
+    "bir": 26,
+    "fsh": 89,
+    "plt": 159,
+    "year": 2022
+   }
   },
   {
    "iso3": "CMR",
@@ -893,7 +1156,14 @@
    "v0_2020": 43.0,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 48,
+    "bir": 31,
+    "fsh": 148,
+    "plt": 888,
+    "year": 2022
+   }
   },
   {
    "iso3": "COD",
@@ -915,7 +1185,14 @@
    "v0_2020": 55.6,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 48,
+    "bir": 40,
+    "fsh": 128,
+    "plt": 440,
+    "year": 2022
+   }
   },
   {
    "iso3": "COG",
@@ -935,7 +1212,14 @@
    "source": "wb_fao",
    "v0_2000": 65.0,
    "v0_2020": 64.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 18,
+    "bir": 6,
+    "fsh": 83,
+    "plt": 111,
+    "year": 2022
+   }
   },
   {
    "iso3": "COK",
@@ -957,7 +1241,8 @@
    "v0_2020": 65.0,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "COL",
@@ -977,7 +1262,14 @@
    "source": "wb_fao",
    "v0_2000": 56.5,
    "v0_2020": 53.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 63,
+    "bir": 102,
+    "fsh": 183,
+    "plt": 918,
+    "year": 2022
+   }
   },
   {
    "iso3": "COM",
@@ -997,7 +1289,14 @@
    "source": "wb_fao",
    "v0_2000": 22.4,
    "v0_2020": 17.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 6,
+    "bir": 13,
+    "fsh": 24,
+    "plt": 15,
+    "year": 2022
+   }
   },
   {
    "iso3": "CPV",
@@ -1017,7 +1316,14 @@
    "source": "wb_fao",
    "v0_2000": 9.9,
    "v0_2020": 11.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 4,
+    "bir": 7,
+    "fsh": 47,
+    "plt": 51,
+    "year": 2022
+   }
   },
   {
    "iso3": "CRI",
@@ -1039,7 +1345,14 @@
    "v0_2020": 59.4,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 12,
+    "bir": 25,
+    "fsh": 144,
+    "plt": 319,
+    "year": 2022
+   }
   },
   {
    "iso3": "CUB",
@@ -1061,7 +1374,14 @@
    "v0_2020": 31.2,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 10,
+    "bir": 17,
+    "fsh": 66,
+    "plt": 192,
+    "year": 2022
+   }
   },
   {
    "iso3": "CUW",
@@ -1084,7 +1404,14 @@
    "flags": [
     "no_verificado",
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 3,
+    "bir": 1,
+    "fsh": 47,
+    "plt": 4,
+    "year": 2022
+   }
   },
   {
    "iso3": "CYM",
@@ -1104,7 +1431,14 @@
    "source": "wb_fao",
    "v0_2000": 53.9,
    "v0_2020": 53.0,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 1,
+    "bir": 1,
+    "fsh": 44,
+    "plt": 23,
+    "year": 2022
+   }
   },
   {
    "iso3": "CYP",
@@ -1124,7 +1458,14 @@
    "source": "wb_fao",
    "v0_2000": 18.6,
    "v0_2020": 18.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 7,
+    "bir": 9,
+    "fsh": 39,
+    "plt": 23,
+    "year": 2022
+   }
   },
   {
    "iso3": "CZE",
@@ -1146,7 +1487,14 @@
    "v0_2020": 34.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 4,
+    "bir": 10,
+    "fsh": 2,
+    "plt": 31,
+    "year": 2022
+   }
   },
   {
    "iso3": "DEU",
@@ -1166,7 +1514,14 @@
    "source": "wb_fao",
    "v0_2000": 32.5,
    "v0_2020": 32.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 7,
+    "bir": 12,
+    "fsh": 34,
+    "plt": 51,
+    "year": 2022
+   }
   },
   {
    "iso3": "DJI",
@@ -1188,7 +1543,14 @@
    "v0_2020": 0.3,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 11,
+    "bir": 15,
+    "fsh": 40,
+    "plt": 3,
+    "year": 2022
+   }
   },
   {
    "iso3": "DMA",
@@ -1210,7 +1572,14 @@
    "v0_2020": 63.8,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 3,
+    "bir": 6,
+    "fsh": 50,
+    "plt": 20,
+    "year": 2022
+   }
   },
   {
    "iso3": "DNK",
@@ -1230,7 +1599,14 @@
    "source": "wb_fao",
    "v0_2000": 14.3,
    "v0_2020": 15.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 2,
+    "bir": 10,
+    "fsh": 26,
+    "plt": 2,
+    "year": 2022
+   }
   },
   {
    "iso3": "DOM",
@@ -1252,7 +1628,14 @@
    "v0_2020": 44.4,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 6,
+    "bir": 17,
+    "fsh": 47,
+    "plt": 90,
+    "year": 2022
+   }
   },
   {
    "iso3": "DZA",
@@ -1274,7 +1657,14 @@
    "v0_2020": 0.8,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 15,
+    "bir": 20,
+    "fsh": 65,
+    "plt": 31,
+    "year": 2022
+   }
   },
   {
    "iso3": "ECU",
@@ -1294,7 +1684,14 @@
    "source": "wb_fao",
    "v0_2000": 55.3,
    "v0_2020": 50.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 49,
+    "bir": 86,
+    "fsh": 99,
+    "plt": 2029,
+    "year": 2022
+   }
   },
   {
    "iso3": "EGY",
@@ -1316,7 +1713,14 @@
    "v0_2020": 0.0,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 19,
+    "bir": 17,
+    "fsh": 89,
+    "plt": 13,
+    "year": 2022
+   }
   },
   {
    "iso3": "ERI",
@@ -1338,7 +1742,14 @@
    "v0_2020": 8.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 16,
+    "bir": 22,
+    "fsh": 50,
+    "plt": 7,
+    "year": 2022
+   }
   },
   {
    "iso3": "ESH",
@@ -1360,7 +1771,8 @@
    "v0_2020": 2.5,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "ESP",
@@ -1380,7 +1792,14 @@
    "source": "wb_fao",
    "v0_2000": 34.3,
    "v0_2020": 37.2,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 18,
+    "bir": 24,
+    "fsh": 98,
+    "plt": 287,
+    "year": 2022
+   }
   },
   {
    "iso3": "EST",
@@ -1402,7 +1821,14 @@
    "v0_2020": 56.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 1,
+    "bir": 11,
+    "fsh": 4,
+    "plt": 2,
+    "year": 2022
+   }
   },
   {
    "iso3": "ETH",
@@ -1424,7 +1850,14 @@
    "v0_2020": 15.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 40,
+    "bir": 35,
+    "fsh": 16,
+    "plt": 107,
+    "year": 2022
+   }
   },
   {
    "iso3": "FIN",
@@ -1444,7 +1877,14 @@
    "source": "wb_fao",
    "v0_2000": 73.7,
    "v0_2020": 73.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 2,
+    "bir": 12,
+    "fsh": 5,
+    "plt": 4,
+    "year": 2022
+   }
   },
   {
    "iso3": "FJI",
@@ -1466,7 +1906,14 @@
    "v0_2020": 62.4,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 7,
+    "bir": 14,
+    "fsh": 33,
+    "plt": 95,
+    "year": 2022
+   }
   },
   {
    "iso3": "FRA",
@@ -1486,7 +1933,14 @@
    "source": "wb_fao",
    "v0_2000": 27.9,
    "v0_2020": 31.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 13,
+    "bir": 19,
+    "fsh": 75,
+    "plt": 65,
+    "year": 2022
+   }
   },
   {
    "iso3": "FRO",
@@ -1508,7 +1962,14 @@
    "v0_2020": 0.1,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 4,
+    "bir": 5,
+    "fsh": 20,
+    "plt": 1,
+    "year": 2022
+   }
   },
   {
    "iso3": "FSM",
@@ -1528,7 +1989,14 @@
    "source": "wb_fao",
    "v0_2000": 91.2,
    "v0_2020": 92.0,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 6,
+    "bir": 13,
+    "fsh": 32,
+    "plt": 8,
+    "year": 2022
+   }
   },
   {
    "iso3": "GAB",
@@ -1548,7 +2016,14 @@
    "source": "wb_fao",
    "v0_2000": 92.0,
    "v0_2020": 91.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 18,
+    "bir": 5,
+    "fsh": 97,
+    "plt": 468,
+    "year": 2022
+   }
   },
   {
    "iso3": "GBR",
@@ -1568,7 +2043,14 @@
    "source": "wb_fao",
    "v0_2000": 12.2,
    "v0_2020": 13.2,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 4,
+    "bir": 11,
+    "fsh": 60,
+    "plt": 53,
+    "year": 2022
+   }
   },
   {
    "iso3": "GEO",
@@ -1590,7 +2072,14 @@
    "v0_2020": 40.6,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 8,
+    "bir": 15,
+    "fsh": 13,
+    "plt": 70,
+    "year": 2022
+   }
   },
   {
    "iso3": "GGY",
@@ -1612,7 +2101,8 @@
    "v0_2020": 5.4,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "GHA",
@@ -1634,7 +2124,14 @@
    "v0_2020": 35.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 23,
+    "bir": 25,
+    "fsh": 87,
+    "plt": 128,
+    "year": 2022
+   }
   },
   {
    "iso3": "GIB",
@@ -1656,7 +2153,14 @@
    "v0_2020": null,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 4,
+    "bir": 10,
+    "fsh": 34,
+    "plt": 1,
+    "year": 2022
+   }
   },
   {
    "iso3": "GIN",
@@ -1678,7 +2182,14 @@
    "v0_2020": 25.2,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 32,
+    "bir": 22,
+    "fsh": 119,
+    "plt": 221,
+    "year": 2022
+   }
   },
   {
    "iso3": "GLP",
@@ -1700,7 +2211,8 @@
    "v0_2020": 44.4,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "GMB",
@@ -1720,7 +2232,14 @@
    "source": "wb_fao",
    "v0_2000": 35.3,
    "v0_2020": 24.0,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 10,
+    "bir": 20,
+    "fsh": 80,
+    "plt": 6,
+    "year": 2022
+   }
   },
   {
    "iso3": "GNB",
@@ -1742,7 +2261,14 @@
    "v0_2020": 70.4,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 15,
+    "bir": 15,
+    "fsh": 70,
+    "plt": 12,
+    "year": 2022
+   }
   },
   {
    "iso3": "GNQ",
@@ -1762,7 +2288,14 @@
    "source": "wb_fao",
    "v0_2000": 93.2,
    "v0_2020": 87.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 24,
+    "bir": 3,
+    "fsh": 82,
+    "plt": 165,
+    "year": 2022
+   }
   },
   {
    "iso3": "GRC",
@@ -1784,7 +2317,14 @@
    "v0_2020": 30.3,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 12,
+    "bir": 19,
+    "fsh": 98,
+    "plt": 86,
+    "year": 2022
+   }
   },
   {
    "iso3": "GRD",
@@ -1804,7 +2344,14 @@
    "source": "wb_fao",
    "v0_2000": 52.1,
    "v0_2020": 52.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 3,
+    "bir": 2,
+    "fsh": 49,
+    "plt": 7,
+    "year": 2022
+   }
   },
   {
    "iso3": "GRL",
@@ -1826,7 +2373,14 @@
    "v0_2020": null,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 9,
+    "bir": 6,
+    "fsh": 12,
+    "plt": 1,
+    "year": 2022
+   }
   },
   {
    "iso3": "GTM",
@@ -1846,7 +2400,14 @@
    "source": "wb_fao",
    "v0_2000": 39.3,
    "v0_2020": 32.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 16,
+    "bir": 19,
+    "fsh": 96,
+    "plt": 364,
+    "year": 2022
+   }
   },
   {
    "iso3": "GUF",
@@ -1868,7 +2429,8 @@
    "v0_2020": 96.6,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "GUM",
@@ -1888,7 +2450,14 @@
    "source": "wb_fao",
    "v0_2000": 44.4,
    "v0_2020": 51.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 3,
+    "bir": 12,
+    "fsh": 25,
+    "plt": 5,
+    "year": 2022
+   }
   },
   {
    "iso3": "GUY",
@@ -1910,7 +2479,14 @@
    "v0_2020": 93.6,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 11,
+    "bir": 11,
+    "fsh": 68,
+    "plt": 82,
+    "year": 2022
+   }
   },
   {
    "iso3": "HND",
@@ -1932,7 +2508,14 @@
    "v0_2020": 56.8,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 10,
+    "bir": 18,
+    "fsh": 91,
+    "plt": 193,
+    "year": 2022
+   }
   },
   {
    "iso3": "HRV",
@@ -1952,7 +2535,14 @@
    "source": "wb_fao",
    "v0_2000": 33.7,
    "v0_2020": 34.6,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 10,
+    "bir": 16,
+    "fsh": 80,
+    "plt": 11,
+    "year": 2022
+   }
   },
   {
    "iso3": "HTI",
@@ -1972,7 +2562,14 @@
    "source": "wb_fao",
    "v0_2000": 13.8,
    "v0_2020": 12.6,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 3,
+    "bir": 17,
+    "fsh": 61,
+    "plt": 219,
+    "year": 2022
+   }
   },
   {
    "iso3": "HUN",
@@ -1992,7 +2589,14 @@
    "source": "wb_fao",
    "v0_2000": 21.4,
    "v0_2020": 22.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 6,
+    "bir": 14,
+    "fsh": 11,
+    "plt": 45,
+    "year": 2022
+   }
   },
   {
    "iso3": "IDN",
@@ -2014,7 +2618,14 @@
    "v0_2020": 49.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 212,
+    "bir": 161,
+    "fsh": 366,
+    "plt": 977,
+    "year": 2022
+   }
   },
   {
    "iso3": "IMN",
@@ -2034,7 +2645,14 @@
    "source": "wb_fao",
    "v0_2000": 6.1,
    "v0_2020": 6.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 0,
+    "bir": 0,
+    "fsh": 7,
+    "plt": 1,
+    "year": 2022
+   }
   },
   {
    "iso3": "IND",
@@ -2054,7 +2672,14 @@
    "source": "wb_fao",
    "v0_2000": 22.7,
    "v0_2020": 24.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 99,
+    "bir": 92,
+    "fsh": 290,
+    "plt": 527,
+    "year": 2022
+   }
   },
   {
    "iso3": "IRL",
@@ -2074,7 +2699,14 @@
    "source": "wb_fao",
    "v0_2000": 9.2,
    "v0_2020": 11.4,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 4,
+    "bir": 9,
+    "fsh": 41,
+    "plt": 8,
+    "year": 2022
+   }
   },
   {
    "iso3": "IRN",
@@ -2094,7 +2726,14 @@
    "source": "wb_fao",
    "v0_2000": 5.7,
    "v0_2020": 6.6,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 18,
+    "bir": 29,
+    "fsh": 84,
+    "plt": 15,
+    "year": 2022
+   }
   },
   {
    "iso3": "IRQ",
@@ -2114,7 +2753,14 @@
    "source": "wb_fao",
    "v0_2000": 1.9,
    "v0_2020": 1.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 13,
+    "bir": 18,
+    "fsh": 44,
+    "plt": 4,
+    "year": 2022
+   }
   },
   {
    "iso3": "ISL",
@@ -2136,7 +2782,14 @@
    "v0_2020": 0.5,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 6,
+    "bir": 7,
+    "fsh": 20,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "ISR",
@@ -2156,7 +2809,14 @@
    "source": "wb_fao",
    "v0_2000": 7.1,
    "v0_2020": 6.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 16,
+    "bir": 19,
+    "fsh": 84,
+    "plt": 39,
+    "year": 2022
+   }
   },
   {
    "iso3": "ITA",
@@ -2176,7 +2836,14 @@
    "source": "wb_fao",
    "v0_2000": 28.3,
    "v0_2020": 32.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 9,
+    "bir": 19,
+    "fsh": 72,
+    "plt": 122,
+    "year": 2022
+   }
   },
   {
    "iso3": "JAM",
@@ -2196,7 +2863,14 @@
    "source": "wb_fao",
    "v0_2000": 48.1,
    "v0_2020": 55.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 7,
+    "bir": 10,
+    "fsh": 48,
+    "plt": 214,
+    "year": 2022
+   }
   },
   {
    "iso3": "JEY",
@@ -2218,7 +2892,8 @@
    "v0_2020": 5.0,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "JOR",
@@ -2240,7 +2915,14 @@
    "v0_2020": 1.1,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 13,
+    "bir": 16,
+    "fsh": 28,
+    "plt": 8,
+    "year": 2022
+   }
   },
   {
    "iso3": "JPN",
@@ -2260,7 +2942,14 @@
    "source": "wb_fao",
    "v0_2000": 68.2,
    "v0_2020": 68.4,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 29,
+    "bir": 50,
+    "fsh": 166,
+    "plt": 75,
+    "year": 2022
+   }
   },
   {
    "iso3": "KAZ",
@@ -2280,7 +2969,14 @@
    "source": "wb_fao",
    "v0_2000": 1.2,
    "v0_2020": 1.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 17,
+    "bir": 28,
+    "fsh": 24,
+    "plt": 13,
+    "year": 2022
+   }
   },
   {
    "iso3": "KEN",
@@ -2300,7 +2996,14 @@
    "source": "wb_fao",
    "v0_2000": 7.0,
    "v0_2020": 6.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 32,
+    "bir": 45,
+    "fsh": 99,
+    "plt": 382,
+    "year": 2022
+   }
   },
   {
    "iso3": "KGZ",
@@ -2320,7 +3023,14 @@
    "source": "wb_fao",
    "v0_2000": 6.2,
    "v0_2020": 6.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 5,
+    "bir": 15,
+    "fsh": 12,
+    "plt": 13,
+    "year": 2022
+   }
   },
   {
    "iso3": "KHM",
@@ -2342,7 +3052,14 @@
    "v0_2020": 45.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 44,
+    "bir": 32,
+    "fsh": 94,
+    "plt": 51,
+    "year": 2022
+   }
   },
   {
    "iso3": "KIR",
@@ -2362,7 +3079,14 @@
    "source": "wb_fao",
    "v0_2000": 1.5,
    "v0_2020": 1.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 2,
+    "bir": 6,
+    "fsh": 24,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "KNA",
@@ -2382,7 +3106,14 @@
    "source": "wb_fao",
    "v0_2000": 42.3,
    "v0_2020": 42.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 2,
+    "bir": 2,
+    "fsh": 47,
+    "plt": 5,
+    "year": 2022
+   }
   },
   {
    "iso3": "KOR",
@@ -2402,7 +3133,14 @@
    "source": "wb_fao",
    "v0_2000": 67.1,
    "v0_2020": 64.4,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 12,
+    "bir": 34,
+    "fsh": 69,
+    "plt": 38,
+    "year": 2022
+   }
   },
   {
    "iso3": "KWT",
@@ -2424,7 +3162,14 @@
    "v0_2020": 0.4,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 7,
+    "bir": 11,
+    "fsh": 37,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "LAO",
@@ -2446,7 +3191,14 @@
    "v0_2020": 71.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 49,
+    "bir": 30,
+    "fsh": 56,
+    "plt": 80,
+    "year": 2022
+   }
   },
   {
    "iso3": "LBN",
@@ -2466,7 +3218,14 @@
    "source": "wb_fao",
    "v0_2000": 13.5,
    "v0_2020": 14.0,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 10,
+    "bir": 12,
+    "fsh": 43,
+    "plt": 100,
+    "year": 2022
+   }
   },
   {
    "iso3": "LBR",
@@ -2488,7 +3247,14 @@
    "v0_2020": 79.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 26,
+    "bir": 14,
+    "fsh": 93,
+    "plt": 138,
+    "year": 2022
+   }
   },
   {
    "iso3": "LBY",
@@ -2510,7 +3276,14 @@
    "v0_2020": 0.1,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 11,
+    "bir": 11,
+    "fsh": 51,
+    "plt": 9,
+    "year": 2022
+   }
   },
   {
    "iso3": "LCA",
@@ -2532,7 +3305,14 @@
    "v0_2020": 34.0,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 2,
+    "bir": 7,
+    "fsh": 47,
+    "plt": 16,
+    "year": 2022
+   }
   },
   {
    "iso3": "LIE",
@@ -2554,7 +3334,14 @@
    "v0_2020": 41.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 0,
+    "bir": 3,
+    "fsh": 0,
+    "plt": 1,
+    "year": 2022
+   }
   },
   {
    "iso3": "LKA",
@@ -2576,7 +3363,14 @@
    "v0_2020": 34.2,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 30,
+    "bir": 14,
+    "fsh": 135,
+    "plt": 299,
+    "year": 2022
+   }
   },
   {
    "iso3": "LSO",
@@ -2596,7 +3390,14 @@
    "source": "wb_fao",
    "v0_2000": 1.1,
    "v0_2020": 1.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 4,
+    "bir": 9,
+    "fsh": 1,
+    "plt": 5,
+    "year": 2022
+   }
   },
   {
    "iso3": "LTU",
@@ -2616,7 +3417,14 @@
    "source": "wb_fao",
    "v0_2000": 32.2,
    "v0_2020": 35.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 1,
+    "bir": 11,
+    "fsh": 6,
+    "plt": 2,
+    "year": 2022
+   }
   },
   {
    "iso3": "LUX",
@@ -2636,7 +3444,14 @@
    "source": "wb_fao",
    "v0_2000": 33.7,
    "v0_2020": 34.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 0,
+    "bir": 3,
+    "fsh": 1,
+    "plt": 3,
+    "year": 2022
+   }
   },
   {
    "iso3": "LVA",
@@ -2656,7 +3471,14 @@
    "source": "wb_fao",
    "v0_2000": 52.1,
    "v0_2020": 54.8,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 1,
+    "bir": 13,
+    "fsh": 6,
+    "plt": 1,
+    "year": 2022
+   }
   },
   {
    "iso3": "MAF",
@@ -2678,7 +3500,14 @@
    "v0_2020": 24.8,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": {
+    "mam": 2,
+    "bir": 1,
+    "fsh": 45,
+    "plt": 2,
+    "year": 2022
+   }
   },
   {
    "iso3": "MAR",
@@ -2698,7 +3527,14 @@
    "source": "wb_fao",
    "v0_2000": 12.3,
    "v0_2020": 12.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 19,
+    "bir": 22,
+    "fsh": 85,
+    "plt": 57,
+    "year": 2022
+   }
   },
   {
    "iso3": "MCO",
@@ -2720,7 +3556,14 @@
    "v0_2020": null,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 4,
+    "bir": 0,
+    "fsh": 37,
+    "plt": 2,
+    "year": 2022
+   }
   },
   {
    "iso3": "MDA",
@@ -2740,7 +3583,14 @@
    "source": "wb_fao",
    "v0_2000": 10.5,
    "v0_2020": 11.8,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 6,
+    "bir": 12,
+    "fsh": 8,
+    "plt": 2,
+    "year": 2022
+   }
   },
   {
    "iso3": "MDG",
@@ -2762,7 +3612,14 @@
    "v0_2020": 21.4,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 133,
+    "bir": 37,
+    "fsh": 127,
+    "plt": 2894,
+    "year": 2022
+   }
   },
   {
    "iso3": "MDV",
@@ -2784,7 +3641,14 @@
    "v0_2020": 2.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 2,
+    "bir": 0,
+    "fsh": 41,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "MEX",
@@ -2804,7 +3668,14 @@
    "source": "wb_fao",
    "v0_2000": 35.2,
    "v0_2020": 33.8,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 97,
+    "bir": 68,
+    "fsh": 308,
+    "plt": 1426,
+    "year": 2022
+   }
   },
   {
    "iso3": "MHL",
@@ -2826,7 +3697,14 @@
    "v0_2020": 52.2,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 1,
+    "bir": 5,
+    "fsh": 27,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "MKD",
@@ -2848,7 +3726,14 @@
    "v0_2020": 39.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 7,
+    "bir": 14,
+    "fsh": 13,
+    "plt": 6,
+    "year": 2022
+   }
   },
   {
    "iso3": "MLI",
@@ -2870,7 +3755,14 @@
    "v0_2020": 10.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 14,
+    "bir": 20,
+    "fsh": 1,
+    "plt": 29,
+    "year": 2022
+   }
   },
   {
    "iso3": "MLT",
@@ -2890,7 +3782,14 @@
    "source": "wb_fao",
    "v0_2000": 1.1,
    "v0_2020": 1.4,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 3,
+    "bir": 6,
+    "fsh": 43,
+    "plt": 4,
+    "year": 2022
+   }
   },
   {
    "iso3": "MMR",
@@ -2910,7 +3809,14 @@
    "source": "wb_fao",
    "v0_2000": 53.4,
    "v0_2020": 43.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 54,
+    "bir": 57,
+    "fsh": 98,
+    "plt": 110,
+    "year": 2022
+   }
   },
   {
    "iso3": "MNE",
@@ -2932,7 +3838,14 @@
    "v0_2020": 61.5,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": {
+    "mam": 7,
+    "bir": 13,
+    "fsh": 52,
+    "plt": 6,
+    "year": 2022
+   }
   },
   {
    "iso3": "MNG",
@@ -2952,7 +3865,14 @@
    "source": "wb_fao",
    "v0_2000": 9.2,
    "v0_2020": 9.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 11,
+    "bir": 24,
+    "fsh": 1,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "MNP",
@@ -2974,7 +3894,14 @@
    "v0_2020": 53.0,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 3,
+    "bir": 13,
+    "fsh": 24,
+    "plt": 6,
+    "year": 2022
+   }
   },
   {
    "iso3": "MOZ",
@@ -2996,7 +3923,14 @@
    "v0_2020": 46.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 19,
+    "bir": 32,
+    "fsh": 105,
+    "plt": 283,
+    "year": 2022
+   }
   },
   {
    "iso3": "MRT",
@@ -3018,7 +3952,14 @@
    "v0_2020": 0.3,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 18,
+    "bir": 24,
+    "fsh": 78,
+    "plt": 1,
+    "year": 2022
+   }
   },
   {
    "iso3": "MSR",
@@ -3040,7 +3981,8 @@
    "v0_2020": 25.0,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "MTQ",
@@ -3062,7 +4004,8 @@
    "v0_2020": 49.3,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "MUS",
@@ -3082,7 +4025,14 @@
    "source": "wb_fao",
    "v0_2000": 20.7,
    "v0_2020": 19.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 7,
+    "bir": 12,
+    "fsh": 30,
+    "plt": 103,
+    "year": 2022
+   }
   },
   {
    "iso3": "MWI",
@@ -3102,7 +4052,14 @@
    "source": "wb_fao",
    "v0_2000": 32.7,
    "v0_2020": 23.8,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 10,
+    "bir": 20,
+    "fsh": 37,
+    "plt": 59,
+    "year": 2022
+   }
   },
   {
    "iso3": "MYS",
@@ -3122,7 +4079,14 @@
    "source": "wb_fao",
    "v0_2000": 59.9,
    "v0_2020": 58.2,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 80,
+    "bir": 67,
+    "fsh": 183,
+    "plt": 1317,
+    "year": 2022
+   }
   },
   {
    "iso3": "MYT",
@@ -3144,7 +4108,8 @@
    "v0_2020": 37.1,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "NAM",
@@ -3166,7 +4131,14 @@
    "v0_2020": 8.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 15,
+    "bir": 33,
+    "fsh": 47,
+    "plt": 49,
+    "year": 2022
+   }
   },
   {
    "iso3": "NCL",
@@ -3188,7 +4160,14 @@
    "v0_2020": 45.8,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 8,
+    "bir": 17,
+    "fsh": 51,
+    "plt": 719,
+    "year": 2022
+   }
   },
   {
    "iso3": "NER",
@@ -3208,7 +4187,14 @@
    "source": "wb_fao",
    "v0_2000": 1.0,
    "v0_2020": 0.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 14,
+    "bir": 16,
+    "fsh": 3,
+    "plt": 4,
+    "year": 2022
+   }
   },
   {
    "iso3": "NFK",
@@ -3230,7 +4216,8 @@
    "v0_2020": 12.2,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "NGA",
@@ -3252,7 +4239,14 @@
    "v0_2020": 23.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 35,
+    "bir": 23,
+    "fsh": 102,
+    "plt": 256,
+    "year": 2022
+   }
   },
   {
    "iso3": "NIC",
@@ -3274,7 +4268,14 @@
    "v0_2020": 28.3,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 9,
+    "bir": 19,
+    "fsh": 97,
+    "plt": 119,
+    "year": 2022
+   }
   },
   {
    "iso3": "NIU",
@@ -3296,7 +4297,8 @@
    "v0_2020": 72.6,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "NLD",
@@ -3316,7 +4318,14 @@
    "source": "wb_fao",
    "v0_2000": 10.6,
    "v0_2020": 11.0,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 4,
+    "bir": 10,
+    "fsh": 22,
+    "plt": 3,
+    "year": 2022
+   }
   },
   {
    "iso3": "NOR",
@@ -3338,7 +4347,14 @@
    "v0_2020": 40.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 8,
+    "bir": 11,
+    "fsh": 32,
+    "plt": 20,
+    "year": 2022
+   }
   },
   {
    "iso3": "NPL",
@@ -3360,7 +4376,14 @@
    "v0_2020": 41.6,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 30,
+    "bir": 38,
+    "fsh": 11,
+    "plt": 24,
+    "year": 2022
+   }
   },
   {
    "iso3": "NRU",
@@ -3382,7 +4405,14 @@
    "v0_2020": null,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 2,
+    "bir": 3,
+    "fsh": 20,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "NZL",
@@ -3402,7 +4432,14 @@
    "source": "wb_fao",
    "v0_2000": 37.4,
    "v0_2020": 37.6,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 9,
+    "bir": 67,
+    "fsh": 48,
+    "plt": 21,
+    "year": 2022
+   }
   },
   {
    "iso3": "OMN",
@@ -3424,7 +4461,14 @@
    "v0_2020": null,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 9,
+    "bir": 13,
+    "fsh": 73,
+    "plt": 8,
+    "year": 2022
+   }
   },
   {
    "iso3": "PAK",
@@ -3446,7 +4490,14 @@
    "v0_2020": 4.8,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 24,
+    "bir": 33,
+    "fsh": 117,
+    "plt": 20,
+    "year": 2022
+   }
   },
   {
    "iso3": "PAN",
@@ -3468,7 +4519,14 @@
    "v0_2020": 56.8,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 18,
+    "bir": 19,
+    "fsh": 128,
+    "plt": 238,
+    "year": 2022
+   }
   },
   {
    "iso3": "PCN",
@@ -3490,7 +4548,8 @@
    "v0_2020": 74.5,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "PER",
@@ -3512,7 +4571,14 @@
    "v0_2020": 56.5,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 51,
+    "bir": 93,
+    "fsh": 90,
+    "plt": 568,
+    "year": 2022
+   }
   },
   {
    "iso3": "PHL",
@@ -3532,7 +4598,14 @@
    "source": "wb_fao",
    "v0_2000": 24.5,
    "v0_2020": 24.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 42,
+    "bir": 91,
+    "fsh": 143,
+    "plt": 903,
+    "year": 2022
+   }
   },
   {
    "iso3": "PLW",
@@ -3552,7 +4625,14 @@
    "source": "wb_fao",
    "v0_2000": 86.0,
    "v0_2020": 90.0,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 5,
+    "bir": 6,
+    "fsh": 29,
+    "plt": 5,
+    "year": 2022
+   }
   },
   {
    "iso3": "PNG",
@@ -3574,7 +4654,14 @@
    "v0_2020": 79.2,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 51,
+    "bir": 38,
+    "fsh": 132,
+    "plt": 641,
+    "year": 2022
+   }
   },
   {
    "iso3": "POL",
@@ -3594,7 +4681,14 @@
    "source": "wb_fao",
    "v0_2000": 29.6,
    "v0_2020": 31.0,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 4,
+    "bir": 13,
+    "fsh": 8,
+    "plt": 16,
+    "year": 2022
+   }
   },
   {
    "iso3": "PRI",
@@ -3616,7 +4710,14 @@
    "v0_2020": 56.0,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 2,
+    "bir": 12,
+    "fsh": 50,
+    "plt": 73,
+    "year": 2022
+   }
   },
   {
    "iso3": "PRK",
@@ -3638,7 +4739,14 @@
    "v0_2020": 50.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 10,
+    "bir": 30,
+    "fsh": 51,
+    "plt": 20,
+    "year": 2022
+   }
   },
   {
    "iso3": "PRT",
@@ -3658,7 +4766,14 @@
    "source": "wb_fao",
    "v0_2000": 35.9,
    "v0_2020": 36.2,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 15,
+    "bir": 17,
+    "fsh": 88,
+    "plt": 144,
+    "year": 2022
+   }
   },
   {
    "iso3": "PRY",
@@ -3680,7 +4795,14 @@
    "v0_2020": 40.5,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 11,
+    "bir": 28,
+    "fsh": 0,
+    "plt": 22,
+    "year": 2022
+   }
   },
   {
    "iso3": "PSE",
@@ -3700,7 +4822,14 @@
    "source": "wb_fao",
    "v0_2000": 1.5,
    "v0_2020": 1.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 5,
+    "bir": 16,
+    "fsh": 16,
+    "plt": 11,
+    "year": 2022
+   }
   },
   {
    "iso3": "PYF",
@@ -3720,7 +4849,14 @@
    "source": "wb_fao",
    "v0_2000": 42.8,
    "v0_2020": 43.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 0,
+    "bir": 34,
+    "fsh": 38,
+    "plt": 56,
+    "year": 2022
+   }
   },
   {
    "iso3": "QAT",
@@ -3742,7 +4878,14 @@
    "v0_2020": null,
    "flags": [
     "base_pequena"
-   ]
+   ],
+   "species": {
+    "mam": 4,
+    "bir": 10,
+    "fsh": 42,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "REU",
@@ -3764,7 +4907,8 @@
    "v0_2020": 39.2,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "ROU",
@@ -3784,7 +4928,14 @@
    "source": "wb_fao",
    "v0_2000": 27.7,
    "v0_2020": 30.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 14,
+    "bir": 18,
+    "fsh": 21,
+    "plt": 14,
+    "year": 2022
+   }
   },
   {
    "iso3": "RUS",
@@ -3804,7 +4955,14 @@
    "source": "wb_fao",
    "v0_2000": 49.4,
    "v0_2020": 49.8,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 33,
+    "bir": 58,
+    "fsh": 64,
+    "plt": 68,
+    "year": 2022
+   }
   },
   {
    "iso3": "RWA",
@@ -3826,7 +4984,14 @@
    "v0_2020": 11.2,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 24,
+    "bir": 20,
+    "fsh": 7,
+    "plt": 134,
+    "year": 2022
+   }
   },
   {
    "iso3": "SAU",
@@ -3846,7 +5011,14 @@
    "source": "wb_fao",
    "v0_2000": 0.5,
    "v0_2020": 0.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 11,
+    "bir": 19,
+    "fsh": 72,
+    "plt": 5,
+    "year": 2022
+   }
   },
   {
    "iso3": "SDN",
@@ -3868,7 +5040,14 @@
    "v0_2020": 9.9,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": {
+    "mam": 19,
+    "bir": 27,
+    "fsh": 52,
+    "plt": 16,
+    "year": 2022
+   }
   },
   {
    "iso3": "SEN",
@@ -3890,7 +5069,14 @@
    "v0_2020": 41.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 21,
+    "bir": 24,
+    "fsh": 89,
+    "plt": 23,
+    "year": 2022
+   }
   },
   {
    "iso3": "SGP",
@@ -3910,7 +5096,14 @@
    "source": "wb_fao",
    "v0_2000": 25.4,
    "v0_2020": 21.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 17,
+    "bir": 23,
+    "fsh": 68,
+    "plt": 69,
+    "year": 2022
+   }
   },
   {
    "iso3": "SHN",
@@ -3932,7 +5125,8 @@
    "v0_2020": 5.1,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "SLB",
@@ -3952,7 +5146,14 @@
    "source": "wb_fao",
    "v0_2000": 90.7,
    "v0_2020": 90.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 24,
+    "bir": 21,
+    "fsh": 43,
+    "plt": 53,
+    "year": 2022
+   }
   },
   {
    "iso3": "SLE",
@@ -3972,7 +5173,14 @@
    "source": "wb_fao",
    "v0_2000": 40.6,
    "v0_2020": 35.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 26,
+    "bir": 17,
+    "fsh": 87,
+    "plt": 143,
+    "year": 2022
+   }
   },
   {
    "iso3": "SLV",
@@ -3994,7 +5202,14 @@
    "v0_2020": 28.2,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 6,
+    "bir": 9,
+    "fsh": 51,
+    "plt": 77,
+    "year": 2022
+   }
   },
   {
    "iso3": "SMR",
@@ -4014,7 +5229,14 @@
    "source": "wb_fao",
    "v0_2000": 16.7,
    "v0_2020": 16.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 1,
+    "bir": 1,
+    "fsh": 2,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "SOM",
@@ -4036,7 +5258,14 @@
    "v0_2020": 9.5,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 18,
+    "bir": 20,
+    "fsh": 59,
+    "plt": 63,
+    "year": 2022
+   }
   },
   {
    "iso3": "SPM",
@@ -4058,7 +5287,8 @@
    "v0_2020": 5.3,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "SRB",
@@ -4080,7 +5310,14 @@
    "v0_2020": 31.1,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": {
+    "mam": 8,
+    "bir": 14,
+    "fsh": 14,
+    "plt": 9,
+    "year": 2022
+   }
   },
   {
    "iso3": "SSD",
@@ -4102,7 +5339,14 @@
    "v0_2020": 11.3,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": {
+    "mam": 18,
+    "bir": 23,
+    "fsh": 0,
+    "plt": 21,
+    "year": 2022
+   }
   },
   {
    "iso3": "STP",
@@ -4124,7 +5368,14 @@
    "v0_2020": 54.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 4,
+    "bir": 12,
+    "fsh": 38,
+    "plt": 72,
+    "year": 2022
+   }
   },
   {
    "iso3": "SUR",
@@ -4146,7 +5397,14 @@
    "v0_2020": 97.4,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 9,
+    "bir": 5,
+    "fsh": 63,
+    "plt": 45,
+    "year": 2022
+   }
   },
   {
    "iso3": "SVK",
@@ -4166,7 +5424,14 @@
    "source": "wb_fao",
    "v0_2000": 39.5,
    "v0_2020": 40.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 5,
+    "bir": 13,
+    "fsh": 7,
+    "plt": 32,
+    "year": 2022
+   }
   },
   {
    "iso3": "SVN",
@@ -4186,7 +5451,14 @@
    "source": "wb_fao",
    "v0_2000": 61.2,
    "v0_2020": 61.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 8,
+    "bir": 11,
+    "fsh": 52,
+    "plt": 13,
+    "year": 2022
+   }
   },
   {
    "iso3": "SWE",
@@ -4206,7 +5478,14 @@
    "source": "wb_fao",
    "v0_2000": 69.1,
    "v0_2020": 68.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 1,
+    "bir": 12,
+    "fsh": 24,
+    "plt": 12,
+    "year": 2022
+   }
   },
   {
    "iso3": "SWZ",
@@ -4228,7 +5507,14 @@
    "v0_2020": 28.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 9,
+    "bir": 15,
+    "fsh": 5,
+    "plt": 14,
+    "year": 2022
+   }
   },
   {
    "iso3": "SXM",
@@ -4250,7 +5536,14 @@
    "v0_2020": 10.9,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": {
+    "mam": 2,
+    "bir": 1,
+    "fsh": 45,
+    "plt": 1,
+    "year": 2022
+   }
   },
   {
    "iso3": "SYC",
@@ -4272,7 +5565,14 @@
    "v0_2020": 73.3,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 7,
+    "bir": 13,
+    "fsh": 41,
+    "plt": 61,
+    "year": 2022
+   }
   },
   {
    "iso3": "SYR",
@@ -4292,7 +5592,14 @@
    "source": "wb_fao",
    "v0_2000": 2.4,
    "v0_2020": 2.8,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 15,
+    "bir": 18,
+    "fsh": 64,
+    "plt": 44,
+    "year": 2022
+   }
   },
   {
    "iso3": "TCA",
@@ -4312,7 +5619,14 @@
    "source": "wb_fao",
    "v0_2000": 11.1,
    "v0_2020": 11.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 2,
+    "bir": 3,
+    "fsh": 46,
+    "plt": 10,
+    "year": 2022
+   }
   },
   {
    "iso3": "TCD",
@@ -4332,7 +5646,14 @@
    "source": "wb_fao",
    "v0_2000": 5.0,
    "v0_2020": 3.4,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 16,
+    "bir": 20,
+    "fsh": 1,
+    "plt": 7,
+    "year": 2022
+   }
   },
   {
    "iso3": "TGO",
@@ -4352,7 +5673,14 @@
    "source": "wb_fao",
    "v0_2000": 23.3,
    "v0_2020": 22.2,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 16,
+    "bir": 15,
+    "fsh": 67,
+    "plt": 15,
+    "year": 2022
+   }
   },
   {
    "iso3": "THA",
@@ -4374,7 +5702,14 @@
    "v0_2020": 38.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 64,
+    "bir": 66,
+    "fsh": 153,
+    "plt": 232,
+    "year": 2022
+   }
   },
   {
    "iso3": "TJK",
@@ -4394,7 +5729,14 @@
    "source": "wb_fao",
    "v0_2000": 2.9,
    "v0_2020": 3.1,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 7,
+    "bir": 15,
+    "fsh": 7,
+    "plt": 11,
+    "year": 2022
+   }
   },
   {
    "iso3": "TKM",
@@ -4416,7 +5758,14 @@
    "v0_2020": 8.8,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 9,
+    "bir": 19,
+    "fsh": 14,
+    "plt": 4,
+    "year": 2022
+   }
   },
   {
    "iso3": "TLS",
@@ -4438,7 +5787,14 @@
    "v0_2020": 61.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 6,
+    "bir": 7,
+    "fsh": 34,
+    "plt": 7,
+    "year": 2022
+   }
   },
   {
    "iso3": "TON",
@@ -4458,7 +5814,14 @@
    "source": "wb_fao",
    "v0_2000": 12.4,
    "v0_2020": 12.4,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 2,
+    "bir": 5,
+    "fsh": 29,
+    "plt": 10,
+    "year": 2022
+   }
   },
   {
    "iso3": "TTO",
@@ -4478,7 +5841,14 @@
    "source": "wb_fao",
    "v0_2000": 46.1,
    "v0_2020": 44.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 3,
+    "bir": 5,
+    "fsh": 62,
+    "plt": 58,
+    "year": 2022
+   }
   },
   {
    "iso3": "TUN",
@@ -4498,7 +5868,14 @@
    "source": "wb_fao",
    "v0_2000": 4.3,
    "v0_2020": 4.5,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 15,
+    "bir": 14,
+    "fsh": 58,
+    "plt": 12,
+    "year": 2022
+   }
   },
   {
    "iso3": "TUR",
@@ -4518,7 +5895,14 @@
    "source": "wb_fao",
    "v0_2000": 26.2,
    "v0_2020": 28.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 18,
+    "bir": 22,
+    "fsh": 148,
+    "plt": 135,
+    "year": 2022
+   }
   },
   {
    "iso3": "TUV",
@@ -4538,7 +5922,14 @@
    "source": "wb_fao",
    "v0_2000": 33.3,
    "v0_2020": 33.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 2,
+    "bir": 0,
+    "fsh": 21,
+    "plt": 0,
+    "year": 2022
+   }
   },
   {
    "iso3": "TZA",
@@ -4558,7 +5949,14 @@
    "source": "wb_fao",
    "v0_2000": 60.6,
    "v0_2020": 51.6,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 45,
+    "bir": 46,
+    "fsh": 219,
+    "plt": 1010,
+    "year": 2022
+   }
   },
   {
    "iso3": "UGA",
@@ -4580,7 +5978,14 @@
    "v0_2020": 11.7,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 32,
+    "bir": 33,
+    "fsh": 62,
+    "plt": 146,
+    "year": 2022
+   }
   },
   {
    "iso3": "UKR",
@@ -4600,7 +6005,14 @@
    "source": "wb_fao",
    "v0_2000": 16.4,
    "v0_2020": 16.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 13,
+    "bir": 18,
+    "fsh": 25,
+    "plt": 29,
+    "year": 2022
+   }
   },
   {
    "iso3": "URY",
@@ -4620,7 +6032,14 @@
    "source": "wb_fao",
    "v0_2000": 7.8,
    "v0_2020": 11.6,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 9,
+    "bir": 22,
+    "fsh": 71,
+    "plt": 22,
+    "year": 2022
+   }
   },
   {
    "iso3": "USA",
@@ -4640,7 +6059,14 @@
    "source": "wb_fao",
    "v0_2000": 33.1,
    "v0_2020": 33.9,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 43,
+    "bir": 87,
+    "fsh": 283,
+    "plt": 688,
+    "year": 2022
+   }
   },
   {
    "iso3": "UZB",
@@ -4660,7 +6086,14 @@
    "source": "wb_fao",
    "v0_2000": 6.8,
    "v0_2020": 8.4,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 10,
+    "bir": 19,
+    "fsh": 9,
+    "plt": 16,
+    "year": 2022
+   }
   },
   {
    "iso3": "VCT",
@@ -4680,7 +6113,14 @@
    "source": "wb_fao",
    "v0_2000": 73.2,
    "v0_2020": 73.2,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 2,
+    "bir": 4,
+    "fsh": 48,
+    "plt": 8,
+    "year": 2022
+   }
   },
   {
    "iso3": "VEN",
@@ -4702,7 +6142,14 @@
    "v0_2020": 52.4,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 37,
+    "bir": 43,
+    "fsh": 105,
+    "plt": 463,
+    "year": 2022
+   }
   },
   {
    "iso3": "VGB",
@@ -4724,7 +6171,14 @@
    "v0_2020": 24.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 1,
+    "bir": 2,
+    "fsh": 48,
+    "plt": 25,
+    "year": 2022
+   }
   },
   {
    "iso3": "VIR",
@@ -4746,7 +6200,14 @@
    "v0_2020": 56.9,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 1,
+    "bir": 3,
+    "fsh": 48,
+    "plt": 22,
+    "year": 2022
+   }
   },
   {
    "iso3": "VNM",
@@ -4766,7 +6227,14 @@
    "source": "wb_fao",
    "v0_2000": 37.9,
    "v0_2020": 46.7,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 63,
+    "bir": 51,
+    "fsh": 141,
+    "plt": 308,
+    "year": 2022
+   }
   },
   {
    "iso3": "VUT",
@@ -4788,7 +6256,14 @@
    "v0_2020": 36.3,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 8,
+    "bir": 8,
+    "fsh": 30,
+    "plt": 15,
+    "year": 2022
+   }
   },
   {
    "iso3": "WLF",
@@ -4810,7 +6285,8 @@
    "v0_2020": 41.6,
    "flags": [
     "no_verificado"
-   ]
+   ],
+   "species": null
   },
   {
    "iso3": "WSM",
@@ -4832,7 +6308,14 @@
    "v0_2020": 57.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 2,
+    "bir": 5,
+    "fsh": 26,
+    "plt": 10,
+    "year": 2022
+   }
   },
   {
    "iso3": "YEM",
@@ -4852,7 +6335,14 @@
    "source": "wb_fao",
    "v0_2000": 1.0,
    "v0_2020": 1.0,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 12,
+    "bir": 17,
+    "fsh": 67,
+    "plt": 165,
+    "year": 2022
+   }
   },
   {
    "iso3": "ZAF",
@@ -4874,7 +6364,14 @@
    "v0_2020": 14.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 33,
+    "bir": 54,
+    "fsh": 153,
+    "plt": 428,
+    "year": 2022
+   }
   },
   {
    "iso3": "ZMB",
@@ -4894,7 +6391,14 @@
    "source": "wb_fao",
    "v0_2000": 63.3,
    "v0_2020": 60.3,
-   "flags": []
+   "flags": [],
+   "species": {
+    "mam": 13,
+    "bir": 22,
+    "fsh": 26,
+    "plt": 57,
+    "year": 2022
+   }
   },
   {
    "iso3": "ZWE",
@@ -4916,7 +6420,14 @@
    "v0_2020": 45.1,
    "flags": [
     "difiere_v0"
-   ]
+   ],
+   "species": {
+    "mam": 10,
+    "bir": 22,
+    "fsh": 5,
+    "plt": 80,
+    "year": 2022
+   }
   }
  ]
 }

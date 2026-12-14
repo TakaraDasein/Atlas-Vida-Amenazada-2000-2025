@@ -1,35 +1,60 @@
-import { memo, type CSSProperties } from "react"
+import { memo, type CSSProperties, type ReactNode } from "react"
 import { BookOpen, Building2, ExternalLink, ShieldCheck } from "lucide-react"
 import {
-  type RegionKey, rows, meta, counts, regionStats, discrepancies, nameEs, fmtPct, fmtKm2, STABLE_PP, REGIONS,
+  type RegionKey, rows, meta, counts, regionStats, discrepancies, nameEs, fmtPct, fmtKm2, STABLE_PP, REGIONS, byIso3, speciesTotal,
 } from "@/lib/forest"
+import { axisByKey, extYear, gfw, lpi, fmtNum, indicatorById, world, type AxisKey, type IndicatorId } from "@/lib/indicators"
 import { INSTITUTIONS, PAPERS, EXTRA_CREDITS } from "@/data/sources"
 
 /* Secciones que no dependen de los filtros: se memorizan y solo se renderizan una vez. */
 
-/** Titular superpuesto al globo. */
-export const HeroText = memo(function HeroText() {
+/** Titular superpuesto al globo: el dato clave cambia con el eje elegido. */
+export const HeroText = memo(function HeroText({ axis }: { axis: AxisKey }) {
   const w = meta.world
+  const a = axisByKey[axis]
+  const body: Record<AxisKey, ReactNode> = {
+    bosque: <>El mundo pasó de {fmtPct(w.f2000)} a {fmtPct(w.f2020)} de tierra con bosque:
+      <strong className="text-cream"> {fmtKm2(w.km2_2000 - w.km2_2020)} menos</strong>. Por satélite, desde 2001 se perdieron
+      <strong className="text-cream"> {fmtNum(gfw.world.loss.reduce((a, b) => a + b, 0) / 1e6)} M ha</strong> de cobertura arbórea.</>,
+    vida: <>Las poblaciones de vertebrados vigiladas cayeron de media un <strong className="text-cream">{LPI_WORLD} %</strong> desde 1970,
+      y un {LPI_LAC} % en América Latina. Más especies amenazadas: <strong className="text-cream">{SP.top.map(r => nameEs(r)).join(", ")}</strong>.</>,
+    emisiones: <>En {extYear("co2_total")} se emitieron <strong className="text-cream">{fmtNum(world.co2_total! / 1000, 1)} Gt de CO₂</strong> fósil.
+      Del total emitido desde 1750, EE. UU. carga con {fmtNum(share("USA"), 1)} % y China con {fmtNum(share("CHN"), 1)} %.</>,
+    salud: <>La población respira de media <strong className="text-cream">{fmtNum(world.pm25!, 1)} µg/m³ de PM2,5</strong>, {fmtNum(world.pm25! / 5, 1)} veces
+      la guía de la OMS. El aire contaminado causa {fmtNum(world.mort_air!)} muertes por cada 100 000 personas.</>,
+  }
+  const stats: Record<AxisKey, [string, string | number, string?][]> = {
+    bosque: [["territorios", rows.length], ["pierden ≥ 1 pp", counts.loss, "#e39a5e"], ["ganan ≥ 1 pp", counts.gain, "#4cc38a"]],
+    vida: [["vida silvestre desde 1970", `${LPI_WORLD} %`, "#e0795b"], ["Red List Index", fmtNum(world.rli!, 2), "#e3b04b"], ["tierra protegida", `${fmtNum(world.prot_land!, 1)} %`, "#4cc38a"]],
+    emisiones: [["t CO₂ / persona", fmtNum(world.co2_pc!, 1)], ["países > 10 t", over("co2_pc", 10), "#e0795b"], ["Gt desde 1750", fmtNum(world.co2_cum! / 1000), "#d66ba0"]],
+    salud: [["sobre guía OMS", `${over("pm25", 5)}/${count("pm25")}`, "#d66ba0"], ["muertes/100 000", fmtNum(world.mort_air!), "#e0795b"], ["agua insegura", fmtNum(world.mort_wash!, 1), "#9d8fe0"]],
+  }
   return (
-    <div className="pointer-events-none max-w-xl">
-      <p className="eyebrow">Atlas de datos · FAO FRA / Banco Mundial</p>
-      <h1 className="font-display text-4xl md:text-5xl xl:text-[3.6rem] leading-[1.02] mt-2 text-shadow">
-        Densidad forestal<br />global <span className="text-leaf whitespace-nowrap">2000–2020</span>
+    <div className="pointer-events-none">
+      <p className="eyebrow">Bosque · Especies · Emisiones · Salud</p>
+      <h1 className="font-display text-3xl md:text-[2.4rem] leading-[1.03] mt-1.5 text-shadow">
+        Atlas de la vida<br /><span style={{ color: a.color }} className="transition-colors">amenazada</span>
       </h1>
-      <p className="text-moss-200 mt-3 text-sm md:text-base text-shadow">
-        El mundo pasó de {fmtPct(w.f2000)} a {fmtPct(w.f2020)} de tierra con bosque:
-        <strong className="text-cream"> {fmtKm2(w.km2_2000 - w.km2_2020)} menos</strong>, más que la superficie de Francia.
-      </p>
-      <div className="flex gap-2 mt-4">
-        <Stat label="territorios" value={rows.length} />
-        <Stat label="pierden ≥ 1 pp" value={counts.loss} color="#e39a5e" />
-        <Stat label="ganan ≥ 1 pp" value={counts.gain} color="#4cc38a" />
+      <p key={axis} className="text-moss-200 mt-2 text-[13px] leading-snug text-shadow fade-in">{body[axis]}</p>
+      <div className="flex gap-2 mt-3">
+        {stats[axis].map(([label, value, color]) => <Stat key={label} label={label} value={value} color={color} />)}
       </div>
     </div>
   )
 })
 
-const Stat = ({ label, value, color }: { label: string; value: number; color?: string }) => (
+const SP = (() => {
+  const vs = rows.map(r => ({ r, v: speciesTotal(r) })).filter(d => d.v != null) as { r: (typeof rows)[number]; v: number }[]
+  vs.sort((a, b) => b.v - a.v)
+  return { n: vs.length, top: vs.slice(0, 3).map(d => d.r), max: vs[0]?.v ?? 0, over500: vs.filter(d => d.v > 500).length }
+})()
+const lpiEnd = (label: string) => { const l = lpi.find(x => x.label === label); return l ? Math.round(l.points[l.points.length - 1][1] - 100) : 0 }
+const LPI_WORLD = lpiEnd("Mundo"), LPI_LAC = lpiEnd("América Latina y Caribe")
+const share = (iso3: string) => { const r = byIso3.get(iso3); return r ? indicatorById.co2_cum_share.get(r) ?? 0 : 0 }
+const over = (id: IndicatorId, t: number) => rows.filter(r => (indicatorById[id].get(r) ?? -Infinity) > t).length
+const count = (id: IndicatorId) => rows.filter(r => indicatorById[id].get(r) != null).length
+
+const Stat = ({ label, value, color }: { label: string; value: number | string; color?: string }) => (
   <div className="glass px-3 py-2">
     <div className="text-xl font-display tabular-nums leading-none" style={{ color }}>{value}</div>
     <div className="text-[10px] text-moss-300 mt-1">{label}</div>
@@ -159,7 +184,7 @@ export const Sources = memo(function Sources() {
 export const Footer = memo(function Footer() {
   return (
     <footer className="container py-10 text-xs text-moss-400 border-t border-white/10 space-y-1">
-      <p>Datos: {meta.source}, compilado {meta.built}. {meta.definition}</p>
+      <p>Datos: {meta.source}; Global Carbon Project vía Our World in Data (CC BY 4.0); OMS y UICN vía Banco Mundial. Compilado {meta.built}. {meta.definition}</p>
       <p>Fotos recortadas de Wikimedia Commons:{" "}
         {REGIONS.filter(r => r.animal).map(r => `${r.animal!.name} — ${r.animal!.credit} (${r.animal!.license})`).join(" · ")}
         {" "}· {EXTRA_CREDITS}. Fondos eliminados para esta visualización.</p>

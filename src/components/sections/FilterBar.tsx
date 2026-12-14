@@ -1,38 +1,45 @@
 import { memo, useMemo, useState, type ReactNode } from "react"
-import { ArrowLeftRight, CalendarDays, Search, ShieldCheck, X, type LucideIcon } from "lucide-react"
-import { REGIONS, TRENDS, counts, rows, nameEs, regionByKey, fmtPct, type RegionKey } from "@/lib/forest"
-import type { Filters } from "@/lib/useFilters"
-import type { MapMode } from "../GlobeViz"
-
-const MODES: { key: MapMode; label: string; icon: LucideIcon; tip: string }[] = [
-  { key: "2000", label: "2000", icon: CalendarDays, tip: "Cobertura forestal en 2000" },
-  { key: "2020", label: "2020", icon: CalendarDays, tip: "Cobertura forestal en 2020" },
-  { key: "change", label: "Cambio", icon: ArrowLeftRight, tip: "Cambio 2000–2020 en puntos porcentuales" },
-]
+import { Factory, MapPin, Search, ShieldCheck, X } from "lucide-react"
+import { REGIONS, TRENDS, counts, rows, nameEs, regionByKey, type RegionKey } from "@/lib/forest"
+import { AXES, indicatorById, type AxisKey, type IndicatorId } from "@/lib/indicators"
+import { searchRows, type Filters } from "@/lib/useFilters"
 
 type Props = {
   f: Filters
-  mode: MapMode
-  setMode: (m: MapMode) => void
+  axis: AxisKey
+  setAxis: (a: AxisKey) => void
+  mode: IndicatorId
   onRegion: (k: RegionKey, added: boolean) => void
   onPick: (iso3: string) => void
+  showSites: boolean
+  toggleSites: () => void
+  showEmitters: boolean
+  toggleEmitters: () => void
 }
 
 /** Dock flotante de filtros: siempre visible, afecta al globo y a todos los gráficos. */
-function FilterBar({ f, mode, setMode, onRegion, onPick }: Props) {
+function FilterBar({ f, axis, setAxis, mode, onRegion, onPick, showSites, toggleSites, showEmitters, toggleEmitters }: Props) {
   const [open, setOpen] = useState(false)
   const suggestions = useMemo(() => (f.query.trim() ? f.filtered.slice(0, 6) : []), [f.query, f.filtered])
   const pick = (iso3: string) => { onPick(iso3); f.setQuery(""); setOpen(false) }
 
   return (
     <nav aria-label="Filtros" className="dock">
-      <Group label="Mapa">
-        {MODES.map(m => (
-          <IconChip key={m.key} active={mode === m.key} onClick={() => setMode(m.key)} tip={m.tip}>
-            <m.icon className="w-4 h-4" aria-hidden /><span className="hidden sm:inline">{m.label}</span>
+      <Group label="Eje del atlas">
+        {AXES.map(a => (
+          <IconChip key={a.key} active={axis === a.key} onClick={() => setAxis(a.key)} tip={a.question} color={a.color}>
+            <a.icon className="w-4 h-4" aria-hidden /><span className="hidden sm:inline">{a.label}</span>
           </IconChip>
         ))}
       </Group>
+      <IconChip active={showSites} onClick={toggleSites} color="#f2d04b" label="Sitios documentados"
+        tip={showSites ? "Ocultar focos documentados" : "Mostrar focos de deforestación y contaminación"}>
+        <MapPin className="w-4 h-4" aria-hidden />
+      </IconChip>
+      <IconChip active={showEmitters} onClick={toggleEmitters} color="#ff8a5c" label="Grandes emisores"
+        tip={showEmitters ? "Ocultar grandes emisores" : "Mostrar los 80 mayores focos de emisión (Climate TRACE)"}>
+        <Factory className="w-4 h-4" aria-hidden />
+      </IconChip>
       <Divider />
       <Group label="Región">
         {REGIONS.map(r => (
@@ -62,7 +69,7 @@ function FilterBar({ f, mode, setMode, onRegion, onPick }: Props) {
           role="combobox" aria-expanded={open && suggestions.length > 0} aria-controls="sugerencias" autoComplete="off"
           onChange={e => { f.setQuery(e.target.value); setOpen(true) }}
           onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)}
-          onKeyDown={e => { if (e.key === "Enter" && suggestions[0]) pick(suggestions[0].iso3) }}
+          onKeyDown={e => { if (e.key === "Enter") { const hit = searchRows(f.query)[0]; if (hit) pick(hit.iso3) } }}
           className="bg-white/5 border border-white/10 rounded-full pl-8 pr-3 py-1.5 text-sm w-40 focus:w-52 transition-all focus:outline-none focus:ring-2 focus:ring-leaf/60" />
         {open && suggestions.length > 0 && (
           <ul id="sugerencias" role="listbox" className="absolute bottom-full mb-2 left-0 w-64 panel-solid p-1">
@@ -74,7 +81,7 @@ function FilterBar({ f, mode, setMode, onRegion, onPick }: Props) {
                     className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-sm hover:bg-white/10 text-left">
                     <reg.icon className="w-3.5 h-3.5 shrink-0" style={{ color: reg.color }} aria-hidden />
                     <span className="flex-1 truncate">{nameEs(r)}</span>
-                    <span className="text-xs text-moss-300 tabular-nums">{fmtPct(r.f2020)}</span>
+                    <span className="text-xs text-moss-300 tabular-nums">{indicatorById[mode].fmt(indicatorById[mode].get(r))}</span>
                   </button>
                 </li>
               )
