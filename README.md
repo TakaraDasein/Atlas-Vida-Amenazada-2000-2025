@@ -26,9 +26,11 @@ Proyecto nacido como «Densidad Forestal Global 2000–2020».
 | `pnpm preview` | Sirve la compilación |
 | `pnpm data:sites` | Regenera `src/data/sites.json` y `public/sites/` desde `scripts/build_indicators.py    ETL: OWID/GCP + Banco Mundial (OMS) → indicators.json
 scripts/build_emitters.py      ETL: Climate TRACE → emitters.json (mayores focos por sector)
+scripts/build_site_art.py      ilustración vectorial propia de cada sitio → public/sites/art/{id}.svg
 scripts/sites_curated.json` (comprueba licencias en Commons; requiere `pip install pillow`) |
 | `pnpm data:indicators` | Regenera `src/data/indicators.json` (emisiones y salud) desde Our World in Data y el Banco Mundial |
 | `pnpm data:emitters` | Regenera `src/data/emitters.json` desde la API de Climate TRACE |
+| `pnpm data:art` | Regenera las ilustraciones dibujadas de cada sitio en `public/sites/art/` |
 | `pnpm data:build` | Regenera `src/data/forest.json` desde la API del Banco Mundial (requiere `pip install pycountry`) |
 
 ## Estructura

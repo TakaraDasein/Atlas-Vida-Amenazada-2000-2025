@@ -2,7 +2,7 @@ import { range } from "d3-array"
 import { interpolateRgb } from "d3-interpolate"
 import { scaleDiverging, scaleDivergingSymlog, scaleSequential, scaleSequentialLog } from "d3-scale"
 import {
-  interpolateBrBG, interpolateYlGn, interpolateYlOrRd, interpolateOrRd, interpolatePuRd, interpolateRdPu, interpolateBuPu, interpolatePuOr, interpolateGreens, interpolateBlues, interpolateRdYlGn,
+  interpolateBrBG, interpolateYlGn, interpolateYlOrRd, interpolateOrRd, interpolatePuRd, interpolateRdPu, interpolateBuPu, interpolateGreens, interpolateBlues, interpolateRdYlGn,
 } from "d3-scale-chromatic"
 import {
   ArrowLeftRight, Axe, CalendarDays, ClipboardList, TrendingDown, Mountain, Anchor, Factory, Flame, Sigma, Tractor, HeartPulse, History, PawPrint, ShoppingBag, Trees, UserRound, Wind, Droplets,
@@ -138,7 +138,7 @@ export const INDICATORS: Indicator[] = [
     get: permShare, fmt: unit(nf0, "%"), highIsWorse: true, ...seq(interpolateYlOrRd, 80), ticks: ["0", "40", "≥ 80"] },
   { id: "co2_luc", axis: "bosque", label: "CO₂", title: `CO₂ por cambio de uso del suelo, ${yr("co2_luc")} (Mt)`, icon: Flame, year: yr("co2_luc"),
     desc: "Emisiones netas por deforestación y cambio de uso del suelo. Negativo: el país absorbe más de lo que emite por este concepto.", source: GCP,
-    get: extVal("co2_luc"), fmt: unit(nf1, "Mt"), highIsWorse: true, ...div((t: number) => interpolatePuOr(1 - t), 1000, true), ticks: ["sumidero", "0", "≥ 1000 Mt"] },
+    get: extVal("co2_luc"), fmt: unit(nf1, "Mt"), highIsWorse: true, ...div((t: number) => interpolateBrBG(1 - t), 1000, true), ticks: ["sumidero", "0", "≥ 1000 Mt"] },
 
   { id: "species", axis: "vida", label: "Amenazadas", title: "Especies amenazadas (escala log.)", icon: PawPrint, year: "2022",
     desc: "Mamíferos, aves, peces y plantas en peligro crítico, en peligro o vulnerables (Lista Roja de la UICN).",

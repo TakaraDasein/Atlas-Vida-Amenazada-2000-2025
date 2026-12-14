@@ -1,6 +1,6 @@
 import { createContext, memo, useContext, useMemo, useRef, useState, type ReactNode } from "react"
 import { AlertTriangle } from "lucide-react"
-import { SITE_TYPES, type Site } from "@/lib/sites"
+import { SITE_TYPES, siteArt, type Site } from "@/lib/sites"
 import { EMITTER_SECTORS, emittersMeta, type Emitter } from "@/lib/emitters"
 import {
   type Row, nameEs, regionByKey, trendByKey, trendOf, fmtPct, fmtPP, fmtKm2, changeColor, FLAG_TEXT,
@@ -109,8 +109,9 @@ const SiteTip = memo(function SiteTip({ site, x, y }: { site: Site; x: number; y
     <div role="tooltip" className="tip overflow-hidden !p-0" style={{ left, top, width: TIP_W }}>
       {site.image
         ? <img src={site.image.src} alt="" className="w-full h-28 object-cover" />
-        : <div className="h-16 grid place-items-center" style={{ background: `linear-gradient(135deg, ${t.color}55, transparent)` }}><t.icon className="w-7 h-7" style={{ color: t.color }} /></div>}
-      <div className="p-3">
+        : <div className="h-28 grid place-items-center" style={{ background: `radial-gradient(circle at 30% 20%, ${t.color}55, transparent 70%)` }}><img src={siteArt(site.id)} alt="" className="h-24 w-24" /></div>}
+      <div className="p-3 relative">
+        {site.image && <img src={siteArt(site.id)} alt="" className="absolute right-2 -top-7 w-14 h-14 drop-shadow-lg" />}
         <div className="flex items-center gap-1.5 text-[11px]" style={{ color: t.color }}><t.icon className="w-3.5 h-3.5" aria-hidden />{t.label} · {site.year}</div>
         <div className="font-display text-base leading-tight mt-1">{site.name}</div>
         <div className="text-[11px] text-moss-300 mt-1">Clic para ver la ficha</div>

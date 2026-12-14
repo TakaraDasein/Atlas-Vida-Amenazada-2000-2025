@@ -9,7 +9,7 @@ import { feature } from "topojson-client"
 import type { Feature, Geometry } from "geojson"
 import { byIsoN, byIso3, NO_DATA, type Row } from "@/lib/forest"
 import { indicatorById, type IndicatorId } from "@/lib/indicators"
-import { SITE_TYPES, siteById, type Site } from "@/lib/sites"
+import { SITE_TYPES, siteArt, siteById, type Site } from "@/lib/sites"
 import { EMITTER_SECTORS, emitterRadius, type Emitter } from "@/lib/emitters"
 import { useTooltip } from "./Tooltip"
 
@@ -220,12 +220,13 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
       .on("mousemove", (e: MouseEvent, d) => showSite(d, e))
       .on("mouseleave", hide)
       .on("click", (e: MouseEvent, d) => { e.stopPropagation(); onSiteRef.current(d.id) })
-    enter.append("circle").attr("class", "site-pulse").attr("r", 7)
-    enter.append("circle").attr("class", "site-dot").attr("r", 5.5)
+    // Cada sitio se dibuja con su ilustración propia, en un medallón con halo pulsante.
+    enter.append("circle").attr("class", "site-pulse").attr("r", 13)
+    enter.append("image").attr("class", "site-art")
+      .attr("x", -13).attr("y", -13).attr("width", 26).attr("height", 26)
     enter.merge(g).each(function (d) {
-      const c = SITE_TYPES[d.type].color
-      select(this).select(".site-pulse").attr("stroke", c)
-      select(this).select(".site-dot").attr("fill", c)
+      select(this).select(".site-pulse").attr("stroke", SITE_TYPES[d.type].color)
+      select(this).select(".site-art").attr("href", siteArt(d.id))
     })
     redrawRef.current()
   }, [sites, world, width, height, showSite, hide])

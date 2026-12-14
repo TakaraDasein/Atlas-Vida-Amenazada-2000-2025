@@ -18,6 +18,7 @@
     "data:sites": "python3 scripts/build_sites.py",
     "data:indicators": "python3 scripts/build_indicators.py",
     "data:emitters": "python3 scripts/build_emitters.py",
+    "data:art": "python3 scripts/build_site_art.py",
     "preinstall": "npx --yes only-allow@1.2.1 pnpm"
   },
   "dependencies": {

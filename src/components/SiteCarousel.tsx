@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, type CSSProperties } from "react"
 import { ChevronDown, ChevronUp, ExternalLink, MapPin } from "lucide-react"
-import { SITE_TYPES, type Site, type SiteType } from "@/lib/sites"
+import { SITE_TYPES, siteArt, type Site, type SiteType } from "@/lib/sites"
 import { byIso3, nameEs } from "@/lib/forest"
 
 type Props = {
@@ -78,12 +78,13 @@ const SiteCard = memo(function SiteCard({ s, active, onActivate }: { s: Site; ac
         <div className="relative h-32 overflow-hidden rounded-t-xl">
           {s.image
             ? <img src={s.image.src} alt={s.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
-            : <Illustration type={s.type} />}
+            : <Illustration site={s} />}
           <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
             style={{ background: t.color, color: "#0b1f17" }}>
             <t.icon className="w-3 h-3" aria-hidden />{t.label}
           </span>
           <span className="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px]">{s.year}</span>
+          {s.image && <img src={siteArt(s.id)} alt="" aria-hidden className="absolute left-2 bottom-2 w-12 h-12 drop-shadow-lg" loading="lazy" />}
         </div>
       </button>
       <div className="p-3">
@@ -107,16 +108,12 @@ const SiteCard = memo(function SiteCard({ s, active, onActivate }: { s: Site; ac
 })
 
 /** Ilustración generada para sitios sin foto libre: icono del impacto sobre curvas de nivel. */
-function Illustration({ type }: { type: SiteType }) {
-  const t = SITE_TYPES[type]
+/** Sin foto libre: la ilustración dibujada del caso, grande, sobre un fondo del color del tipo. */
+function Illustration({ site }: { site: Site }) {
+  const t = SITE_TYPES[site.type]
   return (
-    <div className="w-full h-full relative" style={{ background: `radial-gradient(120% 90% at 30% 20%, ${t.color}66, #0b1f17 70%)` }}>
-      <svg className="absolute inset-0 w-full h-full opacity-30" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden>
-        {[0, 1, 2, 3, 4, 5].map(i => (
-          <ellipse key={i} cx="140" cy="60" rx={20 + i * 18} ry={10 + i * 9} fill="none" stroke={t.color} strokeWidth="0.6" />
-        ))}
-      </svg>
-      <t.icon className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 drop-shadow-lg" style={{ color: t.color }} aria-hidden />
+    <div className="w-full h-full relative grid place-items-center" style={{ background: `radial-gradient(120% 90% at 30% 20%, ${t.color}55, #0b1f17 70%)` }}>
+      <img src={siteArt(site.id)} alt={`Ilustración: ${site.name}`} className="h-[88%] w-auto drop-shadow-xl" loading="lazy" />
     </div>
   )
 }

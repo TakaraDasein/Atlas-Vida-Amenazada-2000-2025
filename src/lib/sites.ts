@@ -34,3 +34,6 @@ export const sites = raw as Site[]
 export const siteById = new Map(sites.map(s => [s.id, s]))
 export const sitesByIso3 = new Map<string, Site[]>()
 for (const s of sites) for (const c of s.iso3) sitesByIso3.set(c, [...(sitesByIso3.get(c) ?? []), s])
+
+/** Ilustración dibujada propia de cada sitio (scripts/build_site_art.py). */
+export const siteArt = (id: string) => `/sites/art/${id}.svg`
