@@ -1,6 +1,8 @@
 import { memo, useEffect, useState } from "react"
-import { AlertTriangle, Bird, ExternalLink, Fish, Flower2, Info, MapPin, PawPrint, X } from "lucide-react"
-import { type Row, regionByKey, nameEs, fmtPct, FLAG_TEXT, NO_DATA } from "@/lib/forest"
+import { AlertTriangle, Bird, Droplet, ExternalLink, Factory, Fish, Flower2, Info, MapPin, PawPrint, X } from "lucide-react"
+import { type Row, regionByKey, nameEs, fmtPct, FLAG_TEXT, NO_DATA, INCOME_LABEL } from "@/lib/forest"
+import { spills, SPILL_PRODUCTS, fmtTonnes, type Spill } from "@/lib/spills"
+import { emitters } from "@/lib/emitters"
 import { AXES, indicatorById, indicatorsOf, rankOf, textColor, type AxisKey, type IndicatorId } from "@/lib/indicators"
 
 export function Hint({ axis }: { axis: AxisKey }) {
@@ -19,8 +21,53 @@ export function Hint({ axis }: { axis: AxisKey }) {
   )
 }
 
-export const CountryCard = memo(function CountryCard({ r, onClose, siteCount = 0, axis, mode, onMode }:
-  { r: Row; onClose: () => void; siteCount?: number; axis: AxisKey; mode: IndicatorId; onMode: (m: IndicatorId) => void }) {
+/** Minigráfica del % de bosque año a año (2000–último año). */
+function ForestSpark({ r }: { r: Row }) {
+  const pts = (r.series ?? []).map((v, i) => [2000 + i, v] as const).filter((d): d is readonly [number, number] => d[1] != null)
+  if (pts.length < 3) return null
+  const W = 260, H = 44, lo = Math.min(...pts.map(d => d[1])), hi = Math.max(...pts.map(d => d[1]))
+  const pad = Math.max(0.5, (hi - lo) * 0.15)
+  const x = (y: number) => ((y - pts[0][0]) / (pts[pts.length - 1][0] - pts[0][0])) * W
+  const y = (v: number) => H - ((v - lo + pad) / (hi - lo + 2 * pad)) * H
+  const d = pts.map(([a, v], i) => `${i ? "L" : "M"}${x(a).toFixed(1)},${y(v).toFixed(1)}`).join("")
+  const up = pts[pts.length - 1][1] >= pts[0][1]
+  const c = up ? "#4cc38a" : "#e39a5e"
+  return (
+    <figure className="mt-3">
+      <figcaption className="flex justify-between text-[10px] text-moss-300 tabular-nums">
+        <span>Bosque {pts[0][0]}: {fmtPct(pts[0][1])}</span><span>{pts[pts.length - 1][0]}: <b style={{ color: c }}>{fmtPct(pts[pts.length - 1][1])}</b></span>
+      </figcaption>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-11 mt-1" role="img" aria-label={`Evolución del bosque en ${nameEs(r)}`}>
+        <path d={`${d}L${W},${H}L0,${H}Z`} fill={c} fillOpacity={0.12} />
+        <path d={d} fill="none" stroke={c} strokeWidth={1.6} />
+      </svg>
+    </figure>
+  )
+}
+
+/** Lo que el atlas sabe del país fuera de los indicadores: derrames, grandes emisores y sitios. */
+function InCountry({ r, siteCount, onSpill }: { r: Row; siteCount: number; onSpill?: (s: Spill) => void }) {
+  const sp = spills.filter(s => s.iso3 === r.iso3)
+  const em = emitters.filter(e => e.iso3 === r.iso3)
+  if (!sp.length && !em.length && !siteCount) return null
+  const mt = em.reduce((a, e) => a + e.mt, 0)
+  return (
+    <div className="mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs">
+      <div className="text-[11px] text-moss-300">En este país</div>
+      {siteCount > 0 && <p className="flex items-center gap-1.5 text-amber-100"><MapPin className="w-3.5 h-3.5 text-amber-300" aria-hidden />{siteCount} {siteCount === 1 ? "foco documentado" : "focos documentados"} en el carrusel</p>}
+      {em.length > 0 && <p className="flex items-center gap-1.5"><Factory className="w-3.5 h-3.5 text-[#ff8a5c]" aria-hidden />{em.length} de los 80 mayores emisores del planeta · {mt.toLocaleString("es", { maximumFractionDigits: 0 })} Mt CO₂e</p>}
+      {sp.map(s => (
+        <button key={s.id} type="button" onClick={() => onSpill?.(s)} className="w-full text-left flex items-start gap-1.5 hover:text-leaf">
+          <Droplet className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: SPILL_PRODUCTS[s.product].color }} aria-hidden />
+          <span>Derrame {s.date.slice(0, 4)}: {s.name} <span className="text-moss-400">· {fmtTonnes(s.tonnes)}</span></span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export const CountryCard = memo(function CountryCard({ r, onClose, siteCount = 0, axis, mode, onMode, onSpill }:
+  { r: Row; onClose: () => void; siteCount?: number; axis: AxisKey; mode: IndicatorId; onMode: (m: IndicatorId) => void; onSpill?: (s: Spill) => void }) {
   const reg = regionByKey[r.region]
   const [tab, setTab] = useState<AxisKey>(axis)
   useEffect(() => setTab(axis), [axis])
@@ -32,6 +79,7 @@ export const CountryCard = memo(function CountryCard({ r, onClose, siteCount = 0
       </button>
       <div className="flex items-center gap-2 text-xs" style={{ color: reg?.color }}>{reg && <reg.icon className="w-4 h-4" aria-hidden />}{reg?.label}</div>
       <h2 className="font-display text-2xl mt-1 pr-16">{nameEs(r)}</h2>
+      {r.income && <div className="text-[11px] text-moss-300 mt-0.5">{INCOME_LABEL[r.income] ?? r.income} (Banco Mundial)</div>}
 
       <div role="tablist" aria-label="Ejes" className="flex gap-1 mt-3">
         {AXES.map(a => (
@@ -79,6 +127,7 @@ export const CountryCard = memo(function CountryCard({ r, onClose, siteCount = 0
           </div>
         </div>
       )}
+      {tab === "bosque" && <ForestSpark r={r} />}
       {tab === "bosque" && r.flags.length > 0 && (
         <ul className="mt-3 space-y-1.5 relative">
           {r.flags.map(f => (
@@ -87,10 +136,7 @@ export const CountryCard = memo(function CountryCard({ r, onClose, siteCount = 0
           {r.flags.includes("difiere_v0") && <li className="text-xs text-moss-300 pl-5">Original: {fmtPct(r.v0_2000)} → {fmtPct(r.v0_2020)}</li>}
         </ul>
       )}
-      {siteCount > 0 && (
-        <p className="mt-3 text-xs text-amber-100 flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-amber-300" aria-hidden />
-          {siteCount} {siteCount === 1 ? "foco documentado" : "focos documentados"} en el carrusel</p>
-      )}
+      <InCountry r={r} siteCount={siteCount} onSpill={onSpill} />
       <a className="inline-flex items-center gap-1 text-xs text-leaf mt-3" target="_blank" rel="noreferrer"
         href={`https://data.worldbank.org/country/${r.iso2 ?? r.iso3}`}>
         Ficha del país en el Banco Mundial <ExternalLink className="w-3 h-3" aria-hidden />

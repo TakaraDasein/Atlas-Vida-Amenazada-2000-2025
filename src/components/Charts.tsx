@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from "react"
 import { max } from "d3-array"
 import { scaleLinear, scaleLog, scaleSqrt } from "d3-scale"
-import { type Row, nameEs, changeColor, regionByKey, fmtPP, maxKm2 } from "@/lib/forest"
+import { type Row, nameEs, changeColor, regionByKey, fmtPP, maxKm2, FOREST_LAST } from "@/lib/forest"
 import { DRIVERS, gfw, lpi, indicatorById, type IndicatorId } from "@/lib/indicators"
 import { EMITTER_SECTORS, emitters, type Emitter, type EmitterSector } from "@/lib/emitters"
 import { useTooltip } from "./Tooltip"
@@ -25,7 +25,7 @@ export const RankingChart = memo(function RankingChart({ data, selected, onSelec
   if (width <= 0) return null
   if (!items.length) return <Empty />
   return (
-    <svg width={width} height={h} role="img" aria-label="Ranking de países por cambio de cobertura forestal 2000–2020">
+    <svg width={width} height={h} role="img" aria-label={`Ranking de países por cambio de cobertura forestal 2000–${FOREST_LAST}`}>
       {x.ticks(5).map(t => (
         <g key={t} transform={`translate(${x(t)},0)`}>
           <line y1={m.t} y2={h - m.b} stroke="#cfe8d6" strokeOpacity={t === 0 ? 0.5 : 0.08} />
@@ -58,18 +58,18 @@ export const RankingChart = memo(function RankingChart({ data, selected, onSelec
   )
 })
 
-/** Dispersión 2000 vs 2020: sobre la diagonal ganó bosque, bajo la diagonal perdió. Área = km² de bosque. */
+/** Dispersión 2000 vs último año: sobre la diagonal ganó bosque, bajo la diagonal perdió. Área = km² de bosque. */
 export const ScatterChart = memo(function ScatterChart({ data, selected, onSelect, width }: ChartProps) {
   const { show, hide } = useTooltip()
   const h = Math.min(width, 380), m = { t: 12, r: 12, b: 36, l: 42 }
   const x = scaleLinear().domain([0, 100]).range([m.l, width - m.r])
   const y = scaleLinear().domain([0, 100]).range([h - m.b, m.t])
   const rr = scaleSqrt().domain([0, maxKm2]).range([2, 22])
-  const sorted = useMemo(() => [...data].sort((a, b) => (b.km2_2020 ?? 0) - (a.km2_2020 ?? 0)), [data])
+  const sorted = useMemo(() => [...data].sort((a, b) => (b.km2Now ?? 0) - (a.km2Now ?? 0)), [data])
   if (width <= 0) return null
   if (!data.length) return <Empty />
   return (
-    <svg width={width} height={h} role="img" aria-label="Dispersión de cobertura forestal 2000 frente a 2020 por país">
+    <svg width={width} height={h} role="img" aria-label={`Dispersión de cobertura forestal 2000 frente a ${FOREST_LAST} por país`}>
       {[0, 25, 50, 75, 100].map(t => (
         <g key={t}>
           <line x1={x(t)} x2={x(t)} y1={m.t} y2={h - m.b} stroke="#cfe8d6" strokeOpacity={0.07} />
@@ -81,11 +81,11 @@ export const ScatterChart = memo(function ScatterChart({ data, selected, onSelec
       <line x1={x(0)} y1={y(0)} x2={x(100)} y2={y(100)} stroke="#fff7d6" strokeOpacity={0.35} strokeDasharray="4 4" />
       <text x={x(96)} y={y(99)} textAnchor="end" className="fill-moss-300 text-[10px]">sin cambio</text>
       <text x={(m.l + width - m.r) / 2} y={h - 4} textAnchor="middle" className="fill-moss-300 text-[11px]">% de bosque en 2000</text>
-      <text transform={`translate(12,${(h - m.b + m.t) / 2}) rotate(-90)`} textAnchor="middle" className="fill-moss-300 text-[11px]">% en 2020</text>
+      <text transform={`translate(12,${(h - m.b + m.t) / 2}) rotate(-90)`} textAnchor="middle" className="fill-moss-300 text-[11px]">% en {FOREST_LAST}</text>
       {sorted.map(r => {
         const sel = r.iso3 === selected
         return (
-          <circle key={r.iso3} cx={x(r.f2000)} cy={y(r.f2020)} r={rr(r.km2_2020 ?? 0)}
+          <circle key={r.iso3} cx={x(r.f2000)} cy={y(r.fNow)} r={rr(r.km2Now ?? 0)}
             fill={regionByKey[r.region]?.color ?? "#888"} fillOpacity={sel ? 1 : 0.6}
             stroke={sel ? "#fff7d6" : "#0b1f17"} strokeWidth={sel ? 2 : 0.6}
             className="cursor-pointer" onClick={() => onSelect(r.iso3)}

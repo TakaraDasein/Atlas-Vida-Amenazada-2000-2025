@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState } from "react"
 import { Pause, Play } from "lucide-react"
 import { gfw, GFW_FIRST, GFW_LAST } from "@/lib/indicators"
+import { meta } from "@/lib/forest"
 
 const STEP_MS = 900
 const W_MAX = Math.max(...gfw.world.loss)
@@ -9,7 +10,7 @@ const W_MAX = Math.max(...gfw.world.loss)
  * Línea de tiempo de la pérdida anual: cada barra es la pérdida mundial de ese año.
  * Clic o arrastre en las barras para elegir año; ▶ recorre 2001–2024.
  */
-function Timeline({ year, onYear }: { year: number; onYear: (y: number) => void }) {
+function Timeline({ year, onYear, forest = false }: { year: number; onYear: (y: number) => void; forest?: boolean }) {
   const [playing, setPlaying] = useState(false)
   const yearRef = useRef(year)
   yearRef.current = year
@@ -31,6 +32,10 @@ function Timeline({ year, onYear }: { year: number; onYear: (y: number) => void 
     onYear(GFW_FIRST + Math.floor(t * gfw.years.length))
   }
   const worldNow = gfw.world.loss[year - GFW_FIRST]
+  const ws = meta.world.series as (number | null)[]
+  let wy = Math.min(year, 2000 + ws.length - 1)
+  while (wy > 2000 && ws[wy - 2000] == null) wy--
+  const worldForest = ws[wy - 2000] ?? null
 
   return (
     <div className="switcher !rounded-2xl !px-3 !py-2 gap-3 fade-in" role="group" aria-label="Línea de tiempo de pérdida de bosque">
@@ -58,7 +63,11 @@ function Timeline({ year, onYear }: { year: number; onYear: (y: number) => void 
       </div>
       <div className="text-right leading-tight">
         <div className="font-display text-xl tabular-nums text-cream">{year}</div>
-        <div className="text-[10px] text-moss-300 tabular-nums whitespace-nowrap">{(worldNow / 1e6).toLocaleString("es", { maximumFractionDigits: 1 })} M ha mundo</div>
+        <div className="text-[10px] text-moss-300 tabular-nums whitespace-nowrap">
+          {forest
+            ? (worldForest == null ? "bosque mundial: s. d." : `bosque mundial ${worldForest.toLocaleString("es", { maximumFractionDigits: 1 })} %${wy !== year ? ` (${wy})` : ""}`)
+            : `${(worldNow / 1e6).toLocaleString("es", { maximumFractionDigits: 1 })} M ha perdidas`}
+        </div>
       </div>
     </div>
   )

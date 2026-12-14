@@ -1,0 +1,244 @@
+{
+ "meta": {
+  "built": "2026-12-14",
+  "source": "OpenAlex (CC0)",
+  "desc": "Publicaciones con el lugar en título o resumen, desde 2000 y desde 2020."
+ },
+ "items": {
+  "amazonia-arco": {
+   "n": 315,
+   "n2020": 171,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22arc%20of%20deforestation%22"
+  },
+  "amazonia-incendios-2019": {
+   "n": 366,
+   "n2020": 331,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%222019%22%20AND%20Amazon%20AND%20%28fires%20OR%20wildfires%29"
+  },
+  "riau-palma": {
+   "n": 1252,
+   "n2020": 669,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ARiau%20AND%20%28deforestation%20OR%20%22oil%20palm%22%29"
+  },
+  "bruma-2015": {
+   "n": 176,
+   "n2020": 67,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%222015%22%20AND%20Indonesia%20AND%20haze"
+  },
+  "gran-chaco": {
+   "n": 87,
+   "n2020": 63,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Gran%20Chaco%22%20AND%20deforestation"
+  },
+  "cuenca-congo": {
+   "n": 370,
+   "n2020": 180,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Congo%20Basin%22%20AND%20deforestation"
+  },
+  "madagascar": {
+   "n": 816,
+   "n2020": 244,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3AMadagascar%20AND%20deforestation"
+  },
+  "tai-cacao": {
+   "n": 143,
+   "n2020": 107,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%28%22C%C3%B4te%20d%27Ivoire%22%20OR%20%22Ivory%20Coast%22%29%20AND%20cocoa%20AND%20deforestation"
+  },
+  "bosawas": {
+   "n": 118,
+   "n2020": 24,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ABosawas"
+  },
+  "prey-lang": {
+   "n": 35,
+   "n2020": 21,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Prey%20Lang%22"
+  },
+  "verano-negro": {
+   "n": 304,
+   "n2020": 304,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Black%20Summer%22%20AND%20bushfire"
+  },
+  "chernobyl": {
+   "n": 15474,
+   "n2020": 5107,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3AChernobyl%20OR%20Chornobyl"
+  },
+  "fukushima": {
+   "n": 9386,
+   "n2020": 3146,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3AFukushima%20AND%20%28radioactive%20OR%20radiation%20OR%20cesium%20OR%20caesium%29"
+  },
+  "mailuu-suu": {
+   "n": 67,
+   "n2020": 29,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Mailuu-Suu%22%20OR%20%22Mailuu%20Suu%22"
+  },
+  "agbogbloshie": {
+   "n": 348,
+   "n2020": 196,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3AAgbogbloshie"
+  },
+  "citarum": {
+   "n": null,
+   "n2020": null,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ACitarum"
+  },
+  "norilsk": {
+   "n": 1648,
+   "n2020": 984,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ANorilsk"
+  },
+  "dzerzhinsk": {
+   "n": 20,
+   "n2020": 9,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ADzerzhinsk%20AND%20%28pollution%20OR%20chemical%29"
+  },
+  "lago-agrio": {
+   "n": 590,
+   "n2020": 147,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%28%22Lago%20Agrio%22%20OR%20Sucumb%C3%ADos%20OR%20Texaco%29%20AND%20%28oil%20OR%20petroleum%29"
+  },
+  "ogoniland": {
+   "n": 608,
+   "n2020": 295,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3AOgoniland%20OR%20%28Ogoni%20AND%20oil%29"
+  },
+  "deepwater": {
+   "n": 5399,
+   "n2020": 1205,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Deepwater%20Horizon%22"
+  },
+  "riachuelo": {
+   "n": null,
+   "n2020": null,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%28%22Matanza-Riachuelo%22%20OR%20Riachuelo%29%20AND%20%28pollution%20OR%20contamination%20OR%20basin%29%20AND%20Buenos"
+  },
+  "kabwe": {
+   "n": 131,
+   "n2020": 83,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3AKabwe%20AND%20lead"
+  },
+  "la-oroya": {
+   "n": 428,
+   "n2020": 158,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22La%20Oroya%22"
+  },
+  "cerro-de-pasco": {
+   "n": 709,
+   "n2020": 253,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Cerro%20de%20Pasco%22"
+  },
+  "mariana": {
+   "n": null,
+   "n2020": null,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%28Fund%C3%A3o%20OR%20Samarco%20OR%20%22Doce%20River%22%20OR%20%22Rio%20Doce%22%29%20AND%20%28dam%20OR%20tailings%29"
+  },
+  "brumadinho": {
+   "n": 1720,
+   "n2020": 1401,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ABrumadinho"
+  },
+  "sukinda": {
+   "n": 295,
+   "n2020": 115,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ASukinda"
+  },
+  "bhopal": {
+   "n": 1303,
+   "n2020": 473,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ABhopal%20AND%20%28gas%20OR%20%22methyl%20isocyanate%22%20OR%20disaster%29"
+  },
+  "hazaribagh": {
+   "n": 100,
+   "n2020": 35,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3AHazaribagh%20AND%20tannery"
+  },
+  "tianying": {
+   "n": 120,
+   "n2020": 28,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ATianying"
+  },
+  "minamata": {
+   "n": 639,
+   "n2020": 191,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Minamata%20disease%22"
+  },
+  "love-canal": {
+   "n": 374,
+   "n2020": 90,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Love%20Canal%22"
+  },
+  "aral": {
+   "n": null,
+   "n2020": null,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3AAral%20AND%20%28desiccation%20OR%20shrinking%20OR%20%22Aral%20Sea%20basin%22%20OR%20Aralkum%20OR%20Amu%29"
+  },
+  "gran-mancha-pacifico": {
+   "n": 290,
+   "n2020": 182,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Great%20Pacific%20Garbage%20Patch%22%20OR%20%22North%20Pacific%20garbage%20patch%22"
+  },
+  "norilsk-2020": {
+   "n": 87,
+   "n2020": 81,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ANorilsk%20AND%20%28diesel%20OR%20%22oil%20spill%22%29"
+  },
+  "coca-2020": {
+   "n": 18,
+   "n2020": 16,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Coca%20River%22%20AND%20%28oil%20OR%20erosion%29"
+  },
+  "wakashio-2020": {
+   "n": 65,
+   "n2020": 58,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3AWakashio"
+  },
+  "xpress-pearl-2021": {
+   "n": 93,
+   "n2020": 93,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22X-Press%20Pearl%22"
+  },
+  "orange-county-2021": {
+   "n": 6,
+   "n2020": 3,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Huntington%20Beach%22%20AND%20%22oil%20spill%22"
+  },
+  "callao-2022": {
+   "n": 30,
+   "n2020": 25,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%28Callao%20OR%20Ventanilla%20OR%20Repsol%29%20AND%20%22oil%20spill%22"
+  },
+  "keystone-2022": {
+   "n": 19,
+   "n2020": 4,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3AKeystone%20AND%20pipeline%20AND%20spill"
+  },
+  "princess-empress-2023": {
+   "n": 12,
+   "n2020": 12,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Princess%20Empress%22%20OR%20%28Mindoro%20AND%20%22oil%20spill%22%29"
+  },
+  "tobago-2024": {
+   "n": 21,
+   "n2020": 11,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3ATobago%20AND%20%22oil%20spill%22"
+  },
+  "manila-2024": {
+   "n": 2,
+   "n2020": 1,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%22Terranova%22%20AND%20%22oil%20spill%22"
+  },
+  "kerch-2024": {
+   "n": 80,
+   "n2020": 60,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%28Kerch%20OR%20Anapa%29%20AND%20%28oil%20OR%20%22fuel%20oil%22%20OR%20mazut%29%20AND%20spill"
+  },
+  "norperuano-2025": {
+   "n": 52,
+   "n2020": 30,
+   "url": "https://openalex.org/works?filter=title_and_abstract.search%3A%28%22Norperuano%22%20OR%20%22North%20Peruvian%20pipeline%22%20OR%20%22Northern%20Peruvian%20Pipeline%22%29"
+  }
+ }
+}

@@ -8,15 +8,18 @@ import { TooltipProvider } from "./Tooltip"
 import FilterBar from "./sections/FilterBar"
 import { CountryCard, Hint, Legend } from "./sections/SidePanel"
 import { Footer, HeroText, QualityPanel, RegionCards, Sources } from "./sections/StaticSections"
-import { byIso3, nameEs, regionCenter, type RegionKey } from "@/lib/forest"
+import { byIso3, nameEs, regionCenter, FOREST_LAST, type RegionKey } from "@/lib/forest"
 import { sites, sitesByIso3, type SiteType } from "@/lib/sites"
 import { emitters, emittersMeta, type Emitter } from "@/lib/emitters"
+import { spills, type Spill } from "@/lib/spills"
+import SpillsSection from "./sections/SpillsSection"
+import AnalysisSection from "./sections/AnalysisSection"
 import { useFilters } from "@/lib/useFilters"
 import { useSize, useWidth } from "@/lib/useWidth"
 import { GFW_LAST, axisByKey, indicatorById, indicatorsOf, type AxisKey, type IndicatorId } from "@/lib/indicators"
 
 export default function ForestDensityApp() {
-  const [mode, setMode] = useState<IndicatorId>("f2020")
+  const [mode, setMode] = useState<IndicatorId>("fnow")
   const axis = indicatorById[mode].axis
   const lastByAxis = useRef<Partial<Record<AxisKey, IndicatorId>>>({})
   const pickMode = useCallback((m: IndicatorId) => { lastByAxis.current[indicatorById[m].axis] = m; setMode(m) }, [])
@@ -72,6 +75,13 @@ export default function ForestDensityApp() {
   const [showEmitters, setShowEmitters] = useState(false)
   const visibleEmitters = useMemo(() => emitters.filter(e => f.visible.has(e.iso3)), [f.visible])
   const [emRef, emW] = useWidth<HTMLDivElement>()
+  const [showSpills, setShowSpills] = useState(false)
+  const visibleSpills = useMemo(() => spills.filter(s => f.visible.has(s.iso3)), [f.visible])
+  const pickSpill = useCallback((s: Spill) => {
+    setShowSpills(true)
+    document.getElementById("globo")?.scrollIntoView({ behavior: "smooth" })
+    globe.current?.flyTo([s.lng, s.lat], 3.5)
+  }, [])
   /** Desde el gráfico: muestra la capa, sube al globo y vuela al foco. */
   const pickEmitter = useCallback((e: Emitter) => {
     setShowEmitters(true)
@@ -100,7 +110,7 @@ export default function ForestDensityApp() {
           <GlobeViz ref={globe} width={stage.width} height={stage.height} mode={mode} year={year}
             visible={f.visible} selected={selected} onSelect={onSelect}
             sites={showSites ? filteredSites : []} activeSite={activeSite} onSiteSelect={onSite}
-            emitters={showEmitters ? visibleEmitters : []} />
+            emitters={showEmitters ? visibleEmitters : []} spills={showSpills ? visibleSpills : []} />
 
           <img src="/animals/toucan.webp" alt="" aria-hidden className="cutout absolute right-8 top-20 w-28 md:w-32 -scale-x-100 float-slow hidden sm:block" />
 
@@ -116,13 +126,13 @@ export default function ForestDensityApp() {
           </div>
 
           <aside className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 w-[min(330px,calc(100%-2rem))] hidden sm:flex flex-col gap-3" aria-live="polite">
-            {sel ? <CountryCard r={sel} onClose={close} siteCount={(sitesByIso3.get(sel.iso3) ?? []).length} axis={axis} mode={mode} onMode={pickMode} /> : <Hint axis={axis} />}
+            {sel ? <CountryCard r={sel} onClose={close} siteCount={(sitesByIso3.get(sel.iso3) ?? []).length} axis={axis} mode={mode} onMode={pickMode} onSpill={pickSpill} /> : <Hint axis={axis} />}
             <Legend mode={mode} year={hasSeries ? year : undefined} />
           </aside>
 
           {hasSeries && (
             <div className="absolute left-1/2 -translate-x-1/2 bottom-36 z-10 hidden md:block">
-              <Timeline year={year} onYear={setYear} />
+              <Timeline year={year} onYear={setYear} forest={mode === "fnow"} />
             </div>
           )}
 
@@ -148,11 +158,12 @@ export default function ForestDensityApp() {
           </a>
 
           {/* Ficha en móvil: debajo, a ancho completo */}
-          {sel && <div className="sm:hidden absolute inset-x-3 bottom-24 z-20"><CountryCard r={sel} onClose={close} siteCount={(sitesByIso3.get(sel.iso3) ?? []).length} axis={axis} mode={mode} onMode={pickMode} /></div>}
+          {sel && <div className="sm:hidden absolute inset-x-3 bottom-24 z-20"><CountryCard r={sel} onClose={close} siteCount={(sitesByIso3.get(sel.iso3) ?? []).length} axis={axis} mode={mode} onMode={pickMode} onSpill={pickSpill} /></div>}
         </section>
 
         <FilterBar f={f} axis={axis} setAxis={setAxis} mode={mode} onRegion={onRegion} onPick={pick} showSites={showSites} toggleSites={() => setShowSites(v => !v)}
-          showEmitters={showEmitters} toggleEmitters={() => setShowEmitters(v => !v)} />
+          showEmitters={showEmitters} toggleEmitters={() => setShowEmitters(v => !v)}
+          showSpills={showSpills} toggleSpills={() => setShowSpills(v => !v)} />
 
         <main id="analisis" className="container py-14 space-y-12">
           <AxisHeading k="bosque" />
@@ -163,7 +174,7 @@ export default function ForestDensityApp() {
               <div ref={rankRef} className="mt-3"><RankingChart data={f.filtered} selected={selected} onSelect={pick} width={rankW} /></div>
             </div>
             <div className="panel p-5">
-              <h2 className="h2">2000 frente a 2020</h2>
+              <h2 className="h2">2000 frente a {FOREST_LAST}</h2>
               <p className="sub">Cada punto es un país; el tamaño es su superficie de bosque y el color su región. Bajo la diagonal, perdió cobertura.</p>
               <div ref={scatRef} className="mt-3"><ScatterChart data={f.filtered} selected={selected} onSelect={pick} width={scatW} /></div>
             </div>
@@ -226,15 +237,19 @@ export default function ForestDensityApp() {
 
           <section className="panel p-5">
             <h2 className="h2">Los mayores focos de emisión del planeta</h2>
-            <p className="sub">Instalaciones y zonas que más gases de efecto invernadero emitieron en {emittersMeta.year}, según Climate TRACE (estimación por satélite e IA, en CO₂ equivalente). Los mayores son campos de petróleo y gas e incendios forestales en Bolivia y la Amazonía brasileña. Clic para verlos en el globo; también puedes activar la capa con el botón de fábrica de la barra.</p>
+            <p className="sub">Instalaciones y zonas que más gases de efecto invernadero emitieron en {emittersMeta.year}, según Climate TRACE (estimación por satélite e IA, en CO₂ equivalente). Los mayores son cuencas de petróleo y gas (Siberia occidental, Irán, Alberta, Irak) e incendios forestales en Canadá y Australia. Clic para verlos en el globo; también puedes activar la capa con el botón de fábrica de la barra.</p>
             <div ref={emRef} className="mt-3"><EmittersChart width={emW} visible={f.visible} onPick={pickEmitter} /></div>
           </section>
+
+          <SpillsSection onPick={pickSpill} />
 
           <section className="panel p-5">
             <h2 className="h2">Responsabilidad frente a impacto</h2>
             <p className="sub">Cada punto es un país: a la derecha, los que más CO₂ emiten por habitante; arriba, donde más gente muere por el aire contaminado. Los países que más emiten no son los que más sufren: la mortalidad se concentra en países de ingresos bajos, sobre todo por el humo de cocinas de leña y carbón. Escala horizontal logarítmica.</p>
             <div ref={impRef} className="mt-3"><ImpactScatter xId="co2_pc" yId="mort_air" data={f.filtered} selected={selected} onSelect={pick} width={impW} /></div>
           </section>
+
+          <AnalysisSection onSelect={pick} selected={selected} />
 
           <RegionCards onPick={pickRegion} />
           <QualityPanel onSelect={pick} />

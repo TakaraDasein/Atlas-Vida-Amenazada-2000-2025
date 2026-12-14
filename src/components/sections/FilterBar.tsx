@@ -1,5 +1,5 @@
 import { memo, useMemo, useState, type ReactNode } from "react"
-import { Factory, MapPin, Search, ShieldCheck, X } from "lucide-react"
+import { Droplet, Factory, MapPin, Search, ShieldCheck, X } from "lucide-react"
 import { REGIONS, TRENDS, counts, rows, nameEs, regionByKey, type RegionKey } from "@/lib/forest"
 import { AXES, indicatorById, type AxisKey, type IndicatorId } from "@/lib/indicators"
 import { searchRows, type Filters } from "@/lib/useFilters"
@@ -15,10 +15,12 @@ type Props = {
   toggleSites: () => void
   showEmitters: boolean
   toggleEmitters: () => void
+  showSpills: boolean
+  toggleSpills: () => void
 }
 
 /** Dock flotante de filtros: siempre visible, afecta al globo y a todos los gráficos. */
-function FilterBar({ f, axis, setAxis, mode, onRegion, onPick, showSites, toggleSites, showEmitters, toggleEmitters }: Props) {
+function FilterBar({ f, axis, setAxis, mode, onRegion, onPick, showSites, toggleSites, showEmitters, toggleEmitters, showSpills, toggleSpills }: Props) {
   const [open, setOpen] = useState(false)
   const suggestions = useMemo(() => (f.query.trim() ? f.filtered.slice(0, 6) : []), [f.query, f.filtered])
   const pick = (iso3: string) => { onPick(iso3); f.setQuery(""); setOpen(false) }
@@ -39,6 +41,10 @@ function FilterBar({ f, axis, setAxis, mode, onRegion, onPick, showSites, toggle
       <IconChip active={showEmitters} onClick={toggleEmitters} color="#ff8a5c" label="Grandes emisores"
         tip={showEmitters ? "Ocultar grandes emisores" : "Mostrar los 80 mayores focos de emisión (Climate TRACE)"}>
         <Factory className="w-4 h-4" aria-hidden />
+      </IconChip>
+      <IconChip active={showSpills} onClick={toggleSpills} color="#e8a33d" label="Derrames 2020–2026"
+        tip={showSpills ? "Ocultar derrames" : "Mostrar derrames graves de petróleo y químicos 2020–2026"}>
+        <Droplet className="w-4 h-4" aria-hidden />
       </IconChip>
       <Divider />
       <Group label="Región">

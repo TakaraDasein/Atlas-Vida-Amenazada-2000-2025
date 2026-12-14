@@ -1,7 +1,7 @@
 {
 "meta": {
 "built": "2026-12-14",
-"year": 2024,
+"year": 2025,
 "source": "Climate TRACE v6 (CC BY 4.0)"
 },
 "emitters": [
@@ -13,45 +13,9 @@
 "type": "coal",
 "lat": 24.0983,
 "lng": 82.6719,
-"mt": 36.25,
+"mt": 33.41,
 "owner": "NTPC Ltd",
 "url": "https://climatetrace.org/explore?asset=25451489"
-},
-{
-"id": "ct-25453691",
-"name": "Sasan Ultra Mega Power Project",
-"iso3": "IND",
-"sector": "electricity-generation",
-"type": "coal",
-"lat": 23.9775,
-"lng": 82.6265,
-"mt": 29.14,
-"owner": "Reliance Power Ltd",
-"url": "https://climatetrace.org/explore?asset=25453691"
-},
-{
-"id": "ct-25451405",
-"name": "Togtoh power station",
-"iso3": "CHN",
-"sector": "electricity-generation",
-"type": "coal",
-"lat": 40.1952,
-"lng": 111.3589,
-"mt": 28.89,
-"owner": "INNER MONGOLIA Datang International Tuoketuo POWER Genration Co Ltd",
-"url": "https://climatetrace.org/explore?asset=25451405"
-},
-{
-"id": "ct-449443",
-"name": "Taichung power station",
-"iso3": "TWN",
-"sector": "electricity-generation",
-"type": "coal, oil",
-"lat": 24.215,
-"lng": 120.479,
-"mt": 28.27,
-"owner": "Taiwan Power Co",
-"url": "https://climatetrace.org/explore?asset=449443"
 },
 {
 "id": "ct-449560",
@@ -61,45 +25,57 @@
 "type": "gas",
 "lat": 61.2794,
 "lng": 73.4889,
-"mt": 27.67,
+"mt": 27.8,
 "owner": "Unipro PJSC",
 "url": "https://climatetrace.org/explore?asset=449560"
 },
 {
-"id": "ct-25453453",
-"name": "Mundra Thermal Power Project (Adani)",
+"id": "ct-25453691",
+"name": "Sasan Ultra Mega Power Project",
 "iso3": "IND",
 "sector": "electricity-generation",
 "type": "coal",
-"lat": 22.8235,
-"lng": 69.5535,
+"lat": 23.9775,
+"lng": 82.6265,
+"mt": 26.99,
+"owner": "Reliance Power Ltd",
+"url": "https://climatetrace.org/explore?asset=25453691"
+},
+{
+"id": "ct-449443",
+"name": "Taichung power station",
+"iso3": "TWN",
+"sector": "electricity-generation",
+"type": "coal, oil",
+"lat": 24.215,
+"lng": 120.479,
+"mt": 26.82,
+"owner": "Taiwan Power Co",
+"url": "https://climatetrace.org/explore?asset=449443"
+},
+{
+"id": "ct-25454834",
+"name": "Guazhou Changle power station",
+"iso3": "CHN",
+"sector": "electricity-generation",
+"type": "coal",
+"lat": 40.654,
+"lng": 96.5027,
 "mt": 26.44,
-"owner": "Adani Power Ltd",
-"url": "https://climatetrace.org/explore?asset=25453453"
+"owner": "Gansu Power Investment Changle Power Generation Co Ltd",
+"url": "https://climatetrace.org/explore?asset=25454834"
 },
 {
-"id": "ct-25450764",
-"name": "Belchatow power station",
-"iso3": "POL",
+"id": "ct-25451405",
+"name": "Togtoh power station",
+"iso3": "CHN",
 "sector": "electricity-generation",
 "type": "coal",
-"lat": 51.2679,
-"lng": 19.3265,
-"mt": 26.18,
-"owner": "PGE Górnictwo i Energetyka Konwencjonalna SA",
-"url": "https://climatetrace.org/explore?asset=25450764"
-},
-{
-"id": "ct-25452419",
-"name": "Anpara power station",
-"iso3": "IND",
-"sector": "electricity-generation",
-"type": "coal",
-"lat": 24.2031,
-"lng": 82.7883,
-"mt": 25.77,
-"owner": "U.P. Rajya Vidyut Utpadan Nigam Ltd",
-"url": "https://climatetrace.org/explore?asset=25452419"
+"lat": 40.1952,
+"lng": 111.3589,
+"mt": 26.36,
+"owner": "INNER MONGOLIA Datang International Tuoketuo POWER Genration Co Ltd",
+"url": "https://climatetrace.org/explore?asset=25451405"
 },
 {
 "id": "ct-25453357",
@@ -109,7 +85,7 @@
 "type": "coal",
 "lat": 31.7566,
 "lng": 120.9731,
-"mt": 25.47,
+"mt": 25.4,
 "owner": "China Resources Electric Power (Changshu) Co Ltd",
 "url": "https://climatetrace.org/explore?asset=25453357"
 },
@@ -121,9 +97,33 @@
 "type": "coal",
 "lat": 22.0987,
 "lng": 83.4513,
-"mt": 24.74,
+"mt": 24.78,
 "owner": "Jindal Steel Ltd",
 "url": "https://climatetrace.org/explore?asset=25453047"
+},
+{
+"id": "ct-25452549",
+"name": "Jiaxing power station",
+"iso3": "CHN",
+"sector": "electricity-generation",
+"type": "coal",
+"lat": 30.628,
+"lng": 121.1442,
+"mt": 24.56,
+"owner": "Zhejiang Zheneng Jiahua Power Generator Co Ltd",
+"url": "https://climatetrace.org/explore?asset=25452549"
+},
+{
+"id": "ct-447565",
+"name": "Fengcheng power station",
+"iso3": "CHN",
+"sector": "electricity-generation",
+"type": "coal",
+"lat": 28.1944,
+"lng": 115.7088,
+"mt": 24.52,
+"owner": "Jiangxi Ganneng Co Ltd Fengcheng Phase II Power Plant",
+"url": "https://climatetrace.org/explore?asset=447565"
 },
 {
 "id": "ct-1566956",
@@ -133,7 +133,7 @@
 "type": "BF/BOF",
 "lat": 34.9203,
 "lng": 127.7321,
-"mt": 37.8,
+"mt": 36.68,
 "owner": "POSCO Holdings Inc",
 "url": "https://climatetrace.org/explore?asset=1566956"
 },
@@ -145,7 +145,7 @@
 "type": "BF/BOF",
 "lat": 41.1392,
 "lng": 122.9811,
-"mt": 37.28,
+"mt": 35.81,
 "owner": "Angang Steel Co Ltd",
 "url": "https://climatetrace.org/explore?asset=1566610"
 },
@@ -169,7 +169,7 @@
 "type": "EAF,BF/BOF",
 "lat": 31.7032,
 "lng": 118.4723,
-"mt": 29.31,
+"mt": 27.73,
 "owner": "Maanshan Iron & Steel Co Ltd",
 "url": "https://climatetrace.org/explore?asset=38089178"
 },
@@ -181,7 +181,7 @@
 "type": "DRI-EAF,BF/BOF",
 "lat": 36.0183,
 "lng": 129.3938,
-"mt": 26.74,
+"mt": 27.44,
 "owner": "POSCO Holdings Inc",
 "url": "https://climatetrace.org/explore?asset=1566957"
 },
@@ -193,7 +193,7 @@
 "type": "BF/BOF",
 "lat": 30.627,
 "lng": 114.4482,
-"mt": 26.0,
+"mt": 26.12,
 "owner": "Wuhan Iron and Steel Co Ltd",
 "url": "https://climatetrace.org/explore?asset=1566560"
 },
@@ -205,7 +205,7 @@
 "type": "EAF,BF/BOF",
 "lat": 31.9804,
 "lng": 120.6306,
-"mt": 25.37,
+"mt": 25.34,
 "owner": "Jiangsu Shagang Iron & Steel Co Ltd",
 "url": "https://climatetrace.org/explore?asset=32440512"
 },
@@ -217,7 +217,7 @@
 "type": "EAF,BF/BOF",
 "lat": 31.4382,
 "lng": 121.4316,
-"mt": 24.35,
+"mt": 24.52,
 "owner": "Baoshan Iron & Steel Co Ltd",
 "url": "https://climatetrace.org/explore?asset=32440567"
 },
@@ -229,7 +229,7 @@
 "type": "BF/BOF",
 "lat": 52.5538,
 "lng": 39.6384,
-"mt": 22.15,
+"mt": 22.38,
 "owner": "Novolipetsk Steel PJSC",
 "url": "https://climatetrace.org/explore?asset=1567021"
 },
@@ -241,7 +241,7 @@
 "type": "EAF,BF/BOF",
 "lat": 36.9878,
 "lng": 126.707,
-"mt": 21.64,
+"mt": 21.57,
 "owner": "Hyundai Steel Co",
 "url": "https://climatetrace.org/explore?asset=32440882"
 },
@@ -253,7 +253,7 @@
 "type": "integrated dry",
 "lat": 31.3852,
 "lng": 119.2954,
-"mt": 11.22,
+"mt": 11.37,
 "owner": "Jinfeng Cement ",
 "url": "https://climatetrace.org/explore?asset=32437866"
 },
@@ -265,21 +265,9 @@
 "type": "integrated dry",
 "lat": 24.6635,
 "lng": 74.6318,
-"mt": 11.12,
+"mt": 10.35,
 "owner": "Wonder Cement Ltd",
 "url": "https://climatetrace.org/explore?asset=1897133"
-},
-{
-"id": "ct-32438856",
-"name": "Sungshin Cement Danyang Cement Plant",
-"iso3": "KOR",
-"sector": "cement",
-"type": "integrated dry",
-"lat": 37.0128,
-"lng": 128.3332,
-"mt": 7.29,
-"owner": "Sungshin Cement Co Ltd",
-"url": "https://climatetrace.org/explore?asset=32438856"
 },
 {
 "id": "ct-42547371",
@@ -289,7 +277,7 @@
 "type": "integrated dry",
 "lat": 29.017,
 "lng": 31.2024,
-"mt": 7.09,
+"mt": 8.43,
 "owner": "National Company for Cement in Beni Suef SAE",
 "url": "https://climatetrace.org/explore?asset=42547371"
 },
@@ -301,21 +289,33 @@
 "type": "integrated dry",
 "lat": 24.1999,
 "lng": 80.798,
-"mt": 6.91,
+"mt": 6.71,
 "owner": "UltraTech Cement Ltd",
 "url": "https://climatetrace.org/explore?asset=1896920"
 },
 {
-"id": "ct-32437427",
-"name": "Jiangxi Ya Dong Cement Corp Jiujiang Cement Plant",
+"id": "ct-32437760",
+"name": "Sichuan Esheng Cement Group Leshan Cement Plant",
 "iso3": "CHN",
 "sector": "cement",
 "type": "integrated dry",
-"lat": 29.8101,
-"lng": 115.58,
-"mt": 6.16,
-"owner": "Jiangxi Ya Dong Cement Corp Ltd",
-"url": "https://climatetrace.org/explore?asset=32437427"
+"lat": 29.5019,
+"lng": 103.4813,
+"mt": 6.63,
+"owner": "Sichuan Esheng Cement Group ",
+"url": "https://climatetrace.org/explore?asset=32437760"
+},
+{
+"id": "ct-32438856",
+"name": "Sungshin Cement Danyang Cement Plant",
+"iso3": "KOR",
+"sector": "cement",
+"type": "integrated dry",
+"lat": 37.0128,
+"lng": 128.3332,
+"mt": 6.42,
+"owner": "Sungshin Cement Co Ltd",
+"url": "https://climatetrace.org/explore?asset=32438856"
 },
 {
 "id": "ct-61574992",
@@ -325,7 +325,7 @@
 "type": "integrated dry",
 "lat": 26.0288,
 "lng": 117.3184,
-"mt": 6.07,
+"mt": 6.28,
 "owner": "Fujian Yong’an Jianfu Cement Co Ltd",
 "url": "https://climatetrace.org/explore?asset=61574992"
 },
@@ -337,21 +337,9 @@
 "type": "integrated dry",
 "lat": 23.2446,
 "lng": 111.5749,
-"mt": 6.03,
+"mt": 5.96,
 "owner": "China Resources Cement (Fengkai) Ltd",
 "url": "https://climatetrace.org/explore?asset=32437609"
-},
-{
-"id": "ct-32437760",
-"name": "Sichuan Esheng Cement Group Leshan Cement Plant",
-"iso3": "CHN",
-"sector": "cement",
-"type": "integrated dry",
-"lat": 29.5019,
-"lng": 103.4813,
-"mt": 6.01,
-"owner": "Sichuan Esheng Cement Group ",
-"url": "https://climatetrace.org/explore?asset=32437760"
 },
 {
 "id": "ct-32438853",
@@ -361,9 +349,21 @@
 "type": "integrated dry",
 "lat": 37.4241,
 "lng": 129.1761,
-"mt": 6.0,
+"mt": 5.53,
 "owner": "Sampyo Cement Co Ltd",
 "url": "https://climatetrace.org/explore?asset=32438853"
+},
+{
+"id": "ct-1896277",
+"name": "Sichuan Xingchuancheng Cement Neijiang Cement Plant",
+"iso3": "CHN",
+"sector": "cement",
+"type": "integrated dry",
+"lat": 29.7861,
+"lng": 104.5786,
+"mt": 5.42,
+"owner": "Sichuan Xingchuancheng Cement Co Ltd",
+"url": "https://climatetrace.org/explore?asset=1896277"
 },
 {
 "id": "ct-3143912",
@@ -373,7 +373,7 @@
 "type": "Deep Conversion",
 "lat": 22.3355,
 "lng": 69.8545,
-"mt": 18.86,
+"mt": 19.42,
 "owner": "Reliance Industries Ltd",
 "url": "https://climatetrace.org/explore?asset=3143912"
 },
@@ -385,7 +385,7 @@
 "type": "Deep Conversion- Resid HC",
 "lat": 30.319,
 "lng": 121.9529,
-"mt": 9.94,
+"mt": 10.28,
 "owner": "Rongsheng Petro Chemical Co Ltd",
 "url": "https://climatetrace.org/explore?asset=3143817"
 },
@@ -397,21 +397,21 @@
 "type": "Deep Conversion- Resid HC",
 "lat": 34.8504,
 "lng": 127.7175,
-"mt": 8.88,
+"mt": 8.87,
 "owner": "Chevron Corp",
 "url": "https://climatetrace.org/explore?asset=712514"
 },
 {
-"id": "ct-3144213",
-"name": "KIPIC Al-Zour Refinery",
-"iso3": "KWT",
+"id": "ct-1753467",
+"name": "Sinopec Zhenhai Refining and Chemical Refinery",
+"iso3": "CHN",
 "sector": "oil-and-gas-refining",
-"type": "Deep Conversion",
-"lat": 28.7169,
-"lng": 48.3346,
-"mt": 8.27,
-"owner": "Kuwait Integrated Petroleum Industries Co",
-"url": "https://climatetrace.org/explore?asset=3144213"
+"type": "Medium Conversion",
+"lat": 29.981,
+"lng": 121.6668,
+"mt": 7.92,
+"owner": "China Petrochemical Corp",
+"url": "https://climatetrace.org/explore?asset=1753467"
 },
 {
 "id": "ct-3144154",
@@ -421,7 +421,7 @@
 "type": "Medium Conversion",
 "lat": 24.1246,
 "lng": 52.7199,
-"mt": 7.84,
+"mt": 7.29,
 "owner": "ADNOC ",
 "url": "https://climatetrace.org/explore?asset=3144154"
 },
@@ -433,9 +433,21 @@
 "type": "Medium Conversion",
 "lat": 35.5009,
 "lng": 129.3493,
-"mt": 7.3,
+"mt": 7.22,
 "owner": "SK Inc",
 "url": "https://climatetrace.org/explore?asset=1753673"
+},
+{
+"id": "ct-3144213",
+"name": "KIPIC Al-Zour Refinery",
+"iso3": "KWT",
+"sector": "oil-and-gas-refining",
+"type": "Deep Conversion",
+"lat": 28.7169,
+"lng": 48.3346,
+"mt": 7.09,
+"owner": "Kuwait Integrated Petroleum Industries Co",
+"url": "https://climatetrace.org/explore?asset=3144213"
 },
 {
 "id": "ct-1753267",
@@ -445,33 +457,9 @@
 "type": "Deep conversion Cracking-FCC-Resid HC-7",
 "lat": 29.3747,
 "lng": -94.9335,
-"mt": 7.12,
+"mt": 7.08,
 "owner": "Marathon Petroleum Corp",
 "url": "https://climatetrace.org/explore?asset=1753267"
-},
-{
-"id": "ct-712515",
-"name": "S-Oil Onsan Refinery",
-"iso3": "KOR",
-"sector": "oil-and-gas-refining",
-"type": "Deep Conversion- Resid HC",
-"lat": 35.4456,
-"lng": 129.3419,
-"mt": 6.2,
-"owner": "Saudi Arabian Oil Co",
-"url": "https://climatetrace.org/explore?asset=712515"
-},
-{
-"id": "ct-1753266",
-"name": "Motiva Port Arthur Refinery",
-"iso3": "USA",
-"sector": "oil-and-gas-refining",
-"type": "Deep conversion Coking-FCC-GO-HC-6",
-"lat": 29.8849,
-"lng": -93.9607,
-"mt": 6.11,
-"owner": "Saudi Arabian Oil Co",
-"url": "https://climatetrace.org/explore?asset=1753266"
 },
 {
 "id": "ct-1753268",
@@ -481,9 +469,21 @@
 "type": "Deep conversion Coking-FCC-GO-HC-6",
 "lat": 30.0601,
 "lng": -90.596,
-"mt": 5.99,
+"mt": 6.36,
 "owner": "Marathon Petroleum Corp",
 "url": "https://climatetrace.org/explore?asset=1753268"
+},
+{
+"id": "ct-1753266",
+"name": "Motiva Port Arthur Refinery",
+"iso3": "USA",
+"sector": "oil-and-gas-refining",
+"type": "Deep conversion Coking-FCC-GO-HC-6",
+"lat": 29.8849,
+"lng": -93.9607,
+"mt": 6.19,
+"owner": "Saudi Arabian Oil Co",
+"url": "https://climatetrace.org/explore?asset=1753266"
 },
 {
 "id": "ct-16439",
@@ -493,7 +493,7 @@
 "type": "Surface",
 "lat": 43.5667,
 "lng": -105.2833,
-"mt": 15.17,
+"mt": 15.52,
 "owner": "Peabody Powder River Mining LLC",
 "url": "https://climatetrace.org/explore?asset=16439"
 },
@@ -517,21 +517,9 @@
 "type": "Surface",
 "lat": 44.8189,
 "lng": 89.2331,
-"mt": 11.36,
+"mt": 10.89,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=16585"
-},
-{
-"id": "ct-16542",
-"name": "Zhundong Surface Mine",
-"iso3": "CHN",
-"sector": "coal-mining",
-"type": "Surface",
-"lat": 44.8368,
-"lng": 89.1484,
-"mt": 10.28,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=16542"
 },
 {
 "id": "ct-711279",
@@ -541,9 +529,21 @@
 "type": "Surface",
 "lat": 44.5041,
 "lng": 92.9429,
-"mt": 10.28,
+"mt": 9.86,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=711279"
+},
+{
+"id": "ct-16542",
+"name": "Zhundong Surface Mine",
+"iso3": "CHN",
+"sector": "coal-mining",
+"type": "Surface",
+"lat": 44.8368,
+"lng": 89.1484,
+"mt": 9.86,
+"owner": null,
+"url": "https://climatetrace.org/explore?asset=16542"
 },
 {
 "id": "ct-15514",
@@ -553,7 +553,7 @@
 "type": "Underground",
 "lat": 39.3548,
 "lng": 110.1681,
-"mt": 10.13,
+"mt": 9.71,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=15514"
 },
@@ -565,7 +565,7 @@
 "type": "Surface",
 "lat": 39.731,
 "lng": 111.2583,
-"mt": 9.94,
+"mt": 9.53,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=15157"
 },
@@ -577,7 +577,7 @@
 "type": "Surface",
 "lat": 44.5024,
 "lng": 90.2969,
-"mt": 8.81,
+"mt": 8.45,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=16615"
 },
@@ -589,21 +589,21 @@
 "type": "Underground",
 "lat": 39.9242,
 "lng": 113.0703,
-"mt": 8.56,
+"mt": 8.21,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=15582"
 },
 {
-"id": "ct-16707",
-"name": "Shaanxi Caojiatan Coal Mine",
-"iso3": "CHN",
+"id": "ct-16057",
+"name": "KPC Operation Coal Mine",
+"iso3": "IDN",
 "sector": "coal-mining",
-"type": "Underground",
-"lat": 38.6348,
-"lng": 109.8515,
-"mt": 8.26,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=16707"
+"type": "Surface",
+"lat": 0.824,
+"lng": 117.599,
+"mt": 8.01,
+"owner": "PT Kaltim Prima Coal ",
+"url": "https://climatetrace.org/explore?asset=16057"
 },
 {
 "id": "ct-53059054",
@@ -613,7 +613,7 @@
 "type": null,
 "lat": 63.1619,
 "lng": 75.1218,
-"mt": 234.7,
+"mt": 245.78,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=53059054"
 },
@@ -625,7 +625,7 @@
 "type": null,
 "lat": 31.284,
 "lng": 48.9337,
-"mt": 149.99,
+"mt": 151.83,
 "owner": "National Iranian Oil Co",
 "url": "https://climatetrace.org/explore?asset=53058858"
 },
@@ -637,7 +637,7 @@
 "type": null,
 "lat": 56.1251,
 "lng": -111.5639,
-"mt": 106.36,
+"mt": 109.16,
 "owner": "Strathcona Resources Ltd",
 "url": "https://climatetrace.org/explore?asset=60951982"
 },
@@ -649,7 +649,7 @@
 "type": null,
 "lat": 30.8386,
 "lng": 47.2786,
-"mt": 94.08,
+"mt": 96.35,
 "owner": "Eni SpA",
 "url": "https://climatetrace.org/explore?asset=53058863"
 },
@@ -661,7 +661,7 @@
 "type": null,
 "lat": 26.5682,
 "lng": 52.3387,
-"mt": 69.42,
+"mt": 69.13,
 "owner": "National Iranian Oil Co",
 "url": "https://climatetrace.org/explore?asset=53058854"
 },
@@ -673,7 +673,7 @@
 "type": null,
 "lat": 54.4825,
 "lng": 52.3458,
-"mt": 44.11,
+"mt": 45.89,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=53059076"
 },
@@ -690,6 +690,18 @@
 "url": "https://climatetrace.org/explore?asset=53058916"
 },
 {
+"id": "ct-53058453",
+"name": "Illizi - Ghadames (Algeria)",
+"iso3": "DZA",
+"sector": "oil-and-gas-production",
+"type": null,
+"lat": 30.1313,
+"lng": 8.0487,
+"mt": 39.47,
+"owner": "Sonatrach SpA",
+"url": "https://climatetrace.org/explore?asset=53058453"
+},
+{
 "id": "ct-53058448",
 "name": "Alaska North Slope Wet Gas AK",
 "iso3": "USA",
@@ -702,88 +714,28 @@
 "url": "https://climatetrace.org/explore?asset=53058448"
 },
 {
-"id": "ct-60952256",
-"name": "Permian Spraberry Lower Lower Spraberry Lower Light Oil TX",
-"iso3": "USA",
+"id": "ct-53058963",
+"name": "Niger Delta (Nigeria)",
+"iso3": "NGA",
 "sector": "oil-and-gas-production",
 "type": null,
-"lat": 32.0199,
-"lng": -101.8846,
-"mt": 38.85,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=60952256"
+"lat": 5.2875,
+"lng": 6.4318,
+"mt": 39.02,
+"owner": "Aradel Energy Ltd",
+"url": "https://climatetrace.org/explore?asset=53058963"
 },
 {
-"id": "ct-53058453",
-"name": "Illizi - Ghadames (Algeria)",
-"iso3": "DZA",
-"sector": "oil-and-gas-production",
-"type": null,
-"lat": 30.1313,
-"lng": 8.0487,
-"mt": 38.16,
-"owner": "Sonatrach SpA",
-"url": "https://climatetrace.org/explore?asset=53058453"
-},
-{
-"id": "ct-8164916",
-"name": "Ñuflo De Chávez Province",
-"iso3": "BOL",
+"id": "ct-8182381",
+"name": "Division No. 18 Census Division",
+"iso3": "CAN",
 "sector": "forest-land-fires",
-"type": "closed_forest_evergreen_broad_leaf",
-"lat": -15.6305,
-"lng": -62.0355,
-"mt": 118.08,
+"type": "closed_forest_evergreen_needle_leaf",
+"lat": 56.8157,
+"lng": -106.0,
+"mt": 79.34,
 "owner": null,
-"url": "https://climatetrace.org/explore?asset=8164916"
-},
-{
-"id": "ct-8172593",
-"name": "São Félix do Xingu Municipality",
-"iso3": "BRA",
-"sector": "forest-land-fires",
-"type": "closed_forest_evergreen_broad_leaf",
-"lat": -7.4615,
-"lng": -52.462,
-"mt": 112.84,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=8172593"
-},
-{
-"id": "ct-8164913",
-"name": "Guarayos Province",
-"iso3": "BOL",
-"sector": "forest-land-fires",
-"type": "closed_forest_evergreen_broad_leaf",
-"lat": -15.2443,
-"lng": -63.1945,
-"mt": 112.56,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=8164913"
-},
-{
-"id": "ct-8164920",
-"name": "Velasco Province",
-"iso3": "BOL",
-"sector": "forest-land-fires",
-"type": "closed_forest_evergreen_broad_leaf",
-"lat": -15.4556,
-"lng": -60.8776,
-"mt": 111.5,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=8164920"
-},
-{
-"id": "ct-8164908",
-"name": "Angel Sandoval Province",
-"iso3": "BOL",
-"sector": "forest-land-fires",
-"type": "closed_forest_evergreen_broad_leaf",
-"lat": -17.189,
-"lng": -58.957,
-"mt": 74.94,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=8164908"
+"url": "https://climatetrace.org/explore?asset=8182381"
 },
 {
 "id": "ct-8161376",
@@ -793,45 +745,9 @@
 "type": "closed_forest_deciduous_broad_leaf",
 "lat": -13.6812,
 "lng": 142.7615,
-"mt": 70.63,
+"mt": 78.14,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=8161376"
-},
-{
-"id": "ct-8172357",
-"name": "Altamira Municipality",
-"iso3": "BRA",
-"sector": "forest-land-fires",
-"type": "closed_forest_evergreen_broad_leaf",
-"lat": -6.3168,
-"lng": -54.2626,
-"mt": 67.94,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=8172357"
-},
-{
-"id": "ct-8172499",
-"name": "Novo Progresso Municipality",
-"iso3": "BRA",
-"sector": "forest-land-fires",
-"type": "closed_forest_evergreen_broad_leaf",
-"lat": -7.9076,
-"lng": -55.5957,
-"mt": 60.74,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=8172499"
-},
-{
-"id": "ct-8183605",
-"name": "Manono Territory",
-"iso3": "COD",
-"sector": "forest-land-fires",
-"type": "closed_forest_deciduous_broad_leaf",
-"lat": -7.4205,
-"lng": 27.5889,
-"mt": 55.8,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=8183605"
 },
 {
 "id": "ct-8161305",
@@ -841,21 +757,93 @@
 "type": "open_forest_deciduous_broad_leaf",
 "lat": -15.3057,
 "lng": 134.0569,
-"mt": 53.69,
+"mt": 62.19,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=8161305"
 },
 {
-"id": "ct-5018183",
-"name": "São Félix do Xingu Municipality",
-"iso3": "BRA",
-"sector": "forest-land-clearing",
-"type": null,
-"lat": -7.4615,
-"lng": -52.462,
-"mt": 31.7,
+"id": "ct-8183605",
+"name": "Manono Territory",
+"iso3": "COD",
+"sector": "forest-land-fires",
+"type": "closed_forest_deciduous_broad_leaf",
+"lat": -7.4205,
+"lng": 27.5889,
+"mt": 57.12,
 "owner": null,
-"url": "https://climatetrace.org/explore?asset=5018183"
+"url": "https://climatetrace.org/explore?asset=8183605"
+},
+{
+"id": "ct-8160249",
+"name": "Alto Zambeze Municipality|City Council",
+"iso3": "AGO",
+"sector": "forest-land-fires",
+"type": "closed_forest_deciduous_broad_leaf",
+"lat": -12.1619,
+"lng": 23.1601,
+"mt": 54.71,
+"owner": null,
+"url": "https://climatetrace.org/explore?asset=8160249"
+},
+{
+"id": "ct-8255168",
+"name": "Kasempa District",
+"iso3": "ZMB",
+"sector": "forest-land-fires",
+"type": "closed_forest_deciduous_broad_leaf",
+"lat": -13.7926,
+"lng": 26.2582,
+"mt": 54.13,
+"owner": null,
+"url": "https://climatetrace.org/explore?asset=8255168"
+},
+{
+"id": "ct-8161311",
+"name": "Victoria-Daly Shire",
+"iso3": "AUS",
+"sector": "forest-land-fires",
+"type": "shrubgrass",
+"lat": -15.9539,
+"lng": 130.5459,
+"mt": 52.71,
+"owner": null,
+"url": "https://climatetrace.org/explore?asset=8161311"
+},
+{
+"id": "ct-8214938",
+"name": "Palam District",
+"iso3": "MMR",
+"sector": "forest-land-fires",
+"type": "closed_forest_evergreen_broad_leaf",
+"lat": 23.055,
+"lng": 93.6817,
+"mt": 52.68,
+"owner": null,
+"url": "https://climatetrace.org/explore?asset=8214938"
+},
+{
+"id": "ct-8183240",
+"name": "Sakania Territory",
+"iso3": "COD",
+"sector": "forest-land-fires",
+"type": "closed_forest_deciduous_broad_leaf",
+"lat": -12.5962,
+"lng": 29.1426,
+"mt": 50.92,
+"owner": null,
+"url": "https://climatetrace.org/explore?asset=8183240"
+},
+{
+"id": "ct-8183243",
+"name": "Kamina Territory",
+"iso3": "COD",
+"sector": "forest-land-fires",
+"type": "shrubgrass",
+"lat": -8.6352,
+"lng": 24.8405,
+"mt": 41.88,
+"owner": null,
+"url": "https://climatetrace.org/explore?asset=8183243"
 },
 {
 "id": "ct-5022483",
@@ -865,45 +853,21 @@
 "type": null,
 "lat": 1.5315,
 "lng": 28.784,
-"mt": 19.75,
+"mt": 24.5,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=5022483"
 },
 {
-"id": "ct-5018071",
-"name": "Altamira Municipality",
-"iso3": "BRA",
+"id": "ct-5021757",
+"name": "Minganie--Basse-Côte-Nord Census Division",
+"iso3": "CAN",
 "sector": "forest-land-clearing",
 "type": null,
-"lat": -6.3168,
-"lng": -54.2626,
-"mt": 16.97,
+"lat": 51.4816,
+"lng": -61.5964,
+"mt": 24.24,
 "owner": null,
-"url": "https://climatetrace.org/explore?asset=5018071"
-},
-{
-"id": "ct-5015822",
-"name": "Lábrea Municipality",
-"iso3": "BRA",
-"sector": "forest-land-clearing",
-"type": null,
-"lat": -8.3829,
-"lng": -65.711,
-"mt": 16.74,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=5015822"
-},
-{
-"id": "ct-5015832",
-"name": "Novo Aripuanã Municipality",
-"iso3": "BRA",
-"sector": "forest-land-clearing",
-"type": null,
-"lat": -6.8284,
-"lng": -60.2293,
-"mt": 16.46,
-"owner": null,
-"url": "https://climatetrace.org/explore?asset=5015832"
+"url": "https://climatetrace.org/explore?asset=5021757"
 },
 {
 "id": "ct-5015792",
@@ -913,9 +877,33 @@
 "type": null,
 "lat": -7.5932,
 "lng": -59.4414,
-"mt": 15.25,
+"mt": 10.05,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=5015792"
+},
+{
+"id": "ct-5022390",
+"name": "Lom et Djerem Department",
+"iso3": "CMR",
+"sector": "forest-land-clearing",
+"type": null,
+"lat": 5.1996,
+"lng": 13.6961,
+"mt": 9.27,
+"owner": null,
+"url": "https://climatetrace.org/explore?asset=5022390"
+},
+{
+"id": "ct-5017000",
+"name": "Apiacás Municipality",
+"iso3": "BRA",
+"sector": "forest-land-clearing",
+"type": null,
+"lat": -8.5849,
+"lng": -58.015,
+"mt": 8.24,
+"owner": null,
+"url": "https://climatetrace.org/explore?asset=5017000"
 },
 {
 "id": "ct-5018123",
@@ -925,45 +913,57 @@
 "type": null,
 "lat": -7.4789,
 "lng": -57.6056,
-"mt": 14.81,
+"mt": 7.79,
 "owner": null,
 "url": "https://climatetrace.org/explore?asset=5018123"
 },
 {
-"id": "ct-5018143",
-"name": "Novo Progresso Municipality",
-"iso3": "BRA",
+"id": "ct-5022388",
+"name": "Haut Nyong Department",
+"iso3": "CMR",
 "sector": "forest-land-clearing",
 "type": null,
-"lat": -7.9076,
-"lng": -55.5957,
-"mt": 12.54,
+"lat": 3.3651,
+"lng": 13.5374,
+"mt": 7.17,
 "owner": null,
-"url": "https://climatetrace.org/explore?asset=5018143"
+"url": "https://climatetrace.org/explore?asset=5022388"
 },
 {
-"id": "ct-5015634",
-"name": "Guarayos Province",
-"iso3": "BOL",
+"id": "ct-5022491",
+"name": "Mweka Territory",
+"iso3": "COD",
 "sector": "forest-land-clearing",
 "type": null,
-"lat": -15.2443,
-"lng": -63.1945,
-"mt": 12.03,
+"lat": -4.6503,
+"lng": 21.668,
+"mt": 7.14,
 "owner": null,
-"url": "https://climatetrace.org/explore?asset=5015634"
+"url": "https://climatetrace.org/explore?asset=5022491"
 },
 {
-"id": "ct-5018121",
-"name": "Itaituba Municipality",
-"iso3": "BRA",
+"id": "ct-5021513",
+"name": "Division No. 17 Census Division",
+"iso3": "CAN",
 "sector": "forest-land-clearing",
 "type": null,
-"lat": -6.0327,
-"lng": -55.9695,
-"mt": 11.84,
+"lat": 57.2316,
+"lng": -116.3819,
+"mt": 6.93,
 "owner": null,
-"url": "https://climatetrace.org/explore?asset=5018121"
+"url": "https://climatetrace.org/explore?asset=5021513"
+},
+{
+"id": "ct-5022433",
+"name": "Bondo Territory",
+"iso3": "COD",
+"sector": "forest-land-clearing",
+"type": null,
+"lat": 4.255,
+"lng": 23.9483,
+"mt": 6.84,
+"owner": null,
+"url": "https://climatetrace.org/explore?asset=5022433"
 }
 ]
 }

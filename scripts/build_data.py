@@ -46,7 +46,7 @@ def get(url):
 
 
 def indicator(code):
-    rows = get(f"{WB}/country/all/indicator/{code}?date=2000:2020&format=json&per_page=20000")[1]
+    rows = get(f"{WB}/country/all/indicator/{code}?date=2000:2030&format=json&per_page=20000")[1]
     out = {}
     for r in rows:
         if r["value"] is not None:
@@ -70,6 +70,13 @@ def main():
     meta = {c["id"]: c for c in get(f"{WB}/country?format=json&per_page=400")[1]}
     v0 = {r["country_code"]: r for r in json.loads((ROOT / "src/data/forest_density_v0.json").read_text())}
 
+    # Último año con dato para la mayoría de países (el BM publica con 1–2 años de retraso)
+    by_year = {}
+    for (c, y) in pct:
+        by_year[y] = by_year.get(y, 0) + 1
+    LAST = max(y for y, n in by_year.items() if n >= 150)
+    YEARS = list(range(2000, LAST + 1))
+
     codes = {c for c, m in meta.items() if m["region"]["value"].strip() != "Aggregates"} | (set(v0) - {"WLD"})
     rows, issues = [], []
     for iso3 in sorted(codes):
@@ -90,8 +97,18 @@ def main():
         region = region or REGION_FALLBACK.get(iso3)
         lat = float(m["latitude"]) if m and m["latitude"] else None
         lng = float(m["longitude"]) if m and m["longitude"] else None
-        change_pp = round(b - a, 2)
-        change_rel = round((b - a) / a * 100, 1) if a > 0 else None
+
+        if source == "wb_fao":
+            ys = [y for y in YEARS if (iso3, y) in pct]
+            yn = ys[-1]
+            now, now_km2 = pct[(iso3, yn)], km2.get((iso3, yn))
+            series = [round(pct[(iso3, y)], 2) if (iso3, y) in pct else None for y in YEARS]
+            if yn < LAST:
+                flags.append("serie_corta")
+        else:
+            yn, now, now_km2, series = 2020, b, None, None
+        change_pp = round(now - a, 2)
+        change_rel = round((now - a) / a * 100, 1) if a > 0 else None
         if a < 1:
             flags.append("base_pequena")  # el % relativo es inestable con bases < 1 %
         disc = None
@@ -110,6 +127,8 @@ def main():
             "f2000": round(a, 2), "f2020": round(b, 2),
             "km2_2000": round(km2[(iso3, 2000)]) if (iso3, 2000) in km2 else None,
             "km2_2020": round(km2[(iso3, 2020)]) if (iso3, 2020) in km2 else None,
+            "fNow": round(now, 2), "km2Now": round(now_km2) if now_km2 is not None else None, "yNow": yn,
+            "series": series,
             "change_pp": change_pp, "change_rel": change_rel,
             "lat": lat if lat is not None else (old or {}).get("lat"),
             "lng": lng if lng is not None else (old or {}).get("lng"),
@@ -123,6 +142,7 @@ def main():
             ),
         })
 
+    WY = max(y for (c, y) in pct if c == "WLD")
     out = {
         "meta": {
             "built": date.today().isoformat(),
@@ -130,8 +150,11 @@ def main():
             "source": "World Bank WDI (FAO Global Forest Resources Assessment)",
             "definition": "Bosque: tierra > 0,5 ha con árboles > 5 m y cubierta de copas > 10 % (FAO FRA). No incluye uso agrícola o urbano.",
             "n": len(rows),
+            "years": YEARS, "lastYear": LAST,
             "world": {"f2000": round(pct[("WLD", 2000)], 2), "f2020": round(pct[("WLD", 2020)], 2),
-                      "km2_2000": round(km2[("WLD", 2000)]), "km2_2020": round(km2[("WLD", 2020)])},
+                      "km2_2000": round(km2[("WLD", 2000)]), "km2_2020": round(km2[("WLD", 2020)]),
+                      "yNow": WY, "fNow": round(pct[("WLD", WY)], 2), "km2Now": round(km2[("WLD", WY)]),
+                      "series": [round(pct[("WLD", y)], 2) if ("WLD", y) in pct else None for y in YEARS]},
         },
         "rows": rows,
     }

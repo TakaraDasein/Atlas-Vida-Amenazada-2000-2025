@@ -9,7 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import raw from "@/data/indicators.json"
-import { rows, speciesTotal, type Row } from "./forest"
+import { rows, speciesTotal, forestAt, FOREST_LAST, type Row } from "./forest"
 
 /* ───────── ejes del atlas ───────── */
 
@@ -29,7 +29,7 @@ const ext = raw.indicators
 const extVal = (k: Ext) => (r: Row) => (ext[k].values as Record<string, number>)[r.iso3] ?? null
 
 export type IndicatorId =
-  | "f2000" | "f2020" | "change" | "gfw_loss" | "gfw_cum" | "gfw_perm" | "co2_luc"
+  | "f2000" | "fnow" | "change" | "gfw_loss" | "gfw_cum" | "gfw_perm" | "co2_luc"
   | "species" | "rli" | "rli_change" | "prot_land" | "prot_marine"
   | "co2_total" | "co2_pc" | "co2_cum_share" | "co2_cons_pc"
   | "pm25" | "mort_air" | "mort_wash"
@@ -118,13 +118,13 @@ const yr = (k: Ext) => String(ext[k].year)
 const speciesMax = Math.max(...rows.map(r => speciesTotal(r) ?? 0))
 
 export const INDICATORS: Indicator[] = [
-  { id: "f2020", axis: "bosque", label: "2020", title: "Bosque en 2020 (% de la tierra)", icon: CalendarDays, year: "2020",
-    desc: "Superficie forestal como porcentaje de la superficie terrestre (FAO).", source: FAO,
-    get: r => r.f2020, fmt: unit(nf1, "%"), highIsWorse: false, ...seq(interpolateYlGn, 85), ticks: ["0", "42", "≥ 85"] },
+  { id: "fnow", axis: "bosque", label: String(FOREST_LAST), title: "Bosque (% de la tierra)", icon: CalendarDays, year: String(FOREST_LAST),
+    desc: `Superficie forestal como porcentaje de la superficie terrestre (FAO), serie anual 2000–${FOREST_LAST}. Mueve la línea de tiempo para ver cada año.`, source: FAO,
+    get: r => r.fNow, series: forestAt, fmt: unit(nf1, "%"), highIsWorse: false, ...seq(interpolateYlGn, 85), ticks: ["0", "42", "≥ 85"] },
   { id: "f2000", axis: "bosque", label: "2000", title: "Bosque en 2000 (% de la tierra)", icon: CalendarDays, year: "2000",
     desc: "Superficie forestal como porcentaje de la superficie terrestre (FAO).", source: FAO,
     get: r => r.f2000, fmt: unit(nf1, "%"), highIsWorse: false, ...seq(interpolateYlGn, 85), ticks: ["0", "42", "≥ 85"] },
-  { id: "change", axis: "bosque", label: "Cambio", title: "Cambio de bosque 2000–2020 (pp)", icon: ArrowLeftRight, year: "2000–2020",
+  { id: "change", axis: "bosque", label: "Cambio", title: `Cambio de bosque 2000–${FOREST_LAST} (pp)`, icon: ArrowLeftRight, year: `2000–${FOREST_LAST}`,
     desc: "Diferencia en puntos porcentuales de superficie terrestre con bosque.", source: FAO,
     get: r => r.change_pp, fmt: unit(nf1, "pp", true), highIsWorse: false, ...div(interpolateBrBG, 15), ticks: ["≤ −15", "0", "≥ +15"] },
   { id: "gfw_loss", axis: "bosque", label: "Anual", title: "Pérdida de cobertura arbórea (ha/año, log.)", icon: Axe, year: String(GFW_LAST),

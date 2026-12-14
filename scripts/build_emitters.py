@@ -21,7 +21,7 @@ from datetime import date
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = "https://api.climatetrace.org/v6/assets"
 UA = {"User-Agent": "life-atlas-build/1.0"}
-YEAR = 2024
+YEAR = 2025
 N = 10
 SECTORS = [
     "electricity-generation", "iron-and-steel", "cement", "oil-and-gas-refining",

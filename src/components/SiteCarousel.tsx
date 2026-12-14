@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, type CSSProperties } from "react"
-import { ChevronDown, ChevronUp, ExternalLink, MapPin } from "lucide-react"
+import { ChevronDown, ChevronUp, ExternalLink, GraduationCap, MapPin, Scale } from "lucide-react"
+import { researchOf } from "@/lib/research"
 import { SITE_TYPES, siteArt, type Site, type SiteType } from "@/lib/sites"
 import { byIso3, nameEs } from "@/lib/forest"
 
@@ -91,6 +92,27 @@ const SiteCard = memo(function SiteCard({ s, active, onActivate }: { s: Site; ac
         <h3 className="font-display text-[15px] leading-tight">{s.name}</h3>
         <p className="text-[11px] text-moss-300 mt-0.5">{countries}</p>
         <p className="text-xs text-moss-200 mt-2 leading-snug">{s.desc}</p>
+        {s.legal?.length ? (
+          <ul className="mt-2 space-y-1">
+            {s.legal.map(([txt, url]) => (
+              <li key={txt} className="text-[11px] text-amber-100 leading-snug flex gap-1">
+                <Scale className="w-3 h-3 shrink-0 mt-0.5" aria-hidden />
+                {url ? <a href={url} target="_blank" rel="noreferrer" className="hover:underline">{txt}</a> : txt}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {s.studies?.length ? (
+          <ul className="mt-2 space-y-1">
+            {s.studies.map(([txt, url]) => (
+              <li key={url} className="text-[11px] leading-snug flex gap-1">
+                <GraduationCap className="w-3 h-3 shrink-0 mt-0.5 text-moss-300" aria-hidden />
+                <a href={url} target="_blank" rel="noreferrer" className="text-leaf hover:underline">{txt}</a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <ResearchLine id={s.id} />
         <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[11px]">
           <a href={s.wiki} target="_blank" rel="noreferrer" className="text-leaf inline-flex items-center gap-0.5">Wikipedia<ExternalLink className="w-3 h-3" aria-hidden /></a>
           {s.refs.map(([label, url]) => (
@@ -115,5 +137,17 @@ function Illustration({ site }: { site: Site }) {
     <div className="w-full h-full relative grid place-items-center" style={{ background: `radial-gradient(120% 90% at 30% 20%, ${t.color}55, #0b1f17 70%)` }}>
       <img src={siteArt(site.id)} alt={`Ilustración: ${site.name}`} className="h-[88%] w-auto drop-shadow-xl" loading="lazy" />
     </div>
+  )
+}
+
+/** Atención académica: cuántos estudios mencionan el sitio (OpenAlex). */
+function ResearchLine({ id }: { id: string }) {
+  const r = researchOf(id)
+  if (!r) return null
+  return (
+    <a href={r.url} target="_blank" rel="noreferrer" className="mt-2 flex items-center gap-1 text-[11px] text-moss-300 hover:text-leaf">
+      <GraduationCap className="w-3 h-3 shrink-0" aria-hidden />
+      {r.n.toLocaleString("es")} estudios desde 2000 · {r.n2020.toLocaleString("es")} desde 2020 (OpenAlex)
+    </a>
   )
 }

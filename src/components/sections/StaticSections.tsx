@@ -13,8 +13,8 @@ export const HeroText = memo(function HeroText({ axis }: { axis: AxisKey }) {
   const w = meta.world
   const a = axisByKey[axis]
   const body: Record<AxisKey, ReactNode> = {
-    bosque: <>El mundo pasó de {fmtPct(w.f2000)} a {fmtPct(w.f2020)} de tierra con bosque:
-      <strong className="text-cream"> {fmtKm2(w.km2_2000 - w.km2_2020)} menos</strong>. Por satélite, desde 2001 se perdieron
+    bosque: <>El mundo pasó de {fmtPct(w.f2000)} en 2000 a {fmtPct(w.fNow)} en {w.yNow} de tierra con bosque:
+      <strong className="text-cream"> {fmtKm2(w.km2_2000 - w.km2Now)} menos</strong>. Por satélite, desde 2001 se perdieron
       <strong className="text-cream"> {fmtNum(gfw.world.loss.reduce((a, b) => a + b, 0) / 1e6)} M ha</strong> de cobertura arbórea.</>,
     vida: <>Las poblaciones de vertebrados vigiladas cayeron de media un <strong className="text-cream">{LPI_WORLD} %</strong> desde 1970,
       y un {LPI_LAC} % en América Latina. Más especies amenazadas: <strong className="text-cream">{SP.top.map(r => nameEs(r)).join(", ")}</strong>.</>,
@@ -67,7 +67,7 @@ export const RegionCards = memo(function RegionCards({ onPick }: { onPick: (k: R
       <h2 className="h2">Las regiones y sus bosques</h2>
       <p className="sub mb-4">Balance de superficie forestal (km²) por región del Banco Mundial. Haz clic para filtrar todo el tablero por esa región.</p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {regionStats.map(({ reg, km2_2020, delta, rel, n }) => {
+        {regionStats.map(({ reg, km2Now, delta, rel, n }) => {
           const up = delta >= 0
           return (
             <button type="button" key={reg.key} onClick={() => onPick(reg.key)}
@@ -89,7 +89,7 @@ export const RegionCards = memo(function RegionCards({ onPick }: { onPick: (k: R
                   <div className="h-full rounded-full" style={{ width: `${Math.min(100, Math.abs(rel) * 8)}%`, background: up ? "#4cc38a" : "#e39a5e" }} />
                 </div>
                 <div className="flex justify-between text-xs text-moss-300 mt-2 tabular-nums">
-                  <span>{rel > 0 ? "+" : ""}{rel.toFixed(1)} %</span><span>{fmtKm2(km2_2020)}</span>
+                  <span>{rel > 0 ? "+" : ""}{rel.toFixed(1)} %</span><span>{fmtKm2(km2Now)}</span>
                 </div>
                 <div className="text-[11px] text-moss-400 mt-1">{n} territorios · clic para filtrar</div>
               </div>

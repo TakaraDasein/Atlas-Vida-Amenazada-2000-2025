@@ -4,12 +4,12 @@ Atlas interactivo (Astro + React + d3) de las presiones sobre la vida en el plan
 
 | Eje | Indicadores | Fuente |
 |---|---|---|
-| Bosque | cobertura 2000 y 2020, cambio en pp; pérdida anual 2001–2024 (línea de tiempo), acumulada y su causa; CO₂ por cambio de uso del suelo | FAO FRA vía Banco Mundial; Global Forest Watch; Global Carbon Project |
+| Bosque | serie anual de cobertura 2000–2024 y cambio en pp; pérdida anual 2001–2024 (línea de tiempo), acumulada y su causa; CO₂ por cambio de uso del suelo | FAO FRA vía Banco Mundial; Global Forest Watch; Global Carbon Project |
 | Especies | especies amenazadas; Red List Index y su deterioro desde 2000; áreas protegidas terrestres y marinas; Living Planet Index por región y hábitat | UICN, ONU (ODS 15.5.1), UNEP-WCMC, WWF/ZSL |
 | Emisiones | CO₂ total, per cápita, acumulado desde 1750, por consumo | Global Carbon Project vía Our World in Data |
 | Salud | exposición a PM2,5, muertes por aire contaminado y por agua insegura | Banco Mundial; OMS |
 
-Además, 35 focos documentados de deforestación y contaminación con fuentes, y una capa con los 80 mayores focos de emisión del planeta (Climate TRACE). Los indicadores se muestran por separado; no se combinan en un índice único con pesos arbitrarios.
+Además, 35 focos documentados de deforestación y contaminación con fuentes, litigios y estudios; un registro de derrames graves 2020–2026 con su situación judicial; y una capa con los 80 mayores focos de emisión del planeta (Climate TRACE). Los indicadores se muestran por separado; no se combinan en un índice único con pesos arbitrarios.
 
 Proyecto nacido como «Densidad Forestal Global 2000–2020».
 
@@ -30,6 +30,7 @@ scripts/build_site_art.py      ilustración vectorial propia de cada sitio → p
 scripts/sites_curated.json` (comprueba licencias en Commons; requiere `pip install pillow`) |
 | `pnpm data:indicators` | Regenera `src/data/indicators.json` (emisiones y salud) desde Our World in Data y el Banco Mundial |
 | `pnpm data:emitters` | Regenera `src/data/emitters.json` desde la API de Climate TRACE |
+| (manual) | `src/data/spills.json`: registro curado de derrames 2020–2026; se edita a mano |
 | `pnpm data:art` | Regenera las ilustraciones dibujadas de cada sitio en `public/sites/art/` |
 | `pnpm data:build` | Regenera `src/data/forest.json` desde la API del Banco Mundial (requiere `pip install pycountry`) |
 

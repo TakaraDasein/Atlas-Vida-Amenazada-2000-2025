@@ -409,7 +409,23 @@
   "desc": "Décadas de extracción petrolera dejaron piscinas de crudo y aguas de formación en la selva de Sucumbíos, origen de un largo litigio internacional con Chevron-Texaco.",
   "wiki": "https://en.wikipedia.org/wiki/Lago_Agrio_oil_field",
   "refs": [],
-  "image": null
+  "image": null,
+  "legal": [
+   [
+    "2011 · Justicia ecuatoriana condena a Chevron a pagar 9500 M USD; 2018 · laudo de la Corte Permanente de Arbitraje (La Haya) a favor de Chevron",
+    null
+   ]
+  ],
+  "studies": [
+   [
+    "Hurtig y San Sebastián (2002), Int. J. Epidemiology: más incidencia de cáncer en cantones con explotación petrolera",
+    "https://doi.org/10.1093/ije/31.5.1021"
+   ],
+   [
+    "San Sebastián y Hurtig (2004), Rev. Panam. Salud Pública: «una emergencia de salud pública»",
+    "https://doi.org/10.1590/s1020-49892004000300014"
+   ]
+  ]
  },
  {
   "id": "ogoniland",
@@ -434,7 +450,27 @@
    "license": "CC BY-SA 2.0",
    "artist": "Friends of the Earth International",
    "page": "https://commons.wikimedia.org/wiki/File:Kegbara-_dere_community_oil_spill,_Ogoniland,_Nigeria_(22707273700).jpg"
-  }
+  },
+  "legal": [
+   [
+    "2025 · Tribunal Superior de Londres: Shell plc y su antigua filial pueden responder por la contaminación heredada en Bille y Ogale (Alame y otros contra Shell, decisión preliminar; juicio de fondo previsto para 2027)",
+    "https://www.judiciary.uk/judgments/alame-and-others-v-shell-and-others/"
+   ],
+   [
+    "2021 · Tribunal Supremo del Reino Unido (Okpabi contra Shell): las comunidades pueden demandar a la matriz en Londres",
+    null
+   ],
+   [
+    "2021 · Tribunal de Apelación de La Haya: Shell Nigeria debe indemnizar a agricultores de Oruma y Goi por derrames",
+    null
+   ]
+  ],
+  "studies": [
+   [
+    "Bruederle y Hodler (2019), PNAS: los derrames cercanos duplican la mortalidad neonatal en Nigeria",
+    "https://doi.org/10.1073/pnas.1818303116"
+   ]
+  ]
  },
  {
   "id": "deepwater",
@@ -459,7 +495,13 @@
    "license": "Public domain",
    "artist": "NASA/GSFC, MODIS Rapid Response AND demis.nl AND FT2",
    "page": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_-_May_24,_2010_-_with_locator.jpg"
-  }
+  },
+  "legal": [
+   [
+    "2015 · BP acuerda pagar 20 800 M USD a EE. UU. y cinco estados del Golfo, el mayor acuerdo ambiental de la historia de EE. UU.",
+    null
+   ]
+  ]
  },
  {
   "id": "riachuelo",
@@ -519,7 +561,13 @@
   "desc": "Ciudad andina con un complejo de fundición polimetálica; incluida en el informe de Blacksmith Institute de 2007 sobre los lugares más contaminados del mundo.",
   "wiki": "https://en.wikipedia.org/wiki/La_Oroya",
   "refs": [],
-  "image": null
+  "image": null,
+  "legal": [
+   [
+    "Corte Interamericana, Habitantes de La Oroya contra Perú (sentencia de 2023, notificada en 2024): primera condena de la Corte IDH por contaminación del aire",
+    "https://www.corteidh.or.cr/"
+   ]
+  ]
  },
  {
   "id": "cerro-de-pasco",
@@ -559,7 +607,13 @@
    "license": "CC BY 2.0",
    "artist": "Senado Federal Foto: Rogério Alves/TV Senado",
    "page": "https://commons.wikimedia.org/wiki/File:Bento_Rodrigues,_Mariana,_Minas_Gerais_(22828956680).jpg"
-  }
+  },
+  "legal": [
+   [
+    "2024 · Acuerdo de reparación de 170 000 M de reales entre Samarco, Vale, BHP y el Estado brasileño; además, demanda colectiva contra BHP en Londres",
+    null
+   ]
+  ]
  },
  {
   "id": "brumadinho",
@@ -579,7 +633,13 @@
    "license": "CC BY-SA 2.0",
    "artist": "Ibama from Brasil",
    "page": "https://commons.wikimedia.org/wiki/File:Brumadinho,_Minas_Gerais_(47021723582).jpg"
-  }
+  },
+  "legal": [
+   [
+    "2021 · Vale firma un acuerdo de reparación de 37 700 M de reales con el estado de Minas Gerais",
+    null
+   ]
+  ]
  },
  {
   "id": "sukinda",
@@ -614,7 +674,13 @@
    "license": "CC BY-SA 2.0",
    "artist": "Bhopal Medical Appeal, Martin Stott",
    "page": "https://commons.wikimedia.org/wiki/File:Union_Carbide_pesticide_factory,_Bhopal,_India,_1985.jpg"
-  }
+  },
+  "legal": [
+   [
+    "1989 · Union Carbide paga 470 M USD en un acuerdo con el Gobierno indio, criticado por insuficiente",
+    null
+   ]
+  ]
  },
  {
   "id": "hazaribagh",

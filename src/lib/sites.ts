@@ -15,6 +15,10 @@ export type Site = {
   desc: string
   wiki: string
   refs: [string, string][]
+  /** Sentencias, acuerdos y litigios: [texto, url o null]. */
+  legal?: [string, string | null][]
+  /** Estudios académicos revisados por pares: [cita, DOI]. */
+  studies?: [string, string][]
   image: { src: string; license: string; artist: string; page: string } | null
 }
 

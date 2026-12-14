@@ -11,6 +11,7 @@ import { byIsoN, byIso3, NO_DATA, type Row } from "@/lib/forest"
 import { indicatorById, type IndicatorId } from "@/lib/indicators"
 import { SITE_TYPES, siteArt, siteById, type Site } from "@/lib/sites"
 import { EMITTER_SECTORS, emitterRadius, type Emitter } from "@/lib/emitters"
+import { SPILL_PRODUCTS, spillRadius, type Spill } from "@/lib/spills"
 import { useTooltip } from "./Tooltip"
 
 export type MapMode = IndicatorId
@@ -29,6 +30,8 @@ type Props = {
   onSiteSelect: (id: string) => void
   /** Grandes focos de emisión (Climate TRACE). */
   emitters: Emitter[]
+  /** Derrames graves 2020–2026 (registro curado). */
+  spills: Spill[]
 }
 export type GlobeHandle = {
   flyTo: (lnglat: [number, number], zoom?: number) => void
@@ -58,7 +61,7 @@ function fitZoom(f: Country) {
   return Math.max(1.2, Math.min(ZOOM_MAX, 95 / Math.max(span, 4)))
 }
 
-const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, height, mode, year, visible, selected, onSelect, sites, activeSite, onSiteSelect, emitters }, ref) {
+const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, height, mode, year, visible, selected, onSelect, sites, activeSite, onSiteSelect, emitters, spills }, ref) {
   const svgRef = useRef<SVGSVGElement>(null)
   const redrawRef = useRef<() => void>(() => {})
   const rot = useRef<[number, number]>([...INITIAL_ROT])
@@ -68,13 +71,14 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
   const fly = useRef<Timer | null>(null)
   const [world, setWorld] = useState<Country[] | null>(null)
   const [error, setError] = useState(false)
-  const { show, showSite, showEmitter, hide } = useTooltip()
+  const { show, showSite, showEmitter, showSpill, hide } = useTooltip()
   const onSelectRef = useRef(onSelect)
   onSelectRef.current = onSelect
   const onSiteRef = useRef(onSiteSelect)
   onSiteRef.current = onSiteSelect
   const markersRef = useRef<SVGGElement | null>(null)
   const emittersRef = useRef<SVGGElement | null>(null)
+  const spillsRef = useRef<SVGGElement | null>(null)
   const projRef = useRef<ReturnType<typeof geoOrthographic> | null>(null)
 
   useEffect(() => { loadWorld().then(setWorld, () => setError(true)) }, [])
@@ -143,6 +147,8 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
       })
     const emLayer = svg.append("g").attr("class", "emitters")
     emittersRef.current = emLayer.node()
+    const spLayer = svg.append("g").attr("class", "spills")
+    spillsRef.current = spLayer.node()
     const markers = svg.append("g").attr("class", "markers")
     markersRef.current = markers.node()
     projRef.current = proj
@@ -171,6 +177,12 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
         const p = proj([d.lng, d.lat])
         select(this).attr("display", front && p ? null : "none")
         if (front && p) select(this).attr("transform", `translate(${p[0]},${p[1]}) rotate(45)`)
+      })
+      spLayer.selectAll<SVGGElement, Spill>("g.spill").each(function (d) {
+        const front = geoDistance([d.lng, d.lat], center) < Math.PI / 2 - 0.05
+        const p = proj([d.lng, d.lat])
+        select(this).attr("display", front && p ? null : "none")
+        if (front && p) select(this).attr("transform", `translate(${p[0]},${p[1]})`)
       })
     }
     redrawRef.current = redraw
@@ -249,6 +261,25 @@ const GlobeViz = forwardRef<GlobeHandle, Props>(function GlobeViz({ width, heigh
     })
     redrawRef.current()
   }, [emitters, world, width, height, showEmitter, hide])
+
+  // Derrames: gota (círculo con anillo) de área proporcional al volumen.
+  useEffect(() => {
+    if (!spillsRef.current || !world) return
+    const g = select(spillsRef.current).selectAll<SVGGElement, Spill>("g.spill").data(spills, d => d.id)
+    g.exit().remove()
+    const enter = g.enter().append("g").attr("class", "spill").style("cursor", "pointer")
+      .on("mousemove", (e: MouseEvent, d) => showSpill(d, e))
+      .on("mouseleave", hide)
+      .on("click", (e: MouseEvent, d) => { e.stopPropagation(); animateTo([-d.lng, -d.lat], Math.max(zoom.current, 3)) })
+    enter.append("circle").attr("class", "spill-ring")
+    enter.append("circle").attr("class", "spill-core")
+    enter.merge(g).each(function (d) {
+      const r = spillRadius(d.tonnes), c = SPILL_PRODUCTS[d.product].color
+      select(this).select(".spill-ring").attr("r", r + 3).attr("fill", "none").attr("stroke", c).attr("stroke-opacity", 0.55).attr("stroke-dasharray", "2 2")
+      select(this).select(".spill-core").attr("r", r).attr("fill", c).attr("fill-opacity", 0.8).attr("stroke", "#0b1f17").attr("stroke-width", 1)
+    })
+    redrawRef.current()
+  }, [spills, world, width, height, showSpill, hide])
 
   useEffect(() => {
     if (!markersRef.current) return

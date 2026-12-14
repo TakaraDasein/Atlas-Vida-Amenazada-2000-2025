@@ -1,5 +1,5 @@
 export const INSTITUTIONS = [
-  { name: "FAO — Global Forest Resources Assessment 2020", url: "https://www.fao.org/forest-resources-assessment/2020/en/", note: "Fuente estadística oficial de área forestal por país (informes nacionales)." },
+  { name: "FAO — Global Forest Resources Assessment 2025", url: "https://www.fao.org/forest-resources-assessment/past-assessments/fra-2025/en", note: "Fuente estadística oficial de área forestal por país (informes nacionales), con datos hasta 2025." },
   { name: "Banco Mundial — WDI, AG.LND.FRST.ZS", url: "https://data.worldbank.org/indicator/AG.LND.FRST.ZS", note: "Redistribuye la serie FAO con API abierta; fuente de este tablero." },
   { name: "Global Forest Watch (WRI)", url: "https://www.globalforestwatch.org/", note: "Pérdida de cobertura arbórea anual 2001–2024 por satélite (Landsat) y su causa dominante; fuente de la línea de tiempo (vía Our World in Data)." },
   { name: "UNEP-WCMC — Protected Planet (WDPA)", url: "https://www.protectedplanet.net/", note: "Áreas protegidas terrestres y marinas por país (vía Banco Mundial), frente a la meta 30×30." },
@@ -14,12 +14,20 @@ export const INSTITUTIONS = [
   { name: "OMS — Global Health Observatory", url: "https://www.who.int/data/gho", note: "Mortalidad atribuible a la contaminación del aire y al agua insegura (vía Banco Mundial, SH.STA.AIRP.P5 / SH.STA.WASH.P5)." },
   { name: "Banco Mundial — PM2,5 (EN.ATM.PM25.MC.M3)", url: "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3", note: "Exposición media anual a partículas finas por país." },
   { name: "Climate TRACE", url: "https://climatetrace.org/", note: "Emisiones por instalación (centrales, acerías, cementeras, refinerías, minas, campos de petróleo y gas) e incendios, estimadas por satélite e IA (CC BY 4.0)." },
+  { name: "ITOPF — Oil Tanker Spill Statistics", url: "https://www.itopf.org/knowledge-resources/data-statistics/statistics", note: "Derrames de petroleros desde 1970; referencia para el registro de derrames 2020–2026." },
+  { name: "SkyTruth — Cerulean", url: "https://cerulean.skytruth.org/", note: "Manchas de petróleo detectadas por radar Sentinel-1 desde 2020, con atribución a buques e infraestructura." },
+  { name: "NOSDRA — Oil Spill Monitor (Nigeria)", url: "https://oilspillmonitor.ng/", note: "Registro oficial de derrames en Nigeria desde 2006, con operador, causa y coordenadas." },
+  { name: "OEFA (Perú)", url: "https://www.gob.pe/oefa", note: "Supervisión de emergencias ambientales, incluido el Oleoducto Norperuano." },
+  { name: "Sabin Center — Climate Change Litigation Databases", url: "https://climatecasechart.com/", note: "Litigios climáticos en EE. UU. y el resto del mundo; base del informe anual del LSE Grantham Institute." },
+  { name: "EJAtlas (ICTA-UAB)", url: "https://ejatlas.org/", note: "Más de 4300 conflictos socioambientales georreferenciados, muchos contra petroleras y mineras." },
+  { name: "OpenAlex", url: "https://openalex.org/", note: "Catálogo abierto de publicaciones académicas (CC0); mide cuántos estudios mencionan cada sitio y derrame." },
   { name: "Wikimedia Commons", url: "https://commons.wikimedia.org/", note: "Fotos de los sitios con licencia libre; el crédito figura en cada tarjeta." },
 ] as const
 
 /** DOI verificados en Crossref. */
 export const PAPERS = [
   { cite: "Hansen, M. C. et al. (2013). High-resolution global maps of 21st-century forest cover change. Science, 342, 850–853.", doi: "10.1126/science.1244693" },
+  { cite: "FAO (2025). Global Forest Resources Assessment 2025. Roma.", doi: "10.4060/cd6709en" },
   { cite: "FAO (2020). Global Forest Resources Assessment 2020: Main report. Roma.", doi: "10.4060/ca9825en" },
   { cite: "Keenan, R. J. et al. (2015). Dynamics of global forest area: Results from the FAO FRA 2015. Forest Ecology and Management, 352, 9–20.", doi: "10.1016/j.foreco.2015.06.014" },
   { cite: "Curtis, P. G. et al. (2018). Classifying drivers of global forest loss. Science, 361, 1108–1111.", doi: "10.1126/science.aau3445" },
@@ -28,6 +36,10 @@ export const PAPERS = [
   { cite: "Pendrill, F. et al. (2022). Disentangling the numbers behind agriculture-driven tropical deforestation. Science, 377, eabm9267.", doi: "10.1126/science.abm9267" },
   { cite: "Landrigan, P. J. et al. (2018). The Lancet Commission on pollution and health. The Lancet, 391, 462–512.", doi: "10.1016/S0140-6736(17)32345-0" },
   { cite: "Fuller, R. et al. (2022). Pollution and health: a progress update. The Lancet Planetary Health, 6, e535–e547.", doi: "10.1016/S2542-5196(22)00090-0" },
+  { cite: "Bruederle, A. y Hodler, R. (2019). Effect of oil spills on infant mortality in Nigeria. PNAS, 116, 5467–5471.", doi: "10.1073/pnas.1818303116" },
+  { cite: "Hurtig, A.-K. y San Sebastián, M. (2002). Geographical differences in cancer incidence in the Amazon basin of Ecuador in relation to residence near oil fields. International Journal of Epidemiology, 31, 1021–1027.", doi: "10.1093/ije/31.5.1021" },
+  { cite: "San Sebastián, M. y Hurtig, A.-K. (2004). Oil exploitation in the Amazon basin of Ecuador: a public health emergency. Revista Panamericana de Salud Pública, 15, 205–211.", doi: "10.1590/s1020-49892004000300014" },
+  { cite: "Temper, L. et al. (2018). The Global Environmental Justice Atlas (EJAtlas): ecological distribution conflicts as forces for sustainability. Sustainability Science, 13, 573–584.", doi: "10.1007/s11625-018-0563-4" },
   { cite: "Friedlingstein, P. et al. (2025). Global Carbon Budget 2024. Earth System Science Data, 17, 965–1039.", doi: "10.5194/essd-17-965-2025" },
 ] as const
 
